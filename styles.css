@@ -364,8 +364,22 @@ main#app { max-width: 480px; margin: 0 auto; padding: 16px 16px 48px; }
 .conv-bubble.conv-student { align-self: flex-start; background: var(--teal); color: #fff; border-start-start-radius: 4px; }
 .conv-bubble .conv-de { font-weight: 700; direction: ltr; text-align: right; }
 
-/* Mic-primary input row: mic first and biggest, text is the fallback. */
-.conv-input-row { display: flex; gap: 10px; align-items: center; }
+/* Mic-primary input row: mic first and biggest, text is the fallback.
+ * STICKY at the viewport bottom: after "ابدأ المحادثة" the topic picker
+ * (~300px: 8 chips + free-topic input + start button) pushes this row
+ * ~210px below the fold at 390px, so a real tap on "إرسال" could never
+ * land on it — the message was never sent, hence no reply at all (the
+ * reply engine itself is fine: Enter / JS click always worked). Pinning
+ * the row keeps mic / text / send always visible and tappable, like a
+ * real chat app, at any scroll position. */
+.conv-input-row {
+  display: flex; gap: 10px; align-items: center;
+  position: sticky; bottom: 0; z-index: 5;
+  background: var(--cream);
+  padding: 10px 0 calc(10px + env(safe-area-inset-bottom, 0px));
+  /* soft top edge so the log scrolling under it stays readable */
+  box-shadow: 0 -6px 12px -8px rgba(31, 41, 55, .25);
+}
 .conv-input-row .conv-input {
   flex: 1; min-width: 0; min-height: 48px; padding: 12px 14px;
   border: 2px solid var(--border); border-radius: 12px; font-size: 1rem;
