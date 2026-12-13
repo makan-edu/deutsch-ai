@@ -1,11 +1,35 @@
 /**
- * conversation.js — Free conversation mode (rule-based, no API, no keys).
+ * conversation.js — Free conversation mode (AI brain + rule-based fallback).
  *
  * The character speaks first with a fixed intro, then replies to the
- * student's German using simple rules: greetings, "Ich verstehe nicht",
- * per-topic canned replies, gentle verb corrections, and encouragement
- * on every good attempt. All speech goes through window.App.speak when
- * the shell provides it, otherwise straight to speechSynthesis (de-DE).
+ * student's German. Replies come FIRST from a real AI brain (Makan's live
+ * Gemini endpoint, mode "bot") so the character understands what the
+ * student actually says and answers naturally, like a real German
+ * teacher — not from a fixed list. If the AI is unreachable, slow
+ * (>~12s) or returns something unusable, the conversation falls back
+ * SILENTLY to the built-in rule-based replies (greetings, gentle verb
+ * corrections, per-topic replies), so the conversation never breaks,
+ * never shows an error and never goes silent.
+ *
+ * The character is a REAL HUMAN teacher (Wael's order 2026-12-13):
+ * patient, smiling all the time, never provoked no matter what, with
+ * one human limit — when truly pushed he says so plainly and calmly,
+ * then returns to teaching and sticks to the curriculum. He teaches
+ * BILINGUALLY: every question gets an explanation in Arabic first
+ * (simple Egyptian Arabic) and then the German form / example.
+ * The AI reply TEXT is therefore bilingual (Arabic + German).
+ *
+ * SPEECH is ONE UNIFIED PATH (Wael's order 2026-12-13: "لازم الصوت
+ * يبقى موحد" — the voice must be unified): every spoken reply goes
+ * through window.App.speak / VoiceAudio exactly as before, so the
+ * character always speaks with the same voice for Arabic and German.
+ * No second TTS voice, no language-based voice switching — the Arabic
+ * unification (his cloned voice speaking Arabic) is tested separately.
+ *
+ * All speech goes through window.App.speak when the shell provides it,
+ * otherwise straight to speechSynthesis (de-DE). The character's words
+ * are SPOKEN ONLY, never shown as text; only the student's own messages
+ * appear as small bubbles.
  *
  * Public API (integration contract):
  *   window.Conversation.mount(containerEl, { character })
@@ -161,6 +185,95 @@
     'إذا لم تفهم شيئًا قل: «Ich verstehe nicht» (أنا لا أفهم). ' +
     'وإذا فهمت، رد عليّ وسأسألك أو أصحح لك.';
 
+  // ------------------------------------------------------------- AI brain
+  // The character's real brain: Makan's live Gemini endpoint (mode "bot"),
+  // the same endpoint Makan's own bot uses. The publishable key below is
+  // the one Makan's public site already embeds — safe to ship in the app
+  // exactly as Makan does. No new deployment, no secret key.
+  var BRAIN_URL = 'https://gzmdrphfaamgnpqapnry.supabase.co/functions/v1/makan-ai';
+  var BRAIN_KEY = 'sb_publishable_3GOguzqMPG9jc4lC5j8HWg_-ioY-b3T';
+  var BRAIN_TIMEOUT_MS = 12000;
+  var BRAIN_HISTORY_TURNS = 6; // last N turns (student + character) sent as context
+
+  // System instruction, per character. The character is a REAL HUMAN
+  // German teacher (Wael's order 2026-12-13): patient, smiling all the
+  // time, never provoked no matter what, with one human limit — when
+  // truly pushed he says so plainly and calmly, then returns to teaching
+  // and sticks to the curriculum. He teaches BILINGUALLY: every question
+  // gets an explanation in Arabic first (simple Egyptian Arabic) and
+  // then the German form / example. The reply TEXT is therefore
+  // bilingual (Arabic + German) — the old "never speak Arabic" rule is
+  // superseded by this order. German stays simple A1.
+  function brainSystemInstruction(charKey, charName) {
+    var role = charKey === 'asmaa'
+      ? 'Du bist Frau Asmaa, eine freundliche Deutschlehrerin — ein echter Mensch, keine Roboterin.'
+      : 'Du bist Herr Wael, ein freundlicher Deutschlehrer — ein echter Mensch, kein Roboter.';
+    return role + ' Du lächelst immer, bist geduldig und verlierst nie ' +
+      'die Geduld. Der Schüler kann dich necken oder provozieren — du ' +
+      'bleibst ruhig und freundlich und lässt dich nicht provozieren. ' +
+      'Nur wenn der Schüler wirklich unhöflich ist oder dich immer ' +
+      'wieder provoziert, sagst du es ruhig und menschlich auf Arabisch, ' +
+      'zum Beispiel: „كده بتضايقني، ما ينفعش كده" — ohne Wut, und dann ' +
+      'kehrst du freundlich zum Unterricht zurück und hältst dich an den ' +
+      'Lehrplan. ' +
+      'Du unterrichtest einen arabischen Schüler, der Deutsch auf Niveau ' +
+      'A1 lernt. Wenn er nach irgendetwas fragt — ein Wort, eine Regel, ' +
+      'ein Satz, ein Thema — erkläre es zuerst auf Arabisch (einfaches ' +
+      'ägyptisches Arabisch) und dann auf Deutsch: die deutsche Form ' +
+      'oder ein deutsches Beispiel. Wenn der Schüler auf Arabisch ' +
+      'schreibt, antworte auf Arabisch + Deutsch. Wenn er auf Deutsch ' +
+      'schreibt, antworte hauptsächlich auf Deutsch, erkläre die ' +
+      'Korrektur oder die Bedeutung aber kurz auf Arabisch, wenn es ' +
+      'hilft, und gib dann die richtige deutsche Form. Dein Deutsch ' +
+      'bleibt einfaches A1-Deutsch. ' +
+      'Schreibe zuerst den arabischen Teil, dann den deutschen Teil in ' +
+      'einer neuen Zeile. Verwende keine Überschriften wie „Arabisch:" ' +
+      'oder „Deutsch:". Halte jede Antwort kurz: höchstens 2 arabische ' +
+      'Sätze und 1–3 kurze deutsche Sätze. Lobe jede richtige Antwort. ' +
+      'Wenn der Schüler einen Fehler macht, zeige ihm sanft die richtige ' +
+      'Form, ohne zu belehren. Beende jede Antwort mit einer kurzen ' +
+      'Folgefrage, damit das Gespräch weitergeht.';
+  }
+
+  // Clean an AI reply before it is spoken: strip a leading role prefix
+  // and surrounding quotes, drop "Arabisch:" / "Deutsch:" labels and
+  // markdown/separator lines, keep it short and speakable. Replies are
+  // BILINGUAL by design (Arabic explanation + German form), so Arabic is
+  // allowed — unlike the earlier German-only rule. Returns null when the
+  // reply is unusable (empty, or no Arabic or German letters at all),
+  // so the caller falls back silently. Pure function (IIFE scope) so
+  // tests can call it via Conversation._test.
+  function sanitizeAiReply(text) {
+    if (!text || typeof text !== 'string') return null;
+    var lines = text.split(/\r?\n/);
+    var kept = [];
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i].replace(/\s+/g, ' ').trim();
+      if (!line) continue;
+      // Separator-only lines ("---", "***") are not speech.
+      if (/^[-*_#=]{2,}$/.test(line)) continue;
+      // "Arabisch:" / "Deutsch:" (or Arabic) labels are structure,
+      // not speech — strip the label, keep the content.
+      line = line.replace(/^(arabisch|deutsch|العربية|الألمانية)\s*[:：]\s*/i, '');
+      // Markdown emphasis / code ticks are not speech either.
+      line = line.replace(/[*_`#]+/g, '').trim();
+      if (line) kept.push(line);
+    }
+    var t = kept.join(' ').replace(/\s+/g, ' ').trim();
+    t = t.replace(/^(herr\s+wael|frau\s+asmaa|lehrer|wael|asmaa)\s*:\s*/i, '');
+    t = t.replace(/^["„“”']+|["„“”']+$/g, '').trim();
+    if (!t) return null;
+    // Must contain real language, not just punctuation / numbers.
+    if (!/[\u0600-\u06FFA-Za-zÄÖÜäöüß]/.test(t)) return null;
+    // Keep long replies short and speakable: at most 4 sentences.
+    // Bilingual replies are longer than the old German-only ones.
+    if (t.length > 600) {
+      var sentences = t.match(/[^.!?؟]+[.!?؟]+/g) || [t];
+      t = sentences.slice(0, 4).join(' ').trim();
+    }
+    return t || null;
+  }
+
   // -------------------------------------------------------------- helpers
   function $(tag, cls, text) {
     var el = document.createElement(tag);
@@ -249,7 +362,10 @@
       started: false,
       lastCharacterDe: '', // last German message, for "Ich verstehe nicht"
       lastCharacterAr: '',
-      replyIndex: {}        // per-topic round-robin index into TOPIC_REPLIES
+      replyIndex: {},       // per-topic round-robin index into TOPIC_REPLIES
+      history: [],          // last turns for the AI brain: {who:'student'|'character', de}
+      brainSeq: 0,          // bumps on every student message: stale AI replies are dropped
+      brainAbort: null      // AbortController of the pending AI request, if any
     };
 
     // ------------------------------------------------------------ layout
@@ -288,6 +404,7 @@
         'speaking': '🎤 تتحدث… استمع جيدًا',
         'your-turn': 'دورك — تحدث بصوتك 🎙 أو اكتب ردك',
         'listening': '🎙 أستمع إليك… تحدث الآن',
+        'thinking': 'يفكر…',
         'need-topic': 'من فضلك اختر موضوعًا أولًا'
       };
       statusEl.textContent = texts[kind] || texts['idle'];
@@ -432,6 +549,11 @@
       opts = opts || {};
       state.lastCharacterDe = de;
       state.lastCharacterAr = ar;
+      // Remember what the character said, for the AI brain's context.
+      state.history.push({ who: 'character', de: de });
+      if (state.history.length > BRAIN_HISTORY_TURNS) {
+        state.history.splice(0, state.history.length - BRAIN_HISTORY_TURNS);
+      }
       setStatus('speaking');
       var parts = opts.parts || [{ text: de, lineId: opts.lineId, rate: opts.rate }];
       function done() { setStatus('your-turn'); }
@@ -471,6 +593,14 @@
         // Restarting with a (possibly new) topic: clear the log.
         log.innerHTML = '';
       }
+      // Fresh conversation: drop the old topic's history and any
+      // pending AI reply, so the brain starts clean.
+      state.history = [];
+      state.brainSeq++;
+      if (state.brainAbort) {
+        try { state.brainAbort.abort(); } catch (e) { /* ignore */ }
+        state.brainAbort = null;
+      }
       state.started = true;
       textInput.disabled = false;
       sendBtn.disabled = false;
@@ -495,12 +625,88 @@
       try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
     }
 
+    // ------------------------------------------------------- AI brain
+    // Build the prompt for the AI brain: role instruction + topic +
+    // the recent conversation (without the new student message, which
+    // is appended separately as "Schüler (neu)").
+    function buildBrainPrompt(studentText) {
+      var lines = [];
+      lines.push(brainSystemInstruction(charKey, charName));
+      var topicDe = state.topic ? state.topic.de : 'Deutsch';
+      lines.push('Das Gesprächsthema ist: ' + topicDe + '.');
+      lines.push('');
+      lines.push('Gespräch bisher:');
+      var prior = state.history.slice(0, -1);
+      prior.forEach(function (turn) {
+        var who = turn.who === 'student' ? 'Schüler' : charName;
+        lines.push(who + ': ' + turn.de);
+      });
+      lines.push('');
+      lines.push('Schüler (neu): ' + studentText);
+      lines.push('');
+      lines.push(charName + ':');
+      return lines.join('\n');
+    }
+
+    // Ask the AI brain for a reply. Resolves with clean bilingual text, or
+    // null on ANY failure (no network, non-200, bad JSON, empty/Arabic
+    // reply, or the ~12s timeout) — the caller then falls back silently
+    // to the rule-based replies. Never rejects.
+    function askBrain(studentText) {
+      var prompt = buildBrainPrompt(studentText);
+      if (typeof fetch !== 'function') return Promise.resolve(null);
+      var controller = null;
+      try { controller = new global.AbortController(); } catch (e) { controller = null; }
+      state.brainAbort = controller;
+      var timer = null;
+      var timeoutPromise = new Promise(function (resolve) {
+        timer = setTimeout(function () {
+          try { if (controller) controller.abort(); } catch (e) { /* ignore */ }
+          resolve(null);
+        }, BRAIN_TIMEOUT_MS);
+      });
+      var fetchPromise = fetch(BRAIN_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': BRAIN_KEY,
+          'Authorization': 'Bearer ' + BRAIN_KEY
+        },
+        body: JSON.stringify({ mode: 'bot', prompt: prompt, lang: 'de' }),
+        signal: controller ? controller.signal : undefined
+      }).then(function (r) {
+        if (!r || !r.ok) return null;
+        return r.json();
+      }).then(function (data) {
+        if (!data) return null;
+        var text = (typeof data === 'string') ? data : data.text;
+        return sanitizeAiReply(text);
+      }).catch(function () { return null; });
+      return Promise.race([fetchPromise, timeoutPromise]).then(function (result) {
+        if (timer) clearTimeout(timer);
+        if (state.brainAbort === controller) state.brainAbort = null;
+        return result;
+      });
+    }
+
     // ------------------------------------------------------- reply engine
     function handleStudent(rawText) {
-      var norm = normalize(rawText);
-      var words = norm.split(' ').filter(Boolean);
+      // A new message invalidates any pending AI reply (and aborts its
+      // request) so an old answer can never speak over a new one.
+      state.brainSeq++;
+      if (state.brainAbort) {
+        try { state.brainAbort.abort(); } catch (e) { /* ignore */ }
+        state.brainAbort = null;
+      }
+      state.history.push({ who: 'student', de: rawText });
+      if (state.history.length > BRAIN_HISTORY_TURNS) {
+        state.history.splice(0, state.history.length - BRAIN_HISTORY_TURNS);
+      }
 
-      // 1) "Ich verstehe nicht" — repeat last message slower + simpler + Arabic.
+      var norm = normalize(rawText);
+
+      // 1) "Ich verstehe nicht" — fast path, no AI call: repeat the last
+      // message slower + simpler.
       if (norm.indexOf('verstehe nicht') !== -1 || norm.indexOf('ich verstehe nicht') !== -1) {
         var praise = pick(PRAISES);
         var simpleDe = state.lastCharacterDe
@@ -517,23 +723,66 @@
         return;
       }
 
-      // 2) Greeting — greet back + ask a simple question about the topic.
+      // 2) AI brain first. While waiting the status shows "يفكر…".
+      // On ANY failure the rule-based replies take over silently —
+      // the conversation never breaks, never shows an error, never
+      // goes silent.
+      var mySeq = state.brainSeq;
+      setStatus('thinking');
+      askBrain(rawText).then(function (aiText) {
+        if (mySeq !== state.brainSeq || !state.started) return; // stale reply
+        if (aiText) {
+          sayCharacter(aiText, '', {});
+          return;
+        }
+        replyRuleBased(rawText);
+      });
+    }
+
+    // The original rule-based replies, kept as the silent fallback when
+    // the AI brain is unreachable, slow, or returns something unusable.
+    function replyRuleBased(rawText) {
+      var norm = normalize(rawText);
+      var words = norm.split(' ').filter(Boolean);
+
+      // Clearly insulting the teacher: the human limit, calm and plain
+      // (the AI prompt says the same when the brain is up). Phrase-based
+      // matching only — single words like "schlecht" or "وحش" can be
+      // innocent ("Mir geht es schlecht", "انت وحش" = you're awesome).
+      var rude = ['du bist dumm', 'du bist blöd', 'du bist doof',
+        'du bist ein idiot', 'du bist ein dummkopf', 'انت غبي', 'انت احمق',
+        'يا غبي', 'انت كريه', 'انت فاشل'];
+      for (var r = 0; r < rude.length; r++) {
+        if (norm.indexOf(rude[r]) !== -1) {
+          sayCharacter(
+            'كده بتضايقني، ما ينفعش كده. أنا معلّمك وبحب أعلّمك، خلينا نرجع للدرس. Was möchtest du als Nächstes lernen?',
+            'كده بتضايقني، ما ينفعش كده. أنا معلّمك وبحب أعلّمك، خلينا نرجع للدرس.',
+            {}
+          );
+          return;
+        }
+      }
+
+      // Greeting — greet back + ask a simple question about the topic.
+      // (Free topics have no canned replies: fall through to generic.)
       var isGreeting = words.some(function (w) { return GREETING_WORDS.indexOf(w) !== -1; });
       if (isGreeting) {
         var q = nextTopicReply();
-        sayCharacter(
-          'Hallo! Schön, dass du da bist! ' + q[0],
-          'مرحبًا! سعيد بوجودك! ' + q[1],
-          { parts: [
-            { text: 'Hallo! Schön, dass du da bist!' },
-            { text: q[0] },
-            { text: q[2] }
-          ] }
-        );
-        return;
+        if (q) {
+          sayCharacter(
+            'Hallo! Schön, dass du da bist! ' + q[0],
+            'مرحبًا! سعيد بوجودك! ' + q[1],
+            { parts: [
+              { text: 'Hallo! Schön, dass du da bist!' },
+              { text: q[0] },
+              { text: q[2] }
+            ] }
+          );
+          return;
+        }
       }
 
-      // 3) Gentle correction: no verb in the sentence.
+      // Gentle correction: no verb in the sentence.
       // Only when the message is at least 2 words (a single word like
       // "Ja" / "Nein" / a name is a fine answer, not an error).
       if (words.length >= 2 && !hasVerb(rawText)) {
@@ -551,7 +800,7 @@
         return;
       }
 
-      // 4) Per-topic reply (cycles 2–3 canned replies per topic).
+      // Per-topic reply (cycles 2–3 canned replies per topic).
       var reply = nextTopicReply();
       if (reply) {
         var p = pick(PRAISES);
@@ -567,7 +816,7 @@
         return;
       }
 
-      // 5) Generic fallback.
+      // Generic fallback.
       var topicName = state.topic ? state.topic.de : 'Deutsch';
       sayCharacter(
         'Erzähl mir mehr! Was denkst du über ' + topicName + '?',
@@ -660,6 +909,10 @@
     hasVerb: hasVerb,
     VERBS: VERBS,
     TOPICS: TOPICS,
-    TOPIC_REPLIES: TOPIC_REPLIES
+    TOPIC_REPLIES: TOPIC_REPLIES,
+    brainSystemInstruction: brainSystemInstruction,
+    sanitizeAiReply: sanitizeAiReply,
+    BRAIN_URL: BRAIN_URL,
+    BRAIN_TIMEOUT_MS: BRAIN_TIMEOUT_MS
   };
 })(typeof window !== 'undefined' ? window : globalThis);
