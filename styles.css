@@ -1,0 +1,392 @@
+:root {
+  --teal: #0A6F6D;
+  --teal-dark: #075654;
+  --teal-light: #E3F2F1;
+  --orange: #F97316;
+  --orange-dark: #EA580C;
+  --cream: #FAF5F2;
+  --white: #FFFFFF;
+  --ink: #1F2937;
+  --muted: #6B7280;
+  --border: #E5DDD6;
+  --green: #16A34A;
+  --red: #DC2626;
+  --radius: 16px;
+  --shadow: 0 2px 10px rgba(10, 111, 109, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.7;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--teal); text-decoration: none; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+/* ---------- Header ---------- */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  /* Full-bleed teal, but the inner content stays aligned with the 480px
+     column on desktop instead of spreading across the whole window. */
+  padding: 10px max(16px, calc((100vw - 480px) / 2));
+  background: var(--teal);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+.brand { display: flex; align-items: center; gap: 10px; color: #fff; min-width: 0; }
+.brand-logo { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,.7); flex-shrink: 0; }
+.brand-name { font-weight: 700; font-size: 1rem; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top-nav { display: flex; gap: 4px; flex-shrink: 0; }
+.nav-link { color: #fff; padding: 8px 12px; border-radius: 999px; font-size: .95rem; min-height: 44px; display: inline-flex; align-items: center; }
+.nav-link:hover, .nav-link:active { background: rgba(255,255,255,.18); }
+
+/* ---------- Layout ---------- */
+main#app { max-width: 480px; margin: 0 auto; padding: 16px 16px 48px; }
+.screen h1 { font-size: 1.5rem; line-height: 1.4; margin: 4px 0 8px; color: var(--teal-dark); }
+.screen h2, #app > h2 { font-size: 1.15rem; margin: 24px 0 10px; color: var(--teal-dark); border-inline-start: 4px solid var(--orange); padding-inline-start: 10px; }
+.subtitle { color: var(--muted); margin: 0 0 16px; }
+.back-link { display: inline-block; margin-bottom: 8px; font-weight: 600; min-height: 44px; line-height: 44px; }
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: center;
+}
+.btn-primary { background: var(--teal); color: #fff; }
+.btn-primary:hover, .btn-primary:active { background: var(--teal-dark); }
+.btn-accent { background: var(--orange); color: #fff; }
+.btn-accent:hover, .btn-accent:active { background: var(--orange-dark); }
+.btn-ghost { background: var(--white); color: var(--teal); border: 2px solid var(--teal); }
+.btn-block { display: flex; width: 100%; }
+.btn-row { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+.btn[disabled] {
+  /* A real disabled look (grey + muted text) instead of an opacity wash,
+     which made the orange "أنهيت الدرس" button pale peach with white text. */
+  background: #E5E7EB;
+  color: #6B7280;
+  border-color: transparent;
+  opacity: 1;
+  cursor: not-allowed;
+}
+.btn-ghost[disabled] { border-color: #D1D5DB; }
+
+/* ---------- Home ---------- */
+.hero { text-align: center; padding: 8px 4px 0; }
+.hero h1 { font-size: 1.7rem; }
+.hero-avatar { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: 8px auto; border: 4px solid var(--teal-light); box-shadow: 0 0 0 6px var(--teal-light), var(--shadow); }
+
+.char-picker { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.char-card {
+  position: relative;
+  background: var(--white);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 8px;
+  text-align: center;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: var(--shadow);
+}
+.char-card.selected::after {
+  content: "✓";
+  position: absolute; top: 8px; inset-inline-start: 8px;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--orange); color: #fff; font-size: .85rem; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,.2);
+}
+.char-card img { width: 96px; height: 120px; object-fit: cover; object-position: top center; border-radius: 12px; margin: 0 auto 8px; }
+.char-card .char-name { font-weight: 700; font-size: 1.05rem; color: var(--ink); display: block; }
+.char-card .char-role { font-size: .85rem; color: var(--muted); display: block; }
+.char-card.selected { border-color: var(--orange); background: #FFF7ED; box-shadow: 0 0 0 2px var(--orange); }
+.char-card.selected .char-name { color: var(--orange-dark); }
+
+.progress-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; }
+.progress-summary .stat-num { font-size: 1.5rem; font-weight: 800; color: var(--teal); display: block; line-height: 1.2; }
+.progress-summary .stat-label { font-size: .85rem; color: var(--muted); }
+
+/* ---------- Levels / lessons lists ---------- */
+.level-grid { display: flex; flex-direction: column; gap: 12px; }
+.level-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 18px; box-shadow: var(--shadow); color: var(--ink); min-height: 72px;
+}
+.level-card:hover, .level-card:active { border-color: var(--teal); }
+.level-badge {
+  width: 56px; height: 56px; border-radius: 14px; background: var(--teal); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.25rem; flex-shrink: 0;
+}
+.level-info { flex: 1; min-width: 0; }
+.level-info .level-title { font-weight: 700; font-size: 1.15rem; display: block; }
+.level-info .level-meta { color: var(--muted); font-size: .9rem; display: block; }
+.level-arrow { color: var(--orange); font-weight: 800; font-size: 1.3rem; flex-shrink: 0; }
+
+.lesson-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.lesson-row {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 12px 14px; box-shadow: var(--shadow); color: var(--ink); min-height: 64px;
+}
+.lesson-row:hover, .lesson-row:active { border-color: var(--teal); }
+.lesson-num {
+  width: 40px; height: 40px; border-radius: 50%; background: var(--teal-light); color: var(--teal-dark);
+  display: flex; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0;
+}
+.lesson-row.done .lesson-num { background: var(--green); color: #fff; }
+.lesson-titles { flex: 1; min-width: 0; }
+.lesson-titles .de { font-weight: 700; display: block; line-height: 1.4; }
+.lesson-titles .ar { color: var(--muted); font-size: .9rem; display: block; }
+.lesson-check { color: var(--green); font-weight: 800; font-size: 1.2rem; flex-shrink: 0; }
+.lesson-row.shell { opacity: .85; }
+.shell-tag { font-size: .75rem; background: #FEF3C7; color: #92400E; border-radius: 999px; padding: 2px 8px; margin-inline-start: 6px; white-space: nowrap; }
+
+/* ---------- Lesson view ---------- */
+.lesson-head { display: flex; gap: 14px; align-items: flex-start; }
+.lesson-avatar { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; object-position: top center; border: 3px solid var(--teal-light); flex-shrink: 0; }
+.lesson-head h1 { margin: 0; font-size: 1.35rem; }
+.lesson-head .ar-title { color: var(--muted); margin: 2px 0 0; }
+.meta-line { font-size: .95rem; margin: 4px 0; }
+.meta-line strong { color: var(--teal-dark); }
+
+.notice {
+  background: #FEF3C7; border: 1px solid #FCD34D; color: #92400E;
+  border-radius: 12px; padding: 12px 14px; margin: 12px 0; font-weight: 600;
+}
+.explain { white-space: pre-wrap; }
+
+.example-row, .vocab-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.example-row:last-child, .vocab-row:last-child { border-bottom: none; }
+.example-text, .vocab-text { flex: 1; min-width: 0; }
+.example-text .de, .vocab-text .de { font-weight: 700; font-size: 1.05rem; letter-spacing: .01em; display: block; direction: ltr; text-align: right; }
+
+/* German words inside Arabic sentences (explanation + meta lines):
+   isolated LTR, teal + bold, so they no longer blur into the Arabic flow. */
+.de-term { direction: ltr; unicode-bidi: isolate; color: var(--teal-dark); font-weight: 700; }
+.example-text .ar, .vocab-text .ar { color: var(--muted); font-size: .92rem; display: block; }
+
+.speak-btn {
+  flex-shrink: 0; min-width: 44px; min-height: 44px; border-radius: 50%;
+  border: 2px solid var(--teal); background: var(--white); color: var(--teal);
+  font-size: 1.1rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+}
+.speak-btn:hover, .speak-btn:active { background: var(--teal-light); }
+.speak-btn.speaking { background: var(--teal); color: #fff; }
+
+.progress-bar { height: 12px; background: #E7E5E4; border-radius: 999px; overflow: hidden; margin: 6px 0 2px; }
+.progress-bar > span { display: block; height: 100%; background: var(--orange); border-radius: 999px; transition: width .3s ease; }
+.progress-text { font-size: .9rem; color: var(--muted); }
+
+/* ---------- Exercises ---------- */
+.exercise { border-top: 1px solid var(--border); padding: 16px 0; }
+.exercise:first-of-type { border-top: none; }
+.exercise .ex-q { font-weight: 700; font-size: 1.05rem; margin: 0 0 4px; direction: ltr; text-align: right; }
+.exercise .ex-prompt { color: var(--muted); margin: 0 0 12px; }
+.options { display: grid; gap: 10px; }
+.option-btn {
+  min-height: 48px; padding: 12px 14px; border-radius: 12px; border: 2px solid var(--border);
+  background: var(--white); font-family: inherit; font-size: 1rem; cursor: pointer; text-align: start;
+}
+.option-btn:hover { border-color: var(--teal); }
+.option-btn.correct { border-color: var(--green); background: #F0FDF4; color: var(--green); font-weight: 700; }
+.option-btn.correct::before { content: "✓ "; }
+.option-btn.wrong { border-color: var(--red); background: #FEF2F2; color: var(--red); }
+.option-btn.wrong::before { content: "✗ "; }
+.option-btn:disabled { cursor: default; }
+
+.fill-input, .speak-input {
+  width: 100%; min-height: 48px; padding: 12px 14px; border: 2px solid var(--border);
+  border-radius: 12px; font-size: 1.05rem; font-family: inherit; background: var(--white); color: var(--ink);
+}
+.fill-input:focus, .speak-input:focus { border-color: var(--teal); outline: none; }
+.ex-feedback { margin: 10px 0 0; font-weight: 600; min-height: 1.5em; }
+.ex-feedback.good { color: var(--green); }
+.ex-feedback.bad { color: var(--red); }
+.ex-feedback.info { color: var(--muted); }
+.ex-done-badge { color: var(--green); font-weight: 700; }
+.mic-btn { min-width: 56px; min-height: 56px; border-radius: 50%; font-size: 1.4rem; background: var(--orange); color: #fff; border: none; cursor: pointer; }
+.mic-btn.listening { background: var(--red); animation: pulse 1s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(220,38,38,.4); } 70% { box-shadow: 0 0 0 12px rgba(220,38,38,0); } 100% { box-shadow: 0 0 0 0 rgba(220,38,38,0); } }
+.speak-row { display: flex; gap: 10px; align-items: center; }
+.speak-row .speak-input { flex: 1; }
+
+/* ---------- Chat ---------- */
+#chat-root { min-height: 60vh; }
+.chat-fallback { text-align: center; padding: 48px 16px; color: var(--muted); }
+.chat-char-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.chat-char-bar img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: top center; border: 2px solid var(--teal-light); }
+
+/* ---------- Conversation avatar ---------- */
+/* The avatar photo is a real portrait of a real person: frame it as a 4:3
+   banner pinned to the TOP of the photo. Both portraits keep the face in
+   the top ~40% of the frame, so object-position top guarantees the whole
+   face (the character's identity) is visible. object-fit: cover keeps the
+   photo undistorted, and the classroom background stays visible around
+   the head and shoulders. (The 84px lesson avatar is untouched.) */
+.conv-header { margin-bottom: 12px; }
+.conv-avatar {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 0%;
+  border-radius: var(--radius);
+  border: 2px solid var(--teal-light);
+}
+.conv-header .avatar-wrap { display: block; width: 100%; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: min(480px, calc(100vw - 32px));
+  background: var(--teal-dark); color: #fff;
+  padding: 14px 20px; border-radius: 12px; font-weight: 700; font-size: 1.05rem;
+  border: 1px solid rgba(255,255,255,.22);
+  box-shadow: 0 8px 28px rgba(0,0,0,.3); z-index: 100; text-align: center;
+}
+.toast.show { animation: toast-in .25s ease; }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+.empty-state { text-align: center; color: var(--muted); padding: 32px 16px; }
+.error-state { text-align: center; padding: 32px 16px; }
+
+@media (max-width: 480px) {
+  /* The full brand name ("اتكلم ألمانى مع هير وائل") was truncating with an
+     ellipsis at 390px next to the two nav links — shrink logo, brand text
+     and nav padding so the whole name fits. */
+  .app-header { padding: 8px 12px; gap: 6px; }
+  .brand { gap: 8px; }
+  .brand-logo { width: 34px; height: 34px; }
+  .brand-name { font-size: .88rem; }
+  .nav-link { padding: 8px 9px; font-size: .88rem; }
+}
+
+@media (max-width: 380px) {
+  .brand-name { font-size: .82rem; }
+  .nav-link { padding: 8px; }
+  .char-card img { width: 80px; height: 100px; }
+}
+
+/* ---------- Real-voice video (SadTalker clips) ---------- */
+/* A clip plays in the same 4:3 top-anchored frame as the photo, never
+   squeezed into the small round avatar. While a clip plays, the photo
+   (and the simulated mouth overlay) is hidden; the engine removes the
+   video and restores the photo when it ends or fails. */
+.voice-video {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 0%;
+  border-radius: var(--radius);
+  border: 2px solid var(--teal-light);
+  background: #000;
+  display: block;
+}
+.conv-header.voice-video-active .avatar-wrap,
+.conv-header.voice-video-active .conv-avatar { display: none; }
+
+/* Inline video stage inside a lesson view (appears only while a clip
+   with needs_video plays, then hides again). */
+.lesson-video-stage { margin: 12px 0 4px; }
+.lesson-video-stage[hidden] { display: none; }
+
+/* ---------- Voice-only conversation ---------- */
+/* Status line only — never the spoken text. */
+.conv-status {
+  text-align: center;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-light);
+  border-radius: 999px;
+  padding: 8px 14px;
+  margin: 0 0 12px;
+}
+.conv-fallback-note { font-size: .85rem; color: var(--muted); text-align: center; margin: 4px 0 8px; }
+
+/* Topic picker (was unstyled) */
+.conv-topics-label { font-weight: 700; margin-bottom: 8px; }
+.conv-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.conv-chip {
+  min-height: 44px; padding: 8px 16px; border-radius: 999px;
+  border: 2px solid var(--teal); background: var(--white); color: var(--teal);
+  font-family: inherit; font-size: 1rem; font-weight: 700; cursor: pointer;
+}
+.conv-chip.selected { background: var(--teal); color: #fff; }
+.conv-free-topic {
+  width: 100%; min-height: 48px; padding: 12px 14px; border: 2px solid var(--border);
+  border-radius: 12px; font-size: 1rem; font-family: inherit; margin-bottom: 10px;
+  background: var(--white); color: var(--ink);
+}
+.conv-start {
+  width: 100%; min-height: 48px; border: none; border-radius: 12px;
+  background: var(--orange); color: #fff; font-family: inherit;
+  font-size: 1.05rem; font-weight: 700; cursor: pointer;
+}
+.conv-topics.conv-started { opacity: .75; }
+
+/* Student messages only — the character's replies are spoken, not shown. */
+.conv-log { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.conv-bubble { max-width: 85%; padding: 10px 14px; border-radius: 14px; }
+.conv-bubble.conv-student { align-self: flex-start; background: var(--teal); color: #fff; border-start-start-radius: 4px; }
+.conv-bubble .conv-de { font-weight: 700; direction: ltr; text-align: right; }
+
+/* Mic-primary input row: mic first and biggest, text is the fallback. */
+.conv-input-row { display: flex; gap: 10px; align-items: center; }
+.conv-input-row .conv-input {
+  flex: 1; min-width: 0; min-height: 48px; padding: 12px 14px;
+  border: 2px solid var(--border); border-radius: 12px; font-size: 1rem;
+  font-family: inherit; background: var(--white); color: var(--ink);
+}
+.conv-send {
+  min-height: 48px; padding: 12px 18px; border: none; border-radius: 12px;
+  background: var(--teal); color: #fff; font-family: inherit;
+  font-size: 1rem; font-weight: 700; cursor: pointer; flex-shrink: 0;
+}
+.conv-mic-primary {
+  min-width: 56px; min-height: 56px; border-radius: 50%; font-size: 1.5rem;
+  background: var(--orange); color: #fff; border: none; cursor: pointer; flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(249,115,22,.45);
+}
+.conv-mic-primary.listening { background: var(--red); animation: pulse 1s infinite; }
+.conv-mic-primary:disabled { box-shadow: none; }
+.conv-mic-primary:disabled, .conv-send:disabled, .conv-input:disabled { opacity: .55; cursor: not-allowed; }
+.conv-name-wrap .conv-name { font-weight: 800; font-size: 1.1rem; }
+.conv-name-wrap .conv-name-ar { color: var(--muted); font-size: .92rem; }
+
+/* ---------- Speak-exercise model sentence ---------- */
+.model-say-row { display: flex; align-items: center; gap: 10px; margin: 6px 0 12px; }
+.model-say-label { color: var(--muted); font-size: .92rem; }
