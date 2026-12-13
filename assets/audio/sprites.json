@@ -1,0 +1,4317 @@
+{
+ "a1-01_ex1_asmaa": {
+  "dur": 2.64,
+  "file": "sprite_asmaa.mp3",
+  "start": 0.06
+ },
+ "a1-01_ex1_wael": {
+  "dur": 3.24,
+  "file": "sprite_wael.mp3",
+  "start": 0.06
+ },
+ "a1-01_ex2_asmaa": {
+  "dur": 1.6,
+  "file": "sprite_asmaa.mp3",
+  "start": 2.7
+ },
+ "a1-01_ex2_wael": {
+  "dur": 1.36,
+  "file": "sprite_wael.mp3",
+  "start": 3.3
+ },
+ "a1-01_ex3_asmaa": {
+  "dur": 1.68,
+  "file": "sprite_asmaa.mp3",
+  "start": 4.3
+ },
+ "a1-01_ex3_wael": {
+  "dur": 2.76,
+  "file": "sprite_wael.mp3",
+  "start": 4.66
+ },
+ "a1-01_ex4_asmaa": {
+  "dur": 2.16,
+  "file": "sprite_asmaa.mp3",
+  "start": 5.98
+ },
+ "a1-01_ex4_wael": {
+  "dur": 1.56,
+  "file": "sprite_wael.mp3",
+  "start": 7.42
+ },
+ "a1-01_ex5_asmaa": {
+  "dur": 2.04,
+  "file": "sprite_asmaa.mp3",
+  "start": 8.14
+ },
+ "a1-01_ex5_wael": {
+  "dur": 2.56,
+  "file": "sprite_wael.mp3",
+  "start": 8.98
+ },
+ "a1-01_ex6_asmaa": {
+  "dur": 2.08,
+  "file": "sprite_asmaa.mp3",
+  "start": 10.18
+ },
+ "a1-01_ex6_wael": {
+  "dur": 2.0,
+  "file": "sprite_wael.mp3",
+  "start": 11.54
+ },
+ "a1-01_q3_asmaa": {
+  "dur": 0.28,
+  "file": "sprite_asmaa.mp3",
+  "start": 25.14
+ },
+ "a1-01_q3_wael": {
+  "dur": 1.0,
+  "file": "sprite_wael.mp3",
+  "start": 24.26
+ },
+ "a1-01_v1_asmaa": {
+  "dur": 1.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 12.26
+ },
+ "a1-01_v1_wael": {
+  "dur": 1.2,
+  "file": "sprite_wael.mp3",
+  "start": 13.54
+ },
+ "a1-01_v2_asmaa": {
+  "dur": 1.6,
+  "file": "sprite_asmaa.mp3",
+  "start": 13.78
+ },
+ "a1-01_v2_wael": {
+  "dur": 1.72,
+  "file": "sprite_wael.mp3",
+  "start": 14.74
+ },
+ "a1-01_v3_asmaa": {
+  "dur": 1.56,
+  "file": "sprite_asmaa.mp3",
+  "start": 15.38
+ },
+ "a1-01_v3_wael": {
+  "dur": 1.12,
+  "file": "sprite_wael.mp3",
+  "start": 16.46
+ },
+ "a1-01_v4_asmaa": {
+  "dur": 1.68,
+  "file": "sprite_asmaa.mp3",
+  "start": 16.94
+ },
+ "a1-01_v4_wael": {
+  "dur": 0.32,
+  "file": "sprite_wael.mp3",
+  "start": 17.58
+ },
+ "a1-01_v5_asmaa": {
+  "dur": 1.6,
+  "file": "sprite_asmaa.mp3",
+  "start": 18.62
+ },
+ "a1-01_v5_wael": {
+  "dur": 1.72,
+  "file": "sprite_wael.mp3",
+  "start": 17.9
+ },
+ "a1-01_v6_asmaa": {
+  "dur": 1.64,
+  "file": "sprite_asmaa.mp3",
+  "start": 20.22
+ },
+ "a1-01_v6_wael": {
+  "dur": 2.12,
+  "file": "sprite_wael.mp3",
+  "start": 19.62
+ },
+ "a1-01_v7_asmaa": {
+  "dur": 1.68,
+  "file": "sprite_asmaa.mp3",
+  "start": 21.86
+ },
+ "a1-01_v7_wael": {
+  "dur": 1.4,
+  "file": "sprite_wael.mp3",
+  "start": 21.74
+ },
+ "a1-01_v8_asmaa": {
+  "dur": 1.6,
+  "file": "sprite_asmaa.mp3",
+  "start": 23.54
+ },
+ "a1-01_v8_wael": {
+  "dur": 1.12,
+  "file": "sprite_wael.mp3",
+  "start": 23.14
+ },
+ "a1-02_ex1_asmaa": {
+  "dur": 2.56,
+  "file": "sprite_asmaa.mp3",
+  "start": 25.42
+ },
+ "a1-02_ex1_wael": {
+  "dur": 2.64,
+  "file": "sprite_wael.mp3",
+  "start": 25.26
+ },
+ "a1-02_ex2_asmaa": {
+  "dur": 2.08,
+  "file": "sprite_asmaa.mp3",
+  "start": 27.98
+ },
+ "a1-02_ex2_wael": {
+  "dur": 2.88,
+  "file": "sprite_wael.mp3",
+  "start": 27.9
+ },
+ "a1-02_ex3_asmaa": {
+  "dur": 0.36,
+  "file": "sprite_asmaa.mp3",
+  "start": 30.06
+ },
+ "a1-02_ex3_wael": {
+  "dur": 2.08,
+  "file": "sprite_wael.mp3",
+  "start": 30.78
+ },
+ "a1-02_ex4_asmaa": {
+  "dur": 2.48,
+  "file": "sprite_asmaa.mp3",
+  "start": 30.42
+ },
+ "a1-02_ex4_wael": {
+  "dur": 2.44,
+  "file": "sprite_wael.mp3",
+  "start": 32.86
+ },
+ "a1-02_ex5_asmaa": {
+  "dur": 3.08,
+  "file": "sprite_asmaa.mp3",
+  "start": 32.9
+ },
+ "a1-02_ex5_wael": {
+  "dur": 5.28,
+  "file": "sprite_wael.mp3",
+  "start": 35.3
+ },
+ "a1-02_ex6_asmaa": {
+  "dur": 2.2,
+  "file": "sprite_asmaa.mp3",
+  "start": 35.98
+ },
+ "a1-02_ex6_wael": {
+  "dur": 3.08,
+  "file": "sprite_wael.mp3",
+  "start": 40.58
+ },
+ "a1-02_q3_asmaa": {
+  "dur": 0.76,
+  "file": "sprite_asmaa.mp3",
+  "start": 57.34
+ },
+ "a1-02_q3_wael": {
+  "dur": 1.08,
+  "file": "sprite_wael.mp3",
+  "start": 66.78
+ },
+ "a1-02_v1_asmaa": {
+  "dur": 1.88,
+  "file": "sprite_asmaa.mp3",
+  "start": 38.18
+ },
+ "a1-02_v1_wael": {
+  "dur": 3.84,
+  "file": "sprite_wael.mp3",
+  "start": 43.66
+ },
+ "a1-02_v2_asmaa": {
+  "dur": 2.76,
+  "file": "sprite_asmaa.mp3",
+  "start": 40.06
+ },
+ "a1-02_v2_wael": {
+  "dur": 3.56,
+  "file": "sprite_wael.mp3",
+  "start": 47.5
+ },
+ "a1-02_v3_asmaa": {
+  "dur": 4.68,
+  "file": "sprite_asmaa.mp3",
+  "start": 42.82
+ },
+ "a1-02_v3_wael": {
+  "dur": 4.32,
+  "file": "sprite_wael.mp3",
+  "start": 51.06
+ },
+ "a1-02_v4_asmaa": {
+  "dur": 3.68,
+  "file": "sprite_asmaa.mp3",
+  "start": 47.5
+ },
+ "a1-02_v4_wael": {
+  "dur": 4.48,
+  "file": "sprite_wael.mp3",
+  "start": 55.38
+ },
+ "a1-02_v5_asmaa": {
+  "dur": 0.24,
+  "file": "sprite_asmaa.mp3",
+  "start": 51.18
+ },
+ "a1-02_v5_wael": {
+  "dur": 1.28,
+  "file": "sprite_wael.mp3",
+  "start": 59.86
+ },
+ "a1-02_v6_asmaa": {
+  "dur": 1.36,
+  "file": "sprite_asmaa.mp3",
+  "start": 51.42
+ },
+ "a1-02_v6_wael": {
+  "dur": 1.56,
+  "file": "sprite_wael.mp3",
+  "start": 61.14
+ },
+ "a1-02_v7_asmaa": {
+  "dur": 2.0,
+  "file": "sprite_asmaa.mp3",
+  "start": 52.78
+ },
+ "a1-02_v7_wael": {
+  "dur": 2.0,
+  "file": "sprite_wael.mp3",
+  "start": 62.7
+ },
+ "a1-02_v8_asmaa": {
+  "dur": 2.56,
+  "file": "sprite_asmaa.mp3",
+  "start": 54.78
+ },
+ "a1-02_v8_wael": {
+  "dur": 2.08,
+  "file": "sprite_wael.mp3",
+  "start": 64.7
+ },
+ "a1-03_ex1_asmaa": {
+  "dur": 2.36,
+  "file": "sprite_asmaa.mp3",
+  "start": 58.1
+ },
+ "a1-03_ex1_wael": {
+  "dur": 2.32,
+  "file": "sprite_wael.mp3",
+  "start": 67.86
+ },
+ "a1-03_ex2_asmaa": {
+  "dur": 2.32,
+  "file": "sprite_asmaa.mp3",
+  "start": 60.46
+ },
+ "a1-03_ex2_wael": {
+  "dur": 2.12,
+  "file": "sprite_wael.mp3",
+  "start": 70.18
+ },
+ "a1-03_ex3_asmaa": {
+  "dur": 1.92,
+  "file": "sprite_asmaa.mp3",
+  "start": 62.78
+ },
+ "a1-03_ex3_wael": {
+  "dur": 1.88,
+  "file": "sprite_wael.mp3",
+  "start": 72.3
+ },
+ "a1-03_ex4_asmaa": {
+  "dur": 3.6,
+  "file": "sprite_asmaa.mp3",
+  "start": 64.7
+ },
+ "a1-03_ex4_wael": {
+  "dur": 3.28,
+  "file": "sprite_wael.mp3",
+  "start": 74.18
+ },
+ "a1-03_ex5_asmaa": {
+  "dur": 1.72,
+  "file": "sprite_asmaa.mp3",
+  "start": 68.3
+ },
+ "a1-03_ex5_wael": {
+  "dur": 1.68,
+  "file": "sprite_wael.mp3",
+  "start": 77.46
+ },
+ "a1-03_ex6_asmaa": {
+  "dur": 3.84,
+  "file": "sprite_asmaa.mp3",
+  "start": 70.02
+ },
+ "a1-03_ex6_wael": {
+  "dur": 3.12,
+  "file": "sprite_wael.mp3",
+  "start": 79.14
+ },
+ "a1-03_q3_asmaa": {
+  "dur": 1.16,
+  "file": "sprite_asmaa.mp3",
+  "start": 88.7
+ },
+ "a1-03_q3_wael": {
+  "dur": 0.72,
+  "file": "sprite_wael.mp3",
+  "start": 96.86
+ },
+ "a1-03_v1_asmaa": {
+  "dur": 1.32,
+  "file": "sprite_asmaa.mp3",
+  "start": 73.86
+ },
+ "a1-03_v1_wael": {
+  "dur": 1.72,
+  "file": "sprite_wael.mp3",
+  "start": 82.26
+ },
+ "a1-03_v2_asmaa": {
+  "dur": 1.76,
+  "file": "sprite_asmaa.mp3",
+  "start": 75.18
+ },
+ "a1-03_v2_wael": {
+  "dur": 2.12,
+  "file": "sprite_wael.mp3",
+  "start": 83.98
+ },
+ "a1-03_v3_asmaa": {
+  "dur": 1.44,
+  "file": "sprite_asmaa.mp3",
+  "start": 76.94
+ },
+ "a1-03_v3_wael": {
+  "dur": 1.12,
+  "file": "sprite_wael.mp3",
+  "start": 86.1
+ },
+ "a1-03_v4_asmaa": {
+  "dur": 2.44,
+  "file": "sprite_asmaa.mp3",
+  "start": 78.38
+ },
+ "a1-03_v4_wael": {
+  "dur": 1.36,
+  "file": "sprite_wael.mp3",
+  "start": 87.22
+ },
+ "a1-03_v5_asmaa": {
+  "dur": 1.48,
+  "file": "sprite_asmaa.mp3",
+  "start": 80.82
+ },
+ "a1-03_v5_wael": {
+  "dur": 1.68,
+  "file": "sprite_wael.mp3",
+  "start": 88.58
+ },
+ "a1-03_v6_asmaa": {
+  "dur": 1.32,
+  "file": "sprite_asmaa.mp3",
+  "start": 82.3
+ },
+ "a1-03_v6_wael": {
+  "dur": 1.28,
+  "file": "sprite_wael.mp3",
+  "start": 90.26
+ },
+ "a1-03_v7_asmaa": {
+  "dur": 2.84,
+  "file": "sprite_asmaa.mp3",
+  "start": 83.62
+ },
+ "a1-03_v7_wael": {
+  "dur": 3.12,
+  "file": "sprite_wael.mp3",
+  "start": 91.54
+ },
+ "a1-03_v8_asmaa": {
+  "dur": 2.24,
+  "file": "sprite_asmaa.mp3",
+  "start": 86.46
+ },
+ "a1-03_v8_wael": {
+  "dur": 2.2,
+  "file": "sprite_wael.mp3",
+  "start": 94.66
+ },
+ "a1-04_ex1_asmaa": {
+  "dur": 2.2,
+  "file": "sprite_asmaa.mp3",
+  "start": 89.86
+ },
+ "a1-04_ex1_wael": {
+  "dur": 2.28,
+  "file": "sprite_wael.mp3",
+  "start": 97.58
+ },
+ "a1-04_ex2_asmaa": {
+  "dur": 2.04,
+  "file": "sprite_asmaa.mp3",
+  "start": 92.06
+ },
+ "a1-04_ex2_wael": {
+  "dur": 2.68,
+  "file": "sprite_wael.mp3",
+  "start": 99.86
+ },
+ "a1-04_ex3_asmaa": {
+  "dur": 2.36,
+  "file": "sprite_asmaa.mp3",
+  "start": 94.1
+ },
+ "a1-04_ex3_wael": {
+  "dur": 2.12,
+  "file": "sprite_wael.mp3",
+  "start": 102.54
+ },
+ "a1-04_ex4_asmaa": {
+  "dur": 2.36,
+  "file": "sprite_asmaa.mp3",
+  "start": 96.46
+ },
+ "a1-04_ex4_wael": {
+  "dur": 2.56,
+  "file": "sprite_wael.mp3",
+  "start": 104.66
+ },
+ "a1-04_ex5_asmaa": {
+  "dur": 2.44,
+  "file": "sprite_asmaa.mp3",
+  "start": 98.82
+ },
+ "a1-04_ex5_wael": {
+  "dur": 3.96,
+  "file": "sprite_wael.mp3",
+  "start": 107.22
+ },
+ "a1-04_ex6_asmaa": {
+  "dur": 2.2,
+  "file": "sprite_asmaa.mp3",
+  "start": 101.26
+ },
+ "a1-04_ex6_wael": {
+  "dur": 2.52,
+  "file": "sprite_wael.mp3",
+  "start": 111.18
+ },
+ "a1-04_q3_asmaa": {
+  "dur": 1.8,
+  "file": "sprite_asmaa.mp3",
+  "start": 117.46
+ },
+ "a1-04_q3_wael": {
+  "dur": 0.76,
+  "file": "sprite_wael.mp3",
+  "start": 124.7
+ },
+ "a1-04_v1_asmaa": {
+  "dur": 2.36,
+  "file": "sprite_asmaa.mp3",
+  "start": 103.46
+ },
+ "a1-04_v1_wael": {
+  "dur": 1.48,
+  "file": "sprite_wael.mp3",
+  "start": 113.7
+ },
+ "a1-04_v2_asmaa": {
+  "dur": 1.56,
+  "file": "sprite_asmaa.mp3",
+  "start": 105.82
+ },
+ "a1-04_v2_wael": {
+  "dur": 1.52,
+  "file": "sprite_wael.mp3",
+  "start": 115.18
+ },
+ "a1-04_v3_asmaa": {
+  "dur": 1.24,
+  "file": "sprite_asmaa.mp3",
+  "start": 107.38
+ },
+ "a1-04_v3_wael": {
+  "dur": 1.6,
+  "file": "sprite_wael.mp3",
+  "start": 116.7
+ },
+ "a1-04_v4_asmaa": {
+  "dur": 3.32,
+  "file": "sprite_asmaa.mp3",
+  "start": 108.62
+ },
+ "a1-04_v4_wael": {
+  "dur": 2.36,
+  "file": "sprite_wael.mp3",
+  "start": 118.3
+ },
+ "a1-04_v5_asmaa": {
+  "dur": 1.4,
+  "file": "sprite_asmaa.mp3",
+  "start": 111.94
+ },
+ "a1-04_v5_wael": {
+  "dur": 1.24,
+  "file": "sprite_wael.mp3",
+  "start": 120.66
+ },
+ "a1-04_v6_asmaa": {
+  "dur": 1.6,
+  "file": "sprite_asmaa.mp3",
+  "start": 113.34
+ },
+ "a1-04_v6_wael": {
+  "dur": 0.2,
+  "file": "sprite_wael.mp3",
+  "start": 121.9
+ },
+ "a1-04_v7_asmaa": {
+  "dur": 1.24,
+  "file": "sprite_asmaa.mp3",
+  "start": 114.94
+ },
+ "a1-04_v7_wael": {
+  "dur": 1.0,
+  "file": "sprite_wael.mp3",
+  "start": 122.1
+ },
+ "a1-04_v8_asmaa": {
+  "dur": 1.28,
+  "file": "sprite_asmaa.mp3",
+  "start": 116.18
+ },
+ "a1-04_v8_wael": {
+  "dur": 1.6,
+  "file": "sprite_wael.mp3",
+  "start": 123.1
+ },
+ "a1-05_ex1_asmaa": {
+  "dur": 1.64,
+  "file": "sprite_asmaa.mp3",
+  "start": 119.26
+ },
+ "a1-05_ex1_wael": {
+  "dur": 1.88,
+  "file": "sprite_wael.mp3",
+  "start": 125.46
+ },
+ "a1-05_ex2_asmaa": {
+  "dur": 0.44,
+  "file": "sprite_asmaa.mp3",
+  "start": 120.9
+ },
+ "a1-05_ex2_wael": {
+  "dur": 2.08,
+  "file": "sprite_wael.mp3",
+  "start": 127.34
+ },
+ "a1-05_ex3_asmaa": {
+  "dur": 3.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 121.34
+ },
+ "a1-05_ex3_wael": {
+  "dur": 2.48,
+  "file": "sprite_wael.mp3",
+  "start": 129.421
+ },
+ "a1-05_ex4_asmaa": {
+  "dur": 2.12,
+  "file": "sprite_asmaa.mp3",
+  "start": 124.86
+ },
+ "a1-05_ex4_wael": {
+  "dur": 3.16,
+  "file": "sprite_wael.mp3",
+  "start": 131.901
+ },
+ "a1-05_ex5_asmaa": {
+  "dur": 1.28,
+  "file": "sprite_asmaa.mp3",
+  "start": 126.98
+ },
+ "a1-05_ex5_wael": {
+  "dur": 2.52,
+  "file": "sprite_wael.mp3",
+  "start": 135.061
+ },
+ "a1-05_ex6_asmaa": {
+  "dur": 1.48,
+  "file": "sprite_asmaa.mp3",
+  "start": 128.26
+ },
+ "a1-05_ex6_wael": {
+  "dur": 2.32,
+  "file": "sprite_wael.mp3",
+  "start": 137.581
+ },
+ "a1-05_q3_asmaa": {
+  "dur": 1.2,
+  "file": "sprite_asmaa.mp3",
+  "start": 141.18
+ },
+ "a1-05_q3_wael": {
+  "dur": 1.28,
+  "file": "sprite_wael.mp3",
+  "start": 148.701
+ },
+ "a1-05_v1_asmaa": {
+  "dur": 1.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 129.74
+ },
+ "a1-05_v1_wael": {
+  "dur": 1.4,
+  "file": "sprite_wael.mp3",
+  "start": 139.901
+ },
+ "a1-05_v2_asmaa": {
+  "dur": 1.48,
+  "file": "sprite_asmaa.mp3",
+  "start": 131.26
+ },
+ "a1-05_v2_wael": {
+  "dur": 1.28,
+  "file": "sprite_wael.mp3",
+  "start": 141.301
+ },
+ "a1-05_v3_asmaa": {
+  "dur": 1.32,
+  "file": "sprite_asmaa.mp3",
+  "start": 132.74
+ },
+ "a1-05_v3_wael": {
+  "dur": 1.68,
+  "file": "sprite_wael.mp3",
+  "start": 142.581
+ },
+ "a1-05_v4_asmaa": {
+  "dur": 0.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 134.06
+ },
+ "a1-05_v4_wael": {
+  "dur": 1.16,
+  "file": "sprite_wael.mp3",
+  "start": 144.261
+ },
+ "a1-05_v5_asmaa": {
+  "dur": 0.96,
+  "file": "sprite_asmaa.mp3",
+  "start": 134.58
+ },
+ "a1-05_v5_wael": {
+  "dur": 0.2,
+  "file": "sprite_wael.mp3",
+  "start": 145.421
+ },
+ "a1-05_v6_asmaa": {
+  "dur": 1.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 135.54
+ },
+ "a1-05_v6_wael": {
+  "dur": 1.08,
+  "file": "sprite_wael.mp3",
+  "start": 145.621
+ },
+ "a1-05_v7_asmaa": {
+  "dur": 4.12,
+  "file": "sprite_asmaa.mp3",
+  "start": 137.06
+ },
+ "a1-05_v7_wael": {
+  "dur": 2.0,
+  "file": "sprite_wael.mp3",
+  "start": 146.701
+ },
+ "a1-06_ex1_asmaa": {
+  "dur": 2.36,
+  "file": "sprite_asmaa.mp3",
+  "start": 142.38
+ },
+ "a1-06_ex1_wael": {
+  "dur": 2.0,
+  "file": "sprite_wael.mp3",
+  "start": 149.981
+ },
+ "a1-06_ex2_asmaa": {
+  "dur": 2.2,
+  "file": "sprite_asmaa.mp3",
+  "start": 144.74
+ },
+ "a1-06_ex2_wael": {
+  "dur": 4.12,
+  "file": "sprite_wael.mp3",
+  "start": 151.981
+ },
+ "a1-06_ex3_asmaa": {
+  "dur": 2.48,
+  "file": "sprite_asmaa.mp3",
+  "start": 146.94
+ },
+ "a1-06_ex3_wael": {
+  "dur": 5.72,
+  "file": "sprite_wael.mp3",
+  "start": 156.101
+ },
+ "a1-06_ex4_asmaa": {
+  "dur": 2.08,
+  "file": "sprite_asmaa.mp3",
+  "start": 149.42
+ },
+ "a1-06_ex4_wael": {
+  "dur": 2.28,
+  "file": "sprite_wael.mp3",
+  "start": 161.821
+ },
+ "a1-06_ex5_asmaa": {
+  "dur": 2.08,
+  "file": "sprite_asmaa.mp3",
+  "start": 151.501
+ },
+ "a1-06_ex5_wael": {
+  "dur": 2.2,
+  "file": "sprite_wael.mp3",
+  "start": 164.101
+ },
+ "a1-06_ex6_asmaa": {
+  "dur": 2.84,
+  "file": "sprite_asmaa.mp3",
+  "start": 153.581
+ },
+ "a1-06_ex6_wael": {
+  "dur": 2.72,
+  "file": "sprite_wael.mp3",
+  "start": 166.301
+ },
+ "a1-06_q3_asmaa": {
+  "dur": 0.8,
+  "file": "sprite_asmaa.mp3",
+  "start": 168.941
+ },
+ "a1-06_q3_wael": {
+  "dur": 1.16,
+  "file": "sprite_wael.mp3",
+  "start": 182.421
+ },
+ "a1-06_v1_asmaa": {
+  "dur": 2.04,
+  "file": "sprite_asmaa.mp3",
+  "start": 156.421
+ },
+ "a1-06_v1_wael": {
+  "dur": 1.12,
+  "file": "sprite_wael.mp3",
+  "start": 169.021
+ },
+ "a1-06_v2_asmaa": {
+  "dur": 2.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 158.461
+ },
+ "a1-06_v2_wael": {
+  "dur": 1.8,
+  "file": "sprite_wael.mp3",
+  "start": 170.141
+ },
+ "a1-06_v3_asmaa": {
+  "dur": 1.48,
+  "file": "sprite_asmaa.mp3",
+  "start": 160.981
+ },
+ "a1-06_v3_wael": {
+  "dur": 1.56,
+  "file": "sprite_wael.mp3",
+  "start": 171.941
+ },
+ "a1-06_v4_asmaa": {
+  "dur": 0.36,
+  "file": "sprite_asmaa.mp3",
+  "start": 162.461
+ },
+ "a1-06_v4_wael": {
+  "dur": 2.2,
+  "file": "sprite_wael.mp3",
+  "start": 173.501
+ },
+ "a1-06_v5_asmaa": {
+  "dur": 1.04,
+  "file": "sprite_asmaa.mp3",
+  "start": 162.821
+ },
+ "a1-06_v5_wael": {
+  "dur": 1.12,
+  "file": "sprite_wael.mp3",
+  "start": 175.701
+ },
+ "a1-06_v6_asmaa": {
+  "dur": 1.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 163.861
+ },
+ "a1-06_v6_wael": {
+  "dur": 1.4,
+  "file": "sprite_wael.mp3",
+  "start": 176.821
+ },
+ "a1-06_v7_asmaa": {
+  "dur": 2.12,
+  "file": "sprite_asmaa.mp3",
+  "start": 165.381
+ },
+ "a1-06_v7_wael": {
+  "dur": 1.68,
+  "file": "sprite_wael.mp3",
+  "start": 178.221
+ },
+ "a1-06_v8_asmaa": {
+  "dur": 1.44,
+  "file": "sprite_asmaa.mp3",
+  "start": 167.501
+ },
+ "a1-06_v8_wael": {
+  "dur": 2.52,
+  "file": "sprite_wael.mp3",
+  "start": 179.901
+ },
+ "a1-07_ex1_asmaa": {
+  "dur": 4.0,
+  "file": "sprite_asmaa.mp3",
+  "start": 169.741
+ },
+ "a1-07_ex1_wael": {
+  "dur": 2.72,
+  "file": "sprite_wael.mp3",
+  "start": 183.581
+ },
+ "a1-07_ex2_asmaa": {
+  "dur": 3.0,
+  "file": "sprite_asmaa.mp3",
+  "start": 173.741
+ },
+ "a1-07_ex2_wael": {
+  "dur": 2.2,
+  "file": "sprite_wael.mp3",
+  "start": 186.301
+ },
+ "a1-07_ex3_asmaa": {
+  "dur": 2.84,
+  "file": "sprite_asmaa.mp3",
+  "start": 176.741
+ },
+ "a1-07_ex3_wael": {
+  "dur": 2.84,
+  "file": "sprite_wael.mp3",
+  "start": 188.501
+ },
+ "a1-07_ex4_asmaa": {
+  "dur": 1.76,
+  "file": "sprite_asmaa.mp3",
+  "start": 179.581
+ },
+ "a1-07_ex4_wael": {
+  "dur": 2.2,
+  "file": "sprite_wael.mp3",
+  "start": 191.341
+ },
+ "a1-07_ex5_asmaa": {
+  "dur": 2.24,
+  "file": "sprite_asmaa.mp3",
+  "start": 181.341
+ },
+ "a1-07_ex5_wael": {
+  "dur": 4.52,
+  "file": "sprite_wael.mp3",
+  "start": 193.541
+ },
+ "a1-07_q3_asmaa": {
+  "dur": 2.16,
+  "file": "sprite_asmaa.mp3",
+  "start": 195.501
+ },
+ "a1-07_q3_wael": {
+  "dur": 0.2,
+  "file": "sprite_wael.mp3",
+  "start": 210.381
+ },
+ "a1-07_v1_asmaa": {
+  "dur": 0.84,
+  "file": "sprite_asmaa.mp3",
+  "start": 183.581
+ },
+ "a1-07_v1_wael": {
+  "dur": 1.28,
+  "file": "sprite_wael.mp3",
+  "start": 198.061
+ },
+ "a1-07_v2_asmaa": {
+  "dur": 2.0,
+  "file": "sprite_asmaa.mp3",
+  "start": 184.421
+ },
+ "a1-07_v2_wael": {
+  "dur": 1.04,
+  "file": "sprite_wael.mp3",
+  "start": 199.341
+ },
+ "a1-07_v3_asmaa": {
+  "dur": 1.68,
+  "file": "sprite_asmaa.mp3",
+  "start": 186.421
+ },
+ "a1-07_v3_wael": {
+  "dur": 1.48,
+  "file": "sprite_wael.mp3",
+  "start": 200.381
+ },
+ "a1-07_v4_asmaa": {
+  "dur": 1.36,
+  "file": "sprite_asmaa.mp3",
+  "start": 188.101
+ },
+ "a1-07_v4_wael": {
+  "dur": 1.52,
+  "file": "sprite_wael.mp3",
+  "start": 201.861
+ },
+ "a1-07_v5_asmaa": {
+  "dur": 2.32,
+  "file": "sprite_asmaa.mp3",
+  "start": 189.461
+ },
+ "a1-07_v5_wael": {
+  "dur": 1.76,
+  "file": "sprite_wael.mp3",
+  "start": 203.381
+ },
+ "a1-07_v6_asmaa": {
+  "dur": 0.92,
+  "file": "sprite_asmaa.mp3",
+  "start": 191.781
+ },
+ "a1-07_v6_wael": {
+  "dur": 1.0,
+  "file": "sprite_wael.mp3",
+  "start": 205.141
+ },
+ "a1-07_v7_asmaa": {
+  "dur": 1.12,
+  "file": "sprite_asmaa.mp3",
+  "start": 192.701
+ },
+ "a1-07_v7_wael": {
+  "dur": 2.24,
+  "file": "sprite_wael.mp3",
+  "start": 206.141
+ },
+ "a1-07_v8_asmaa": {
+  "dur": 1.68,
+  "file": "sprite_asmaa.mp3",
+  "start": 193.821
+ },
+ "a1-07_v8_wael": {
+  "dur": 2.0,
+  "file": "sprite_wael.mp3",
+  "start": 208.381
+ },
+ "a1-08_ex1_asmaa": {
+  "dur": 4.04,
+  "file": "sprite_asmaa.mp3",
+  "start": 197.661
+ },
+ "a1-08_ex1_wael": {
+  "dur": 3.84,
+  "file": "sprite_wael.mp3",
+  "start": 210.581
+ },
+ "a1-08_ex2_asmaa": {
+  "dur": 3.04,
+  "file": "sprite_asmaa.mp3",
+  "start": 201.701
+ },
+ "a1-08_ex2_wael": {
+  "dur": 2.6,
+  "file": "sprite_wael.mp3",
+  "start": 214.421
+ },
+ "a1-08_ex3_asmaa": {
+  "dur": 1.92,
+  "file": "sprite_asmaa.mp3",
+  "start": 204.741
+ },
+ "a1-08_ex3_wael": {
+  "dur": 2.16,
+  "file": "sprite_wael.mp3",
+  "start": 217.021
+ },
+ "a1-08_ex4_asmaa": {
+  "dur": 2.76,
+  "file": "sprite_asmaa.mp3",
+  "start": 206.661
+ },
+ "a1-08_ex4_wael": {
+  "dur": 3.56,
+  "file": "sprite_wael.mp3",
+  "start": 219.181
+ },
+ "a1-08_ex5_asmaa": {
+  "dur": 2.64,
+  "file": "sprite_asmaa.mp3",
+  "start": 209.421
+ },
+ "a1-08_ex5_wael": {
+  "dur": 2.92,
+  "file": "sprite_wael.mp3",
+  "start": 222.741
+ },
+ "a1-08_ex6_asmaa": {
+  "dur": 2.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 212.061
+ },
+ "a1-08_ex6_wael": {
+  "dur": 2.68,
+  "file": "sprite_wael.mp3",
+  "start": 225.661
+ },
+ "a1-08_q3_asmaa": {
+  "dur": 0.28,
+  "file": "sprite_asmaa.mp3",
+  "start": 225.661
+ },
+ "a1-08_q3_wael": {
+  "dur": 1.72,
+  "file": "sprite_wael.mp3",
+  "start": 243.141
+ },
+ "a1-08_v1_asmaa": {
+  "dur": 1.36,
+  "file": "sprite_asmaa.mp3",
+  "start": 214.581
+ },
+ "a1-08_v1_wael": {
+  "dur": 1.56,
+  "file": "sprite_wael.mp3",
+  "start": 228.341
+ },
+ "a1-08_v2_asmaa": {
+  "dur": 0.68,
+  "file": "sprite_asmaa.mp3",
+  "start": 215.941
+ },
+ "a1-08_v2_wael": {
+  "dur": 3.04,
+  "file": "sprite_wael.mp3",
+  "start": 229.901
+ },
+ "a1-08_v3_asmaa": {
+  "dur": 1.6,
+  "file": "sprite_asmaa.mp3",
+  "start": 216.621
+ },
+ "a1-08_v3_wael": {
+  "dur": 1.68,
+  "file": "sprite_wael.mp3",
+  "start": 232.941
+ },
+ "a1-08_v4_asmaa": {
+  "dur": 1.12,
+  "file": "sprite_asmaa.mp3",
+  "start": 218.221
+ },
+ "a1-08_v4_wael": {
+  "dur": 2.4,
+  "file": "sprite_wael.mp3",
+  "start": 234.621
+ },
+ "a1-08_v5_asmaa": {
+  "dur": 1.56,
+  "file": "sprite_asmaa.mp3",
+  "start": 219.341
+ },
+ "a1-08_v5_wael": {
+  "dur": 1.56,
+  "file": "sprite_wael.mp3",
+  "start": 237.021
+ },
+ "a1-08_v6_asmaa": {
+  "dur": 2.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 220.901
+ },
+ "a1-08_v6_wael": {
+  "dur": 1.72,
+  "file": "sprite_wael.mp3",
+  "start": 238.581
+ },
+ "a1-08_v8_asmaa": {
+  "dur": 2.24,
+  "file": "sprite_asmaa.mp3",
+  "start": 223.421
+ },
+ "a1-08_v8_wael": {
+  "dur": 2.84,
+  "file": "sprite_wael.mp3",
+  "start": 240.301
+ },
+ "a1-09_ex1_asmaa": {
+  "dur": 4.28,
+  "file": "sprite_asmaa.mp3",
+  "start": 225.941
+ },
+ "a1-09_ex1_wael": {
+  "dur": 4.76,
+  "file": "sprite_wael.mp3",
+  "start": 244.861
+ },
+ "a1-09_ex2_asmaa": {
+  "dur": 2.28,
+  "file": "sprite_asmaa.mp3",
+  "start": 230.221
+ },
+ "a1-09_ex2_wael": {
+  "dur": 1.68,
+  "file": "sprite_wael.mp3",
+  "start": 249.621
+ },
+ "a1-09_ex3_asmaa": {
+  "dur": 2.76,
+  "file": "sprite_asmaa.mp3",
+  "start": 232.501
+ },
+ "a1-09_ex3_wael": {
+  "dur": 3.52,
+  "file": "sprite_wael.mp3",
+  "start": 251.301
+ },
+ "a1-09_ex4_asmaa": {
+  "dur": 1.36,
+  "file": "sprite_asmaa.mp3",
+  "start": 235.261
+ },
+ "a1-09_ex4_wael": {
+  "dur": 1.88,
+  "file": "sprite_wael.mp3",
+  "start": 254.821
+ },
+ "a1-09_ex5_asmaa": {
+  "dur": 2.88,
+  "file": "sprite_asmaa.mp3",
+  "start": 236.621
+ },
+ "a1-09_ex5_wael": {
+  "dur": 2.68,
+  "file": "sprite_wael.mp3",
+  "start": 256.701
+ },
+ "a1-09_ex6_asmaa": {
+  "dur": 1.24,
+  "file": "sprite_asmaa.mp3",
+  "start": 239.501
+ },
+ "a1-09_ex6_wael": {
+  "dur": 2.04,
+  "file": "sprite_wael.mp3",
+  "start": 259.381
+ },
+ "a1-09_q3_asmaa": {
+  "dur": 1.88,
+  "file": "sprite_asmaa.mp3",
+  "start": 252.381
+ },
+ "a1-09_q3_wael": {
+  "dur": 1.0,
+  "file": "sprite_wael.mp3",
+  "start": 274.261
+ },
+ "a1-09_v1_asmaa": {
+  "dur": 1.2,
+  "file": "sprite_asmaa.mp3",
+  "start": 240.741
+ },
+ "a1-09_v1_wael": {
+  "dur": 2.48,
+  "file": "sprite_wael.mp3",
+  "start": 261.421
+ },
+ "a1-09_v2_asmaa": {
+  "dur": 2.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 241.941
+ },
+ "a1-09_v2_wael": {
+  "dur": 1.0,
+  "file": "sprite_wael.mp3",
+  "start": 263.901
+ },
+ "a1-09_v3_asmaa": {
+  "dur": 1.76,
+  "file": "sprite_asmaa.mp3",
+  "start": 244.461
+ },
+ "a1-09_v3_wael": {
+  "dur": 1.56,
+  "file": "sprite_wael.mp3",
+  "start": 264.901
+ },
+ "a1-09_v4_asmaa": {
+  "dur": 1.8,
+  "file": "sprite_asmaa.mp3",
+  "start": 246.221
+ },
+ "a1-09_v4_wael": {
+  "dur": 1.76,
+  "file": "sprite_wael.mp3",
+  "start": 266.461
+ },
+ "a1-09_v5_asmaa": {
+  "dur": 1.28,
+  "file": "sprite_asmaa.mp3",
+  "start": 248.021
+ },
+ "a1-09_v5_wael": {
+  "dur": 0.96,
+  "file": "sprite_wael.mp3",
+  "start": 268.221
+ },
+ "a1-09_v6_asmaa": {
+  "dur": 0.56,
+  "file": "sprite_asmaa.mp3",
+  "start": 249.301
+ },
+ "a1-09_v6_wael": {
+  "dur": 2.16,
+  "file": "sprite_wael.mp3",
+  "start": 269.181
+ },
+ "a1-09_v7_asmaa": {
+  "dur": 1.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 249.861
+ },
+ "a1-09_v7_wael": {
+  "dur": 1.32,
+  "file": "sprite_wael.mp3",
+  "start": 271.341
+ },
+ "a1-09_v8_asmaa": {
+  "dur": 1.0,
+  "file": "sprite_asmaa.mp3",
+  "start": 251.381
+ },
+ "a1-09_v8_wael": {
+  "dur": 1.6,
+  "file": "sprite_wael.mp3",
+  "start": 272.661
+ },
+ "a1-10_ex1_asmaa": {
+  "dur": 3.68,
+  "file": "sprite_asmaa.mp3",
+  "start": 254.261
+ },
+ "a1-10_ex1_wael": {
+  "dur": 4.56,
+  "file": "sprite_wael.mp3",
+  "start": 275.261
+ },
+ "a1-10_ex2_asmaa": {
+  "dur": 2.36,
+  "file": "sprite_asmaa.mp3",
+  "start": 257.941
+ },
+ "a1-10_ex2_wael": {
+  "dur": 2.36,
+  "file": "sprite_wael.mp3",
+  "start": 279.821
+ },
+ "a1-10_ex3_asmaa": {
+  "dur": 2.6,
+  "file": "sprite_asmaa.mp3",
+  "start": 260.301
+ },
+ "a1-10_ex3_wael": {
+  "dur": 2.24,
+  "file": "sprite_wael.mp3",
+  "start": 282.181
+ },
+ "a1-10_ex4_asmaa": {
+  "dur": 3.0,
+  "file": "sprite_asmaa.mp3",
+  "start": 262.901
+ },
+ "a1-10_ex4_wael": {
+  "dur": 2.8,
+  "file": "sprite_wael.mp3",
+  "start": 284.421
+ },
+ "a1-10_ex5_asmaa": {
+  "dur": 2.84,
+  "file": "sprite_asmaa.mp3",
+  "start": 265.901
+ },
+ "a1-10_ex5_wael": {
+  "dur": 3.24,
+  "file": "sprite_wael.mp3",
+  "start": 287.221
+ },
+ "a1-10_ex6_asmaa": {
+  "dur": 1.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 268.741
+ },
+ "a1-10_ex6_wael": {
+  "dur": 1.32,
+  "file": "sprite_wael.mp3",
+  "start": 290.461
+ },
+ "a1-10_q3_asmaa": {
+  "dur": 1.08,
+  "file": "sprite_asmaa.mp3",
+  "start": 285.061
+ },
+ "a1-10_q3_wael": {
+  "dur": 0.96,
+  "file": "sprite_wael.mp3",
+  "start": 302.741
+ },
+ "a1-10_v1_asmaa": {
+  "dur": 1.4,
+  "file": "sprite_asmaa.mp3",
+  "start": 270.261
+ },
+ "a1-10_v1_wael": {
+  "dur": 2.16,
+  "file": "sprite_wael.mp3",
+  "start": 291.781
+ },
+ "a1-10_v2_asmaa": {
+  "dur": 2.76,
+  "file": "sprite_asmaa.mp3",
+  "start": 271.661
+ },
+ "a1-10_v2_wael": {
+  "dur": 1.2,
+  "file": "sprite_wael.mp3",
+  "start": 293.941
+ },
+ "a1-10_v3_asmaa": {
+  "dur": 1.8,
+  "file": "sprite_asmaa.mp3",
+  "start": 274.421
+ },
+ "a1-10_v3_wael": {
+  "dur": 1.4,
+  "file": "sprite_wael.mp3",
+  "start": 295.141
+ },
+ "a1-10_v4_asmaa": {
+  "dur": 2.2,
+  "file": "sprite_asmaa.mp3",
+  "start": 276.221
+ },
+ "a1-10_v4_wael": {
+  "dur": 1.32,
+  "file": "sprite_wael.mp3",
+  "start": 296.541
+ },
+ "a1-10_v5_asmaa": {
+  "dur": 1.64,
+  "file": "sprite_asmaa.mp3",
+  "start": 278.421
+ },
+ "a1-10_v5_wael": {
+  "dur": 1.2,
+  "file": "sprite_wael.mp3",
+  "start": 297.861
+ },
+ "a1-10_v6_asmaa": {
+  "dur": 2.04,
+  "file": "sprite_asmaa.mp3",
+  "start": 280.061
+ },
+ "a1-10_v6_wael": {
+  "dur": 1.52,
+  "file": "sprite_wael.mp3",
+  "start": 299.061
+ },
+ "a1-10_v7_asmaa": {
+  "dur": 1.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 282.101
+ },
+ "a1-10_v7_wael": {
+  "dur": 1.24,
+  "file": "sprite_wael.mp3",
+  "start": 300.581
+ },
+ "a1-10_v8_asmaa": {
+  "dur": 1.44,
+  "file": "sprite_asmaa.mp3",
+  "start": 283.621
+ },
+ "a1-10_v8_wael": {
+  "dur": 0.92,
+  "file": "sprite_wael.mp3",
+  "start": 301.821
+ },
+ "a1-11_ex1_asmaa": {
+  "dur": 2.64,
+  "file": "sprite_asmaa.mp3",
+  "start": 286.141
+ },
+ "a1-11_ex1_wael": {
+  "dur": 2.92,
+  "file": "sprite_wael.mp3",
+  "start": 303.701
+ },
+ "a1-11_ex2_asmaa": {
+  "dur": 2.48,
+  "file": "sprite_asmaa.mp3",
+  "start": 288.781
+ },
+ "a1-11_ex2_wael": {
+  "dur": 2.56,
+  "file": "sprite_wael.mp3",
+  "start": 306.621
+ },
+ "a1-11_ex3_asmaa": {
+  "dur": 2.84,
+  "file": "sprite_asmaa.mp3",
+  "start": 291.261
+ },
+ "a1-11_ex3_wael": {
+  "dur": 2.64,
+  "file": "sprite_wael.mp3",
+  "start": 309.181
+ },
+ "a1-11_ex4_asmaa": {
+  "dur": 1.96,
+  "file": "sprite_asmaa.mp3",
+  "start": 294.101
+ },
+ "a1-11_ex4_wael": {
+  "dur": 3.32,
+  "file": "sprite_wael.mp3",
+  "start": 311.821
+ },
+ "a1-11_ex5_asmaa": {
+  "dur": 3.0,
+  "file": "sprite_asmaa.mp3",
+  "start": 296.061
+ },
+ "a1-11_ex5_wael": {
+  "dur": 5.88,
+  "file": "sprite_wael.mp3",
+  "start": 315.141
+ },
+ "a1-11_ex6_asmaa": {
+  "dur": 2.24,
+  "file": "sprite_asmaa.mp3",
+  "start": 299.061
+ },
+ "a1-11_ex6_wael": {
+  "dur": 2.28,
+  "file": "sprite_wael.mp3",
+  "start": 321.021
+ },
+ "a1-11_q4_asmaa": {
+  "dur": 2.16,
+  "file": "sprite_asmaa.mp3",
+  "start": 312.701
+ },
+ "a1-11_q4_wael": {
+  "dur": 2.56,
+  "file": "sprite_wael.mp3",
+  "start": 335.781
+ },
+ "a1-11_v1_asmaa": {
+  "dur": 1.04,
+  "file": "sprite_asmaa.mp3",
+  "start": 301.301
+ },
+ "a1-11_v1_wael": {
+  "dur": 1.12,
+  "file": "sprite_wael.mp3",
+  "start": 323.301
+ },
+ "a1-11_v2_asmaa": {
+  "dur": 0.96,
+  "file": "sprite_asmaa.mp3",
+  "start": 302.341
+ },
+ "a1-11_v2_wael": {
+  "dur": 1.4,
+  "file": "sprite_wael.mp3",
+  "start": 324.421
+ },
+ "a1-11_v3_asmaa": {
+  "dur": 1.8,
+  "file": "sprite_asmaa.mp3",
+  "start": 303.301
+ },
+ "a1-11_v3_wael": {
+  "dur": 2.92,
+  "file": "sprite_wael.mp3",
+  "start": 325.821
+ },
+ "a1-11_v4_asmaa": {
+  "dur": 1.4,
+  "file": "sprite_asmaa.mp3",
+  "start": 305.101
+ },
+ "a1-11_v4_wael": {
+  "dur": 1.88,
+  "file": "sprite_wael.mp3",
+  "start": 328.741
+ },
+ "a1-11_v5_asmaa": {
+  "dur": 1.2,
+  "file": "sprite_asmaa.mp3",
+  "start": 306.501
+ },
+ "a1-11_v5_wael": {
+  "dur": 1.6,
+  "file": "sprite_wael.mp3",
+  "start": 330.621
+ },
+ "a1-11_v6_asmaa": {
+  "dur": 1.56,
+  "file": "sprite_asmaa.mp3",
+  "start": 307.701
+ },
+ "a1-11_v6_wael": {
+  "dur": 1.04,
+  "file": "sprite_wael.mp3",
+  "start": 332.221
+ },
+ "a1-11_v7_asmaa": {
+  "dur": 1.76,
+  "file": "sprite_asmaa.mp3",
+  "start": 309.261
+ },
+ "a1-11_v7_wael": {
+  "dur": 1.16,
+  "file": "sprite_wael.mp3",
+  "start": 333.261
+ },
+ "a1-11_v8_asmaa": {
+  "dur": 1.68,
+  "file": "sprite_asmaa.mp3",
+  "start": 311.021
+ },
+ "a1-11_v8_wael": {
+  "dur": 1.36,
+  "file": "sprite_wael.mp3",
+  "start": 334.421
+ },
+ "a1-12_ex1_asmaa": {
+  "dur": 3.16,
+  "file": "sprite_asmaa.mp3",
+  "start": 314.861
+ },
+ "a1-12_ex1_wael": {
+  "dur": 4.04,
+  "file": "sprite_wael.mp3",
+  "start": 338.341
+ },
+ "a1-12_ex2_asmaa": {
+  "dur": 2.56,
+  "file": "sprite_asmaa.mp3",
+  "start": 318.021
+ },
+ "a1-12_ex2_wael": {
+  "dur": 3.12,
+  "file": "sprite_wael.mp3",
+  "start": 342.381
+ },
+ "a1-12_ex3_asmaa": {
+  "dur": 2.56,
+  "file": "sprite_asmaa.mp3",
+  "start": 320.581
+ },
+ "a1-12_ex3_wael": {
+  "dur": 2.44,
+  "file": "sprite_wael.mp3",
+  "start": 345.501
+ },
+ "a1-12_ex4_asmaa": {
+  "dur": 2.72,
+  "file": "sprite_asmaa.mp3",
+  "start": 323.141
+ },
+ "a1-12_ex4_wael": {
+  "dur": 3.36,
+  "file": "sprite_wael.mp3",
+  "start": 347.941
+ },
+ "a1-12_ex5_asmaa": {
+  "dur": 3.08,
+  "file": "sprite_asmaa.mp3",
+  "start": 325.861
+ },
+ "a1-12_ex5_wael": {
+  "dur": 2.88,
+  "file": "sprite_wael.mp3",
+  "start": 351.301
+ },
+ "a1-12_ex6_asmaa": {
+  "dur": 3.2,
+  "file": "sprite_asmaa.mp3",
+  "start": 328.941
+ },
+ "a1-12_ex6_wael": {
+  "dur": 4.0,
+  "file": "sprite_wael.mp3",
+  "start": 354.181
+ },
+ "a1-12_q3_asmaa": {
+  "dur": 1.48,
+  "file": "sprite_asmaa.mp3",
+  "start": 344.621
+ },
+ "a1-12_q3_wael": {
+  "dur": 0.84,
+  "file": "sprite_wael.mp3",
+  "start": 369.021
+ },
+ "a1-12_v1_asmaa": {
+  "dur": 1.88,
+  "file": "sprite_asmaa.mp3",
+  "start": 332.141
+ },
+ "a1-12_v1_wael": {
+  "dur": 1.12,
+  "file": "sprite_wael.mp3",
+  "start": 358.181
+ },
+ "a1-12_v2_asmaa": {
+  "dur": 1.0,
+  "file": "sprite_asmaa.mp3",
+  "start": 334.021
+ },
+ "a1-12_v2_wael": {
+  "dur": 0.96,
+  "file": "sprite_wael.mp3",
+  "start": 359.301
+ },
+ "a1-12_v3_asmaa": {
+  "dur": 1.4,
+  "file": "sprite_asmaa.mp3",
+  "start": 335.021
+ },
+ "a1-12_v3_wael": {
+  "dur": 0.92,
+  "file": "sprite_wael.mp3",
+  "start": 360.261
+ },
+ "a1-12_v4_asmaa": {
+  "dur": 1.72,
+  "file": "sprite_asmaa.mp3",
+  "start": 336.421
+ },
+ "a1-12_v4_wael": {
+  "dur": 0.8,
+  "file": "sprite_wael.mp3",
+  "start": 361.181
+ },
+ "a1-12_v5_asmaa": {
+  "dur": 1.56,
+  "file": "sprite_asmaa.mp3",
+  "start": 338.141
+ },
+ "a1-12_v5_wael": {
+  "dur": 2.52,
+  "file": "sprite_wael.mp3",
+  "start": 361.981
+ },
+ "a1-12_v6_asmaa": {
+  "dur": 1.68,
+  "file": "sprite_asmaa.mp3",
+  "start": 339.701
+ },
+ "a1-12_v6_wael": {
+  "dur": 2.12,
+  "file": "sprite_wael.mp3",
+  "start": 364.501
+ },
+ "a1-12_v7_asmaa": {
+  "dur": 1.68,
+  "file": "sprite_asmaa.mp3",
+  "start": 341.381
+ },
+ "a1-12_v7_wael": {
+  "dur": 1.32,
+  "file": "sprite_wael.mp3",
+  "start": 366.621
+ },
+ "a1-12_v8_asmaa": {
+  "dur": 1.56,
+  "file": "sprite_asmaa.mp3",
+  "start": 343.061
+ },
+ "a1-12_v8_wael": {
+  "dur": 1.08,
+  "file": "sprite_wael.mp3",
+  "start": 367.941
+ },
+ "a1-13_ex1_asmaa": {
+  "dur": 2.64,
+  "file": "sprite_asmaa.mp3",
+  "start": 346.101
+ },
+ "a1-13_ex1_wael": {
+  "dur": 3.52,
+  "file": "sprite_wael.mp3",
+  "start": 369.861
+ },
+ "a1-13_ex2_asmaa": {
+  "dur": 3.12,
+  "file": "sprite_asmaa.mp3",
+  "start": 348.741
+ },
+ "a1-13_ex2_wael": {
+  "dur": 4.0,
+  "file": "sprite_wael.mp3",
+  "start": 373.381
+ },
+ "a1-13_ex3_asmaa": {
+  "dur": 2.84,
+  "file": "sprite_asmaa.mp3",
+  "start": 351.861
+ },
+ "a1-13_ex3_wael": {
+  "dur": 3.56,
+  "file": "sprite_wael.mp3",
+  "start": 377.381
+ },
+ "a1-13_ex4_asmaa": {
+  "dur": 3.2,
+  "file": "sprite_asmaa.mp3",
+  "start": 354.701
+ },
+ "a1-13_ex4_wael": {
+  "dur": 3.48,
+  "file": "sprite_wael.mp3",
+  "start": 380.941
+ },
+ "a1-13_ex5_asmaa": {
+  "dur": 2.8,
+  "file": "sprite_asmaa.mp3",
+  "start": 357.901
+ },
+ "a1-13_ex5_wael": {
+  "dur": 3.12,
+  "file": "sprite_wael.mp3",
+  "start": 384.421
+ },
+ "a1-13_ex6_asmaa": {
+  "dur": 2.4,
+  "file": "sprite_asmaa.mp3",
+  "start": 360.701
+ },
+ "a1-13_ex6_wael": {
+  "dur": 3.12,
+  "file": "sprite_wael.mp3",
+  "start": 387.541
+ },
+ "a1-13_q3_asmaa": {
+  "dur": 1.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 375.901
+ },
+ "a1-13_q3_wael": {
+  "dur": 1.32,
+  "file": "sprite_wael.mp3",
+  "start": 403.301
+ },
+ "a1-13_v1_asmaa": {
+  "dur": 1.32,
+  "file": "sprite_asmaa.mp3",
+  "start": 363.101
+ },
+ "a1-13_v1_wael": {
+  "dur": 1.8,
+  "file": "sprite_wael.mp3",
+  "start": 390.661
+ },
+ "a1-13_v2_asmaa": {
+  "dur": 1.88,
+  "file": "sprite_asmaa.mp3",
+  "start": 364.421
+ },
+ "a1-13_v2_wael": {
+  "dur": 2.12,
+  "file": "sprite_wael.mp3",
+  "start": 392.461
+ },
+ "a1-13_v3_asmaa": {
+  "dur": 1.8,
+  "file": "sprite_asmaa.mp3",
+  "start": 366.301
+ },
+ "a1-13_v3_wael": {
+  "dur": 1.36,
+  "file": "sprite_wael.mp3",
+  "start": 394.581
+ },
+ "a1-13_v4_asmaa": {
+  "dur": 1.2,
+  "file": "sprite_asmaa.mp3",
+  "start": 368.101
+ },
+ "a1-13_v4_wael": {
+  "dur": 1.28,
+  "file": "sprite_wael.mp3",
+  "start": 395.941
+ },
+ "a1-13_v5_asmaa": {
+  "dur": 0.84,
+  "file": "sprite_asmaa.mp3",
+  "start": 369.301
+ },
+ "a1-13_v5_wael": {
+  "dur": 1.6,
+  "file": "sprite_wael.mp3",
+  "start": 397.221
+ },
+ "a1-13_v6_asmaa": {
+  "dur": 1.88,
+  "file": "sprite_asmaa.mp3",
+  "start": 370.141
+ },
+ "a1-13_v6_wael": {
+  "dur": 1.92,
+  "file": "sprite_wael.mp3",
+  "start": 398.821
+ },
+ "a1-13_v7_asmaa": {
+  "dur": 1.36,
+  "file": "sprite_asmaa.mp3",
+  "start": 372.021
+ },
+ "a1-13_v7_wael": {
+  "dur": 0.96,
+  "file": "sprite_wael.mp3",
+  "start": 400.741
+ },
+ "a1-13_v8_asmaa": {
+  "dur": 2.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 373.381
+ },
+ "a1-13_v8_wael": {
+  "dur": 1.6,
+  "file": "sprite_wael.mp3",
+  "start": 401.701
+ },
+ "a1-14_ex1_asmaa": {
+  "dur": 2.28,
+  "file": "sprite_asmaa.mp3",
+  "start": 377.421
+ },
+ "a1-14_ex1_wael": {
+  "dur": 3.68,
+  "file": "sprite_wael.mp3",
+  "start": 404.621
+ },
+ "a1-14_ex2_asmaa": {
+  "dur": 2.0,
+  "file": "sprite_asmaa.mp3",
+  "start": 379.701
+ },
+ "a1-14_ex2_wael": {
+  "dur": 2.32,
+  "file": "sprite_wael.mp3",
+  "start": 408.301
+ },
+ "a1-14_ex3_asmaa": {
+  "dur": 1.96,
+  "file": "sprite_asmaa.mp3",
+  "start": 381.701
+ },
+ "a1-14_ex3_wael": {
+  "dur": 1.88,
+  "file": "sprite_wael.mp3",
+  "start": 410.621
+ },
+ "a1-14_ex4_asmaa": {
+  "dur": 1.68,
+  "file": "sprite_asmaa.mp3",
+  "start": 383.661
+ },
+ "a1-14_ex4_wael": {
+  "dur": 2.56,
+  "file": "sprite_wael.mp3",
+  "start": 412.501
+ },
+ "a1-14_ex5_asmaa": {
+  "dur": 3.16,
+  "file": "sprite_asmaa.mp3",
+  "start": 385.341
+ },
+ "a1-14_ex5_wael": {
+  "dur": 2.84,
+  "file": "sprite_wael.mp3",
+  "start": 415.061
+ },
+ "a1-14_ex6_asmaa": {
+  "dur": 2.44,
+  "file": "sprite_asmaa.mp3",
+  "start": 388.501
+ },
+ "a1-14_ex6_wael": {
+  "dur": 2.08,
+  "file": "sprite_wael.mp3",
+  "start": 417.901
+ },
+ "a1-14_q3_asmaa": {
+  "dur": 1.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 404.821
+ },
+ "a1-14_q3_wael": {
+  "dur": 1.44,
+  "file": "sprite_wael.mp3",
+  "start": 432.941
+ },
+ "a1-14_v1_asmaa": {
+  "dur": 1.44,
+  "file": "sprite_asmaa.mp3",
+  "start": 390.941
+ },
+ "a1-14_v1_wael": {
+  "dur": 1.28,
+  "file": "sprite_wael.mp3",
+  "start": 419.981
+ },
+ "a1-14_v2_asmaa": {
+  "dur": 2.4,
+  "file": "sprite_asmaa.mp3",
+  "start": 392.381
+ },
+ "a1-14_v2_wael": {
+  "dur": 1.92,
+  "file": "sprite_wael.mp3",
+  "start": 421.261
+ },
+ "a1-14_v3_asmaa": {
+  "dur": 1.6,
+  "file": "sprite_asmaa.mp3",
+  "start": 394.781
+ },
+ "a1-14_v3_wael": {
+  "dur": 1.84,
+  "file": "sprite_wael.mp3",
+  "start": 423.181
+ },
+ "a1-14_v4_asmaa": {
+  "dur": 2.68,
+  "file": "sprite_asmaa.mp3",
+  "start": 396.381
+ },
+ "a1-14_v4_wael": {
+  "dur": 3.08,
+  "file": "sprite_wael.mp3",
+  "start": 425.021
+ },
+ "a1-14_v5_asmaa": {
+  "dur": 2.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 399.061
+ },
+ "a1-14_v5_wael": {
+  "dur": 1.16,
+  "file": "sprite_wael.mp3",
+  "start": 428.101
+ },
+ "a1-14_v6_asmaa": {
+  "dur": 1.12,
+  "file": "sprite_asmaa.mp3",
+  "start": 401.581
+ },
+ "a1-14_v6_wael": {
+  "dur": 1.24,
+  "file": "sprite_wael.mp3",
+  "start": 429.261
+ },
+ "a1-14_v7_asmaa": {
+  "dur": 1.04,
+  "file": "sprite_asmaa.mp3",
+  "start": 402.701
+ },
+ "a1-14_v7_wael": {
+  "dur": 1.36,
+  "file": "sprite_wael.mp3",
+  "start": 430.501
+ },
+ "a1-14_v8_asmaa": {
+  "dur": 1.08,
+  "file": "sprite_asmaa.mp3",
+  "start": 403.741
+ },
+ "a1-14_v8_wael": {
+  "dur": 1.08,
+  "file": "sprite_wael.mp3",
+  "start": 431.861
+ },
+ "a1-15_ex1_asmaa": {
+  "dur": 2.36,
+  "file": "sprite_asmaa.mp3",
+  "start": 406.341
+ },
+ "a1-15_ex1_wael": {
+  "dur": 2.72,
+  "file": "sprite_wael.mp3",
+  "start": 434.381
+ },
+ "a1-15_ex2_asmaa": {
+  "dur": 2.08,
+  "file": "sprite_asmaa.mp3",
+  "start": 408.701
+ },
+ "a1-15_ex2_wael": {
+  "dur": 3.92,
+  "file": "sprite_wael.mp3",
+  "start": 437.101
+ },
+ "a1-15_ex3_asmaa": {
+  "dur": 2.32,
+  "file": "sprite_asmaa.mp3",
+  "start": 410.781
+ },
+ "a1-15_ex3_wael": {
+  "dur": 2.8,
+  "file": "sprite_wael.mp3",
+  "start": 441.021
+ },
+ "a1-15_ex4_asmaa": {
+  "dur": 2.08,
+  "file": "sprite_asmaa.mp3",
+  "start": 413.101
+ },
+ "a1-15_ex4_wael": {
+  "dur": 3.68,
+  "file": "sprite_wael.mp3",
+  "start": 443.821
+ },
+ "a1-15_ex5_asmaa": {
+  "dur": 2.88,
+  "file": "sprite_asmaa.mp3",
+  "start": 415.182
+ },
+ "a1-15_ex5_wael": {
+  "dur": 3.4,
+  "file": "sprite_wael.mp3",
+  "start": 447.501
+ },
+ "a1-15_ex6_asmaa": {
+  "dur": 2.6,
+  "file": "sprite_asmaa.mp3",
+  "start": 418.062
+ },
+ "a1-15_ex6_wael": {
+  "dur": 3.72,
+  "file": "sprite_wael.mp3",
+  "start": 450.901
+ },
+ "a1-15_q3_asmaa": {
+  "dur": 1.16,
+  "file": "sprite_asmaa.mp3",
+  "start": 433.862
+ },
+ "a1-15_q3_wael": {
+  "dur": 1.08,
+  "file": "sprite_wael.mp3",
+  "start": 468.701
+ },
+ "a1-15_v1_asmaa": {
+  "dur": 1.4,
+  "file": "sprite_asmaa.mp3",
+  "start": 420.662
+ },
+ "a1-15_v1_wael": {
+  "dur": 2.04,
+  "file": "sprite_wael.mp3",
+  "start": 454.621
+ },
+ "a1-15_v2_asmaa": {
+  "dur": 1.48,
+  "file": "sprite_asmaa.mp3",
+  "start": 422.062
+ },
+ "a1-15_v2_wael": {
+  "dur": 2.52,
+  "file": "sprite_wael.mp3",
+  "start": 456.661
+ },
+ "a1-15_v3_asmaa": {
+  "dur": 1.76,
+  "file": "sprite_asmaa.mp3",
+  "start": 423.542
+ },
+ "a1-15_v3_wael": {
+  "dur": 1.04,
+  "file": "sprite_wael.mp3",
+  "start": 459.181
+ },
+ "a1-15_v4_asmaa": {
+  "dur": 2.16,
+  "file": "sprite_asmaa.mp3",
+  "start": 425.302
+ },
+ "a1-15_v4_wael": {
+  "dur": 1.92,
+  "file": "sprite_wael.mp3",
+  "start": 460.221
+ },
+ "a1-15_v5_asmaa": {
+  "dur": 1.88,
+  "file": "sprite_asmaa.mp3",
+  "start": 427.462
+ },
+ "a1-15_v5_wael": {
+  "dur": 1.44,
+  "file": "sprite_wael.mp3",
+  "start": 462.141
+ },
+ "a1-15_v6_asmaa": {
+  "dur": 1.48,
+  "file": "sprite_asmaa.mp3",
+  "start": 429.342
+ },
+ "a1-15_v6_wael": {
+  "dur": 1.72,
+  "file": "sprite_wael.mp3",
+  "start": 463.581
+ },
+ "a1-15_v7_asmaa": {
+  "dur": 1.56,
+  "file": "sprite_asmaa.mp3",
+  "start": 430.822
+ },
+ "a1-15_v7_wael": {
+  "dur": 2.16,
+  "file": "sprite_wael.mp3",
+  "start": 465.301
+ },
+ "a1-15_v8_asmaa": {
+  "dur": 1.48,
+  "file": "sprite_asmaa.mp3",
+  "start": 432.382
+ },
+ "a1-15_v8_wael": {
+  "dur": 1.24,
+  "file": "sprite_wael.mp3",
+  "start": 467.461
+ },
+ "a1-16_ex1_asmaa": {
+  "dur": 2.48,
+  "file": "sprite_asmaa.mp3",
+  "start": 435.022
+ },
+ "a1-16_ex1_wael": {
+  "dur": 3.4,
+  "file": "sprite_wael.mp3",
+  "start": 469.781
+ },
+ "a1-16_ex2_asmaa": {
+  "dur": 2.84,
+  "file": "sprite_asmaa.mp3",
+  "start": 437.502
+ },
+ "a1-16_ex2_wael": {
+  "dur": 4.08,
+  "file": "sprite_wael.mp3",
+  "start": 473.181
+ },
+ "a1-16_ex3_asmaa": {
+  "dur": 2.64,
+  "file": "sprite_asmaa.mp3",
+  "start": 440.342
+ },
+ "a1-16_ex3_wael": {
+  "dur": 3.28,
+  "file": "sprite_wael.mp3",
+  "start": 477.261
+ },
+ "a1-16_ex4_asmaa": {
+  "dur": 2.04,
+  "file": "sprite_asmaa.mp3",
+  "start": 442.982
+ },
+ "a1-16_ex4_wael": {
+  "dur": 1.4,
+  "file": "sprite_wael.mp3",
+  "start": 480.541
+ },
+ "a1-16_ex5_asmaa": {
+  "dur": 2.16,
+  "file": "sprite_asmaa.mp3",
+  "start": 445.022
+ },
+ "a1-16_ex5_wael": {
+  "dur": 2.28,
+  "file": "sprite_wael.mp3",
+  "start": 481.941
+ },
+ "a1-16_ex6_asmaa": {
+  "dur": 2.12,
+  "file": "sprite_asmaa.mp3",
+  "start": 447.182
+ },
+ "a1-16_ex6_wael": {
+  "dur": 3.92,
+  "file": "sprite_wael.mp3",
+  "start": 484.221
+ },
+ "a1-16_q3_asmaa": {
+  "dur": 1.32,
+  "file": "sprite_asmaa.mp3",
+  "start": 457.742
+ },
+ "a1-16_q3_wael": {
+  "dur": 1.12,
+  "file": "sprite_wael.mp3",
+  "start": 497.141
+ },
+ "a1-16_v1_asmaa": {
+  "dur": 0.36,
+  "file": "sprite_asmaa.mp3",
+  "start": 449.302
+ },
+ "a1-16_v1_wael": {
+  "dur": 1.48,
+  "file": "sprite_wael.mp3",
+  "start": 488.141
+ },
+ "a1-16_v2_asmaa": {
+  "dur": 0.68,
+  "file": "sprite_asmaa.mp3",
+  "start": 449.662
+ },
+ "a1-16_v2_wael": {
+  "dur": 1.0,
+  "file": "sprite_wael.mp3",
+  "start": 489.621
+ },
+ "a1-16_v3_asmaa": {
+  "dur": 1.56,
+  "file": "sprite_asmaa.mp3",
+  "start": 450.342
+ },
+ "a1-16_v3_wael": {
+  "dur": 1.36,
+  "file": "sprite_wael.mp3",
+  "start": 490.621
+ },
+ "a1-16_v4_asmaa": {
+  "dur": 1.6,
+  "file": "sprite_asmaa.mp3",
+  "start": 451.902
+ },
+ "a1-16_v4_wael": {
+  "dur": 1.92,
+  "file": "sprite_wael.mp3",
+  "start": 491.981
+ },
+ "a1-16_v5_asmaa": {
+  "dur": 0.36,
+  "file": "sprite_asmaa.mp3",
+  "start": 453.502
+ },
+ "a1-16_v5_wael": {
+  "dur": 0.88,
+  "file": "sprite_wael.mp3",
+  "start": 493.901
+ },
+ "a1-16_v7_asmaa": {
+  "dur": 1.56,
+  "file": "sprite_asmaa.mp3",
+  "start": 453.862
+ },
+ "a1-16_v7_wael": {
+  "dur": 0.16,
+  "file": "sprite_wael.mp3",
+  "start": 494.781
+ },
+ "a1-16_v8_asmaa": {
+  "dur": 2.32,
+  "file": "sprite_asmaa.mp3",
+  "start": 455.422
+ },
+ "a1-16_v8_wael": {
+  "dur": 2.2,
+  "file": "sprite_wael.mp3",
+  "start": 494.941
+ },
+ "a1-17_ex1_asmaa": {
+  "dur": 3.24,
+  "file": "sprite_asmaa.mp3",
+  "start": 459.062
+ },
+ "a1-17_ex1_wael": {
+  "dur": 2.84,
+  "file": "sprite_wael.mp3",
+  "start": 498.261
+ },
+ "a1-17_ex2_asmaa": {
+  "dur": 2.84,
+  "file": "sprite_asmaa.mp3",
+  "start": 462.302
+ },
+ "a1-17_ex2_wael": {
+  "dur": 3.2,
+  "file": "sprite_wael.mp3",
+  "start": 501.101
+ },
+ "a1-17_ex3_asmaa": {
+  "dur": 3.12,
+  "file": "sprite_asmaa.mp3",
+  "start": 465.142
+ },
+ "a1-17_ex3_wael": {
+  "dur": 3.28,
+  "file": "sprite_wael.mp3",
+  "start": 504.301
+ },
+ "a1-17_ex4_asmaa": {
+  "dur": 3.0,
+  "file": "sprite_asmaa.mp3",
+  "start": 468.262
+ },
+ "a1-17_ex4_wael": {
+  "dur": 3.72,
+  "file": "sprite_wael.mp3",
+  "start": 507.581
+ },
+ "a1-17_ex5_asmaa": {
+  "dur": 2.8,
+  "file": "sprite_asmaa.mp3",
+  "start": 471.262
+ },
+ "a1-17_ex5_wael": {
+  "dur": 2.76,
+  "file": "sprite_wael.mp3",
+  "start": 511.301
+ },
+ "a1-17_ex6_asmaa": {
+  "dur": 2.36,
+  "file": "sprite_asmaa.mp3",
+  "start": 474.062
+ },
+ "a1-17_ex6_wael": {
+  "dur": 3.72,
+  "file": "sprite_wael.mp3",
+  "start": 514.061
+ },
+ "a1-17_q3_asmaa": {
+  "dur": 2.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 489.302
+ },
+ "a1-17_q3_wael": {
+  "dur": 0.96,
+  "file": "sprite_wael.mp3",
+  "start": 532.381
+ },
+ "a1-17_v1_asmaa": {
+  "dur": 2.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 476.422
+ },
+ "a1-17_v1_wael": {
+  "dur": 1.72,
+  "file": "sprite_wael.mp3",
+  "start": 517.781
+ },
+ "a1-17_v2_asmaa": {
+  "dur": 1.2,
+  "file": "sprite_asmaa.mp3",
+  "start": 478.942
+ },
+ "a1-17_v2_wael": {
+  "dur": 2.52,
+  "file": "sprite_wael.mp3",
+  "start": 519.501
+ },
+ "a1-17_v3_asmaa": {
+  "dur": 1.36,
+  "file": "sprite_asmaa.mp3",
+  "start": 480.142
+ },
+ "a1-17_v3_wael": {
+  "dur": 1.8,
+  "file": "sprite_wael.mp3",
+  "start": 522.021
+ },
+ "a1-17_v4_asmaa": {
+  "dur": 1.28,
+  "file": "sprite_asmaa.mp3",
+  "start": 481.502
+ },
+ "a1-17_v4_wael": {
+  "dur": 1.84,
+  "file": "sprite_wael.mp3",
+  "start": 523.821
+ },
+ "a1-17_v5_asmaa": {
+  "dur": 1.28,
+  "file": "sprite_asmaa.mp3",
+  "start": 482.782
+ },
+ "a1-17_v5_wael": {
+  "dur": 1.68,
+  "file": "sprite_wael.mp3",
+  "start": 525.661
+ },
+ "a1-17_v6_asmaa": {
+  "dur": 2.24,
+  "file": "sprite_asmaa.mp3",
+  "start": 484.062
+ },
+ "a1-17_v6_wael": {
+  "dur": 2.64,
+  "file": "sprite_wael.mp3",
+  "start": 527.341
+ },
+ "a1-17_v7_asmaa": {
+  "dur": 1.44,
+  "file": "sprite_asmaa.mp3",
+  "start": 486.302
+ },
+ "a1-17_v7_wael": {
+  "dur": 1.44,
+  "file": "sprite_wael.mp3",
+  "start": 529.981
+ },
+ "a1-17_v8_asmaa": {
+  "dur": 1.56,
+  "file": "sprite_asmaa.mp3",
+  "start": 487.742
+ },
+ "a1-17_v8_wael": {
+  "dur": 0.96,
+  "file": "sprite_wael.mp3",
+  "start": 531.421
+ },
+ "a1-18_ex1_asmaa": {
+  "dur": 3.04,
+  "file": "sprite_asmaa.mp3",
+  "start": 491.822
+ },
+ "a1-18_ex1_wael": {
+  "dur": 2.72,
+  "file": "sprite_wael.mp3",
+  "start": 533.341
+ },
+ "a1-18_ex2_asmaa": {
+  "dur": 2.12,
+  "file": "sprite_asmaa.mp3",
+  "start": 494.862
+ },
+ "a1-18_ex2_wael": {
+  "dur": 2.88,
+  "file": "sprite_wael.mp3",
+  "start": 536.061
+ },
+ "a1-18_ex3_asmaa": {
+  "dur": 1.72,
+  "file": "sprite_asmaa.mp3",
+  "start": 496.982
+ },
+ "a1-18_ex3_wael": {
+  "dur": 1.68,
+  "file": "sprite_wael.mp3",
+  "start": 538.941
+ },
+ "a1-18_ex4_asmaa": {
+  "dur": 2.8,
+  "file": "sprite_asmaa.mp3",
+  "start": 498.702
+ },
+ "a1-18_ex4_wael": {
+  "dur": 3.44,
+  "file": "sprite_wael.mp3",
+  "start": 540.621
+ },
+ "a1-18_ex5_asmaa": {
+  "dur": 2.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 501.502
+ },
+ "a1-18_ex5_wael": {
+  "dur": 2.08,
+  "file": "sprite_wael.mp3",
+  "start": 544.061
+ },
+ "a1-18_ex6_asmaa": {
+  "dur": 3.08,
+  "file": "sprite_asmaa.mp3",
+  "start": 504.022
+ },
+ "a1-18_ex6_wael": {
+  "dur": 2.12,
+  "file": "sprite_wael.mp3",
+  "start": 546.142
+ },
+ "a1-18_v1_asmaa": {
+  "dur": 1.4,
+  "file": "sprite_asmaa.mp3",
+  "start": 507.102
+ },
+ "a1-18_v1_wael": {
+  "dur": 1.12,
+  "file": "sprite_wael.mp3",
+  "start": 548.262
+ },
+ "a1-18_v3_asmaa": {
+  "dur": 1.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 508.502
+ },
+ "a1-18_v3_wael": {
+  "dur": 1.04,
+  "file": "sprite_wael.mp3",
+  "start": 549.382
+ },
+ "a1-18_v4_asmaa": {
+  "dur": 1.2,
+  "file": "sprite_asmaa.mp3",
+  "start": 510.022
+ },
+ "a1-18_v4_wael": {
+  "dur": 1.88,
+  "file": "sprite_wael.mp3",
+  "start": 550.422
+ },
+ "a1-18_v5_asmaa": {
+  "dur": 1.24,
+  "file": "sprite_asmaa.mp3",
+  "start": 511.222
+ },
+ "a1-18_v5_wael": {
+  "dur": 1.8,
+  "file": "sprite_wael.mp3",
+  "start": 552.302
+ },
+ "a1-18_v6_asmaa": {
+  "dur": 1.32,
+  "file": "sprite_asmaa.mp3",
+  "start": 512.462
+ },
+ "a1-18_v6_wael": {
+  "dur": 1.6,
+  "file": "sprite_wael.mp3",
+  "start": 554.102
+ },
+ "a1-18_v7_asmaa": {
+  "dur": 1.56,
+  "file": "sprite_asmaa.mp3",
+  "start": 513.782
+ },
+ "a1-18_v7_wael": {
+  "dur": 1.68,
+  "file": "sprite_wael.mp3",
+  "start": 555.702
+ },
+ "a1-19_ex1_asmaa": {
+  "dur": 2.48,
+  "file": "sprite_asmaa.mp3",
+  "start": 515.342
+ },
+ "a1-19_ex1_wael": {
+  "dur": 2.8,
+  "file": "sprite_wael.mp3",
+  "start": 557.382
+ },
+ "a1-19_ex2_asmaa": {
+  "dur": 3.24,
+  "file": "sprite_asmaa.mp3",
+  "start": 517.822
+ },
+ "a1-19_ex2_wael": {
+  "dur": 3.12,
+  "file": "sprite_wael.mp3",
+  "start": 560.182
+ },
+ "a1-19_ex3_asmaa": {
+  "dur": 3.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 521.062
+ },
+ "a1-19_ex3_wael": {
+  "dur": 3.96,
+  "file": "sprite_wael.mp3",
+  "start": 563.302
+ },
+ "a1-19_ex4_asmaa": {
+  "dur": 2.76,
+  "file": "sprite_asmaa.mp3",
+  "start": 524.582
+ },
+ "a1-19_ex4_wael": {
+  "dur": 3.0,
+  "file": "sprite_wael.mp3",
+  "start": 567.262
+ },
+ "a1-19_ex5_asmaa": {
+  "dur": 3.44,
+  "file": "sprite_asmaa.mp3",
+  "start": 527.342
+ },
+ "a1-19_ex5_wael": {
+  "dur": 3.16,
+  "file": "sprite_wael.mp3",
+  "start": 570.262
+ },
+ "a1-19_ex6_asmaa": {
+  "dur": 2.16,
+  "file": "sprite_asmaa.mp3",
+  "start": 530.782
+ },
+ "a1-19_ex6_wael": {
+  "dur": 3.72,
+  "file": "sprite_wael.mp3",
+  "start": 573.422
+ },
+ "a1-19_q3_asmaa": {
+  "dur": 1.12,
+  "file": "sprite_asmaa.mp3",
+  "start": 541.702
+ },
+ "a1-19_q3_wael": {
+  "dur": 1.72,
+  "file": "sprite_wael.mp3",
+  "start": 585.382
+ },
+ "a1-19_v1_asmaa": {
+  "dur": 1.4,
+  "file": "sprite_asmaa.mp3",
+  "start": 532.942
+ },
+ "a1-19_v1_wael": {
+  "dur": 0.36,
+  "file": "sprite_wael.mp3",
+  "start": 577.142
+ },
+ "a1-19_v2_asmaa": {
+  "dur": 0.6,
+  "file": "sprite_asmaa.mp3",
+  "start": 534.342
+ },
+ "a1-19_v2_wael": {
+  "dur": 1.12,
+  "file": "sprite_wael.mp3",
+  "start": 577.502
+ },
+ "a1-19_v3_asmaa": {
+  "dur": 0.88,
+  "file": "sprite_asmaa.mp3",
+  "start": 534.942
+ },
+ "a1-19_v3_wael": {
+  "dur": 1.24,
+  "file": "sprite_wael.mp3",
+  "start": 578.622
+ },
+ "a1-19_v5_asmaa": {
+  "dur": 1.36,
+  "file": "sprite_asmaa.mp3",
+  "start": 535.822
+ },
+ "a1-19_v5_wael": {
+  "dur": 1.08,
+  "file": "sprite_wael.mp3",
+  "start": 579.862
+ },
+ "a1-19_v6_asmaa": {
+  "dur": 1.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 537.182
+ },
+ "a1-19_v6_wael": {
+  "dur": 1.0,
+  "file": "sprite_wael.mp3",
+  "start": 580.942
+ },
+ "a1-19_v7_asmaa": {
+  "dur": 1.4,
+  "file": "sprite_asmaa.mp3",
+  "start": 538.702
+ },
+ "a1-19_v7_wael": {
+  "dur": 1.32,
+  "file": "sprite_wael.mp3",
+  "start": 581.942
+ },
+ "a1-19_v8_asmaa": {
+  "dur": 1.6,
+  "file": "sprite_asmaa.mp3",
+  "start": 540.102
+ },
+ "a1-19_v8_wael": {
+  "dur": 2.12,
+  "file": "sprite_wael.mp3",
+  "start": 583.262
+ },
+ "a1-20_ex1_asmaa": {
+  "dur": 2.56,
+  "file": "sprite_asmaa.mp3",
+  "start": 542.822
+ },
+ "a1-20_ex1_wael": {
+  "dur": 3.12,
+  "file": "sprite_wael.mp3",
+  "start": 587.102
+ },
+ "a1-20_ex2_asmaa": {
+  "dur": 2.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 545.382
+ },
+ "a1-20_ex2_wael": {
+  "dur": 2.48,
+  "file": "sprite_wael.mp3",
+  "start": 590.222
+ },
+ "a1-20_ex3_asmaa": {
+  "dur": 2.76,
+  "file": "sprite_asmaa.mp3",
+  "start": 547.902
+ },
+ "a1-20_ex3_wael": {
+  "dur": 2.48,
+  "file": "sprite_wael.mp3",
+  "start": 592.702
+ },
+ "a1-20_ex4_asmaa": {
+  "dur": 2.64,
+  "file": "sprite_asmaa.mp3",
+  "start": 550.662
+ },
+ "a1-20_ex4_wael": {
+  "dur": 3.2,
+  "file": "sprite_wael.mp3",
+  "start": 595.182
+ },
+ "a1-20_ex5_asmaa": {
+  "dur": 1.68,
+  "file": "sprite_asmaa.mp3",
+  "start": 553.302
+ },
+ "a1-20_ex5_wael": {
+  "dur": 1.52,
+  "file": "sprite_wael.mp3",
+  "start": 598.382
+ },
+ "a1-20_ex6_asmaa": {
+  "dur": 2.04,
+  "file": "sprite_asmaa.mp3",
+  "start": 554.982
+ },
+ "a1-20_ex6_wael": {
+  "dur": 2.56,
+  "file": "sprite_wael.mp3",
+  "start": 599.902
+ },
+ "a1-20_q3_asmaa": {
+  "dur": 1.24,
+  "file": "sprite_asmaa.mp3",
+  "start": 569.302
+ },
+ "a1-20_q3_wael": {
+  "dur": 1.32,
+  "file": "sprite_wael.mp3",
+  "start": 612.262
+ },
+ "a1-20_v2_asmaa": {
+  "dur": 1.48,
+  "file": "sprite_asmaa.mp3",
+  "start": 557.022
+ },
+ "a1-20_v2_wael": {
+  "dur": 1.52,
+  "file": "sprite_wael.mp3",
+  "start": 602.462
+ },
+ "a1-20_v3_asmaa": {
+  "dur": 3.08,
+  "file": "sprite_asmaa.mp3",
+  "start": 558.502
+ },
+ "a1-20_v3_wael": {
+  "dur": 1.88,
+  "file": "sprite_wael.mp3",
+  "start": 603.982
+ },
+ "a1-20_v4_asmaa": {
+  "dur": 1.72,
+  "file": "sprite_asmaa.mp3",
+  "start": 561.582
+ },
+ "a1-20_v4_wael": {
+  "dur": 1.4,
+  "file": "sprite_wael.mp3",
+  "start": 605.862
+ },
+ "a1-20_v5_asmaa": {
+  "dur": 1.64,
+  "file": "sprite_asmaa.mp3",
+  "start": 563.302
+ },
+ "a1-20_v5_wael": {
+  "dur": 1.12,
+  "file": "sprite_wael.mp3",
+  "start": 607.262
+ },
+ "a1-20_v6_asmaa": {
+  "dur": 1.28,
+  "file": "sprite_asmaa.mp3",
+  "start": 564.942
+ },
+ "a1-20_v6_wael": {
+  "dur": 1.44,
+  "file": "sprite_wael.mp3",
+  "start": 608.382
+ },
+ "a1-20_v7_asmaa": {
+  "dur": 2.0,
+  "file": "sprite_asmaa.mp3",
+  "start": 566.222
+ },
+ "a1-20_v7_wael": {
+  "dur": 1.36,
+  "file": "sprite_wael.mp3",
+  "start": 609.822
+ },
+ "a1-20_v8_asmaa": {
+  "dur": 1.08,
+  "file": "sprite_asmaa.mp3",
+  "start": 568.222
+ },
+ "a1-20_v8_wael": {
+  "dur": 1.08,
+  "file": "sprite_wael.mp3",
+  "start": 611.182
+ },
+ "a1-21_ex1_asmaa": {
+  "dur": 4.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 570.542
+ },
+ "a1-21_ex1_wael": {
+  "dur": 6.04,
+  "file": "sprite_wael.mp3",
+  "start": 613.582
+ },
+ "a1-21_ex2_asmaa": {
+  "dur": 2.56,
+  "file": "sprite_asmaa.mp3",
+  "start": 575.062
+ },
+ "a1-21_ex2_wael": {
+  "dur": 3.12,
+  "file": "sprite_wael.mp3",
+  "start": 619.622
+ },
+ "a1-21_ex3_asmaa": {
+  "dur": 2.2,
+  "file": "sprite_asmaa.mp3",
+  "start": 577.622
+ },
+ "a1-21_ex3_wael": {
+  "dur": 1.48,
+  "file": "sprite_wael.mp3",
+  "start": 622.742
+ },
+ "a1-21_ex4_asmaa": {
+  "dur": 2.64,
+  "file": "sprite_asmaa.mp3",
+  "start": 579.822
+ },
+ "a1-21_ex4_wael": {
+  "dur": 4.28,
+  "file": "sprite_wael.mp3",
+  "start": 624.222
+ },
+ "a1-21_ex5_asmaa": {
+  "dur": 2.56,
+  "file": "sprite_asmaa.mp3",
+  "start": 582.462
+ },
+ "a1-21_ex5_wael": {
+  "dur": 3.08,
+  "file": "sprite_wael.mp3",
+  "start": 628.502
+ },
+ "a1-21_ex6_asmaa": {
+  "dur": 2.12,
+  "file": "sprite_asmaa.mp3",
+  "start": 585.022
+ },
+ "a1-21_ex6_wael": {
+  "dur": 2.84,
+  "file": "sprite_wael.mp3",
+  "start": 631.582
+ },
+ "a1-21_q3_asmaa": {
+  "dur": 0.76,
+  "file": "sprite_asmaa.mp3",
+  "start": 593.422
+ },
+ "a1-21_q3_wael": {
+  "dur": 0.92,
+  "file": "sprite_wael.mp3",
+  "start": 641.022
+ },
+ "a1-21_q4_asmaa": {
+  "dur": 2.44,
+  "file": "sprite_asmaa.mp3",
+  "start": 594.182
+ },
+ "a1-21_q4_wael": {
+  "dur": 3.4,
+  "file": "sprite_wael.mp3",
+  "start": 641.942
+ },
+ "a1-21_v1_asmaa": {
+  "dur": 1.28,
+  "file": "sprite_asmaa.mp3",
+  "start": 587.142
+ },
+ "a1-21_v1_wael": {
+  "dur": 1.6,
+  "file": "sprite_wael.mp3",
+  "start": 634.422
+ },
+ "a1-21_v5_asmaa": {
+  "dur": 0.96,
+  "file": "sprite_asmaa.mp3",
+  "start": 588.422
+ },
+ "a1-21_v5_wael": {
+  "dur": 1.16,
+  "file": "sprite_wael.mp3",
+  "start": 636.022
+ },
+ "a1-21_v6_asmaa": {
+  "dur": 1.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 589.382
+ },
+ "a1-21_v6_wael": {
+  "dur": 1.44,
+  "file": "sprite_wael.mp3",
+  "start": 637.182
+ },
+ "a1-21_v7_asmaa": {
+  "dur": 1.28,
+  "file": "sprite_asmaa.mp3",
+  "start": 590.902
+ },
+ "a1-21_v7_wael": {
+  "dur": 1.08,
+  "file": "sprite_wael.mp3",
+  "start": 638.622
+ },
+ "a1-21_v8_asmaa": {
+  "dur": 1.24,
+  "file": "sprite_asmaa.mp3",
+  "start": 592.182
+ },
+ "a1-21_v8_wael": {
+  "dur": 1.32,
+  "file": "sprite_wael.mp3",
+  "start": 639.702
+ },
+ "a1-22_ex1_asmaa": {
+  "dur": 2.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 596.622
+ },
+ "a1-22_ex1_wael": {
+  "dur": 4.28,
+  "file": "sprite_wael.mp3",
+  "start": 645.342
+ },
+ "a1-22_ex2_asmaa": {
+  "dur": 3.6,
+  "file": "sprite_asmaa.mp3",
+  "start": 599.142
+ },
+ "a1-22_ex2_wael": {
+  "dur": 4.24,
+  "file": "sprite_wael.mp3",
+  "start": 649.622
+ },
+ "a1-22_ex3_asmaa": {
+  "dur": 2.92,
+  "file": "sprite_asmaa.mp3",
+  "start": 602.742
+ },
+ "a1-22_ex3_wael": {
+  "dur": 3.84,
+  "file": "sprite_wael.mp3",
+  "start": 653.862
+ },
+ "a1-22_ex4_asmaa": {
+  "dur": 2.36,
+  "file": "sprite_asmaa.mp3",
+  "start": 605.662
+ },
+ "a1-22_ex4_wael": {
+  "dur": 3.52,
+  "file": "sprite_wael.mp3",
+  "start": 657.702
+ },
+ "a1-22_ex5_asmaa": {
+  "dur": 2.68,
+  "file": "sprite_asmaa.mp3",
+  "start": 608.022
+ },
+ "a1-22_ex5_wael": {
+  "dur": 2.76,
+  "file": "sprite_wael.mp3",
+  "start": 661.222
+ },
+ "a1-22_ex6_asmaa": {
+  "dur": 2.84,
+  "file": "sprite_asmaa.mp3",
+  "start": 610.702
+ },
+ "a1-22_ex6_wael": {
+  "dur": 4.28,
+  "file": "sprite_wael.mp3",
+  "start": 663.982
+ },
+ "a1-22_v1_asmaa": {
+  "dur": 1.2,
+  "file": "sprite_asmaa.mp3",
+  "start": 613.542
+ },
+ "a1-22_v1_wael": {
+  "dur": 2.48,
+  "file": "sprite_wael.mp3",
+  "start": 668.262
+ },
+ "a1-22_v2_asmaa": {
+  "dur": 1.28,
+  "file": "sprite_asmaa.mp3",
+  "start": 614.742
+ },
+ "a1-22_v2_wael": {
+  "dur": 2.08,
+  "file": "sprite_wael.mp3",
+  "start": 670.742
+ },
+ "a1-22_v3_asmaa": {
+  "dur": 2.44,
+  "file": "sprite_asmaa.mp3",
+  "start": 616.022
+ },
+ "a1-22_v3_wael": {
+  "dur": 1.2,
+  "file": "sprite_wael.mp3",
+  "start": 672.822
+ },
+ "a1-22_v4_asmaa": {
+  "dur": 1.44,
+  "file": "sprite_asmaa.mp3",
+  "start": 618.462
+ },
+ "a1-22_v4_wael": {
+  "dur": 1.4,
+  "file": "sprite_wael.mp3",
+  "start": 674.022
+ },
+ "a1-22_v5_asmaa": {
+  "dur": 1.4,
+  "file": "sprite_asmaa.mp3",
+  "start": 619.902
+ },
+ "a1-22_v5_wael": {
+  "dur": 1.0,
+  "file": "sprite_wael.mp3",
+  "start": 675.422
+ },
+ "a1-22_v6_asmaa": {
+  "dur": 1.76,
+  "file": "sprite_asmaa.mp3",
+  "start": 621.302
+ },
+ "a1-22_v6_wael": {
+  "dur": 1.12,
+  "file": "sprite_wael.mp3",
+  "start": 676.422
+ },
+ "a1-22_v7_asmaa": {
+  "dur": 1.48,
+  "file": "sprite_asmaa.mp3",
+  "start": 623.062
+ },
+ "a1-22_v7_wael": {
+  "dur": 1.56,
+  "file": "sprite_wael.mp3",
+  "start": 677.542
+ },
+ "a1-22_v8_asmaa": {
+  "dur": 1.4,
+  "file": "sprite_asmaa.mp3",
+  "start": 624.542
+ },
+ "a1-22_v8_wael": {
+  "dur": 1.2,
+  "file": "sprite_wael.mp3",
+  "start": 679.102
+ },
+ "a1-23_ex1_asmaa": {
+  "dur": 3.16,
+  "file": "sprite_asmaa.mp3",
+  "start": 625.942
+ },
+ "a1-23_ex1_wael": {
+  "dur": 1.76,
+  "file": "sprite_wael.mp3",
+  "start": 680.302
+ },
+ "a1-23_ex2_asmaa": {
+  "dur": 4.72,
+  "file": "sprite_asmaa.mp3",
+  "start": 629.102
+ },
+ "a1-23_ex2_wael": {
+  "dur": 4.4,
+  "file": "sprite_wael.mp3",
+  "start": 682.062
+ },
+ "a1-23_ex3_asmaa": {
+  "dur": 2.24,
+  "file": "sprite_asmaa.mp3",
+  "start": 633.822
+ },
+ "a1-23_ex3_wael": {
+  "dur": 2.76,
+  "file": "sprite_wael.mp3",
+  "start": 686.462
+ },
+ "a1-23_ex4_asmaa": {
+  "dur": 0.76,
+  "file": "sprite_asmaa.mp3",
+  "start": 636.062
+ },
+ "a1-23_ex4_wael": {
+  "dur": 3.44,
+  "file": "sprite_wael.mp3",
+  "start": 689.222
+ },
+ "a1-23_ex5_asmaa": {
+  "dur": 3.32,
+  "file": "sprite_asmaa.mp3",
+  "start": 636.822
+ },
+ "a1-23_ex5_wael": {
+  "dur": 5.48,
+  "file": "sprite_wael.mp3",
+  "start": 692.662
+ },
+ "a1-23_ex6_asmaa": {
+  "dur": 1.8,
+  "file": "sprite_asmaa.mp3",
+  "start": 640.142
+ },
+ "a1-23_ex6_wael": {
+  "dur": 2.44,
+  "file": "sprite_wael.mp3",
+  "start": 698.142
+ },
+ "a1-23_v1_asmaa": {
+  "dur": 1.08,
+  "file": "sprite_asmaa.mp3",
+  "start": 641.942
+ },
+ "a1-23_v1_wael": {
+  "dur": 1.52,
+  "file": "sprite_wael.mp3",
+  "start": 700.582
+ },
+ "a1-23_v2_asmaa": {
+  "dur": 1.48,
+  "file": "sprite_asmaa.mp3",
+  "start": 643.022
+ },
+ "a1-23_v2_wael": {
+  "dur": 3.12,
+  "file": "sprite_wael.mp3",
+  "start": 702.102
+ },
+ "a1-23_v3_asmaa": {
+  "dur": 1.92,
+  "file": "sprite_asmaa.mp3",
+  "start": 644.502
+ },
+ "a1-23_v3_wael": {
+  "dur": 1.16,
+  "file": "sprite_wael.mp3",
+  "start": 705.222
+ },
+ "a1-23_v4_asmaa": {
+  "dur": 1.24,
+  "file": "sprite_asmaa.mp3",
+  "start": 646.422
+ },
+ "a1-23_v4_wael": {
+  "dur": 1.44,
+  "file": "sprite_wael.mp3",
+  "start": 706.382
+ },
+ "a1-23_v5_asmaa": {
+  "dur": 1.24,
+  "file": "sprite_asmaa.mp3",
+  "start": 647.662
+ },
+ "a1-23_v5_wael": {
+  "dur": 2.84,
+  "file": "sprite_wael.mp3",
+  "start": 707.822
+ },
+ "a1-23_v6_asmaa": {
+  "dur": 0.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 648.902
+ },
+ "a1-23_v6_wael": {
+  "dur": 1.32,
+  "file": "sprite_wael.mp3",
+  "start": 710.662
+ },
+ "a1-23_v7_asmaa": {
+  "dur": 1.48,
+  "file": "sprite_asmaa.mp3",
+  "start": 649.422
+ },
+ "a1-23_v7_wael": {
+  "dur": 0.84,
+  "file": "sprite_wael.mp3",
+  "start": 711.982
+ },
+ "a1-24_ex1_asmaa": {
+  "dur": 4.0,
+  "file": "sprite_asmaa.mp3",
+  "start": 650.902
+ },
+ "a1-24_ex1_wael": {
+  "dur": 3.88,
+  "file": "sprite_wael.mp3",
+  "start": 712.822
+ },
+ "a1-24_ex2_asmaa": {
+  "dur": 3.44,
+  "file": "sprite_asmaa.mp3",
+  "start": 654.902
+ },
+ "a1-24_ex2_wael": {
+  "dur": 4.04,
+  "file": "sprite_wael.mp3",
+  "start": 716.702
+ },
+ "a1-24_ex3_asmaa": {
+  "dur": 3.08,
+  "file": "sprite_asmaa.mp3",
+  "start": 658.342
+ },
+ "a1-24_ex3_wael": {
+  "dur": 3.84,
+  "file": "sprite_wael.mp3",
+  "start": 720.742
+ },
+ "a1-24_ex4_asmaa": {
+  "dur": 1.4,
+  "file": "sprite_asmaa.mp3",
+  "start": 661.422
+ },
+ "a1-24_ex4_wael": {
+  "dur": 1.6,
+  "file": "sprite_wael.mp3",
+  "start": 724.582
+ },
+ "a1-24_ex5_asmaa": {
+  "dur": 2.16,
+  "file": "sprite_asmaa.mp3",
+  "start": 662.822
+ },
+ "a1-24_ex5_wael": {
+  "dur": 2.92,
+  "file": "sprite_wael.mp3",
+  "start": 726.182
+ },
+ "a1-24_ex6_asmaa": {
+  "dur": 3.48,
+  "file": "sprite_asmaa.mp3",
+  "start": 664.982
+ },
+ "a1-24_ex6_wael": {
+  "dur": 4.0,
+  "file": "sprite_wael.mp3",
+  "start": 729.102
+ },
+ "a1-24_q3_asmaa": {
+  "dur": 1.24,
+  "file": "sprite_asmaa.mp3",
+  "start": 679.422
+ },
+ "a1-24_q3_wael": {
+  "dur": 1.32,
+  "file": "sprite_wael.mp3",
+  "start": 743.502
+ },
+ "a1-24_v1_asmaa": {
+  "dur": 1.76,
+  "file": "sprite_asmaa.mp3",
+  "start": 668.462
+ },
+ "a1-24_v1_wael": {
+  "dur": 1.08,
+  "file": "sprite_wael.mp3",
+  "start": 733.102
+ },
+ "a1-24_v2_asmaa": {
+  "dur": 1.56,
+  "file": "sprite_asmaa.mp3",
+  "start": 670.222
+ },
+ "a1-24_v2_wael": {
+  "dur": 0.72,
+  "file": "sprite_wael.mp3",
+  "start": 734.182
+ },
+ "a1-24_v3_asmaa": {
+  "dur": 2.04,
+  "file": "sprite_asmaa.mp3",
+  "start": 671.782
+ },
+ "a1-24_v3_wael": {
+  "dur": 1.48,
+  "file": "sprite_wael.mp3",
+  "start": 734.902
+ },
+ "a1-24_v4_asmaa": {
+  "dur": 0.32,
+  "file": "sprite_asmaa.mp3",
+  "start": 673.822
+ },
+ "a1-24_v4_wael": {
+  "dur": 1.88,
+  "file": "sprite_wael.mp3",
+  "start": 736.382
+ },
+ "a1-24_v5_asmaa": {
+  "dur": 2.24,
+  "file": "sprite_asmaa.mp3",
+  "start": 674.142
+ },
+ "a1-24_v5_wael": {
+  "dur": 2.52,
+  "file": "sprite_wael.mp3",
+  "start": 738.262
+ },
+ "a1-24_v6_asmaa": {
+  "dur": 2.08,
+  "file": "sprite_asmaa.mp3",
+  "start": 676.382
+ },
+ "a1-24_v6_wael": {
+  "dur": 1.56,
+  "file": "sprite_wael.mp3",
+  "start": 740.782
+ },
+ "a1-24_v7_asmaa": {
+  "dur": 0.96,
+  "file": "sprite_asmaa.mp3",
+  "start": 678.462
+ },
+ "a1-24_v7_wael": {
+  "dur": 1.16,
+  "file": "sprite_wael.mp3",
+  "start": 742.342
+ },
+ "global_conv_einkaufen_r1a_asmaa": {
+  "dur": 3.56,
+  "file": "sprite_asmaa.mp3",
+  "start": 962.222
+ },
+ "global_conv_einkaufen_r1a_wael": {
+  "dur": 2.24,
+  "file": "sprite_wael.mp3",
+  "start": 1110.463
+ },
+ "global_conv_einkaufen_r1b_asmaa": {
+  "dur": 2.56,
+  "file": "sprite_asmaa.mp3",
+  "start": 965.782
+ },
+ "global_conv_einkaufen_r1b_wael": {
+  "dur": 2.8,
+  "file": "sprite_wael.mp3",
+  "start": 1112.703
+ },
+ "global_conv_einkaufen_r2a_asmaa": {
+  "dur": 4.76,
+  "file": "sprite_asmaa.mp3",
+  "start": 968.342
+ },
+ "global_conv_einkaufen_r2a_wael": {
+  "dur": 5.32,
+  "file": "sprite_wael.mp3",
+  "start": 1115.503
+ },
+ "global_conv_einkaufen_r2b_asmaa": {
+  "dur": 2.4,
+  "file": "sprite_asmaa.mp3",
+  "start": 973.102
+ },
+ "global_conv_einkaufen_r2b_wael": {
+  "dur": 2.16,
+  "file": "sprite_wael.mp3",
+  "start": 1120.823
+ },
+ "global_conv_einkaufen_r3a_asmaa": {
+  "dur": 3.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 975.502
+ },
+ "global_conv_einkaufen_r3a_wael": {
+  "dur": 4.2,
+  "file": "sprite_wael.mp3",
+  "start": 1122.983
+ },
+ "global_conv_einkaufen_r3b_asmaa": {
+  "dur": 2.24,
+  "file": "sprite_asmaa.mp3",
+  "start": 979.022
+ },
+ "global_conv_einkaufen_r3b_wael": {
+  "dur": 2.08,
+  "file": "sprite_wael.mp3",
+  "start": 1127.183
+ },
+ "global_conv_essen_r1a_asmaa": {
+  "dur": 2.44,
+  "file": "sprite_asmaa.mp3",
+  "start": 872.542
+ },
+ "global_conv_essen_r1a_wael": {
+  "dur": 3.76,
+  "file": "sprite_wael.mp3",
+  "start": 1002.063
+ },
+ "global_conv_essen_r1b_asmaa": {
+  "dur": 3.0,
+  "file": "sprite_asmaa.mp3",
+  "start": 874.982
+ },
+ "global_conv_essen_r1b_wael": {
+  "dur": 2.96,
+  "file": "sprite_wael.mp3",
+  "start": 1005.823
+ },
+ "global_conv_essen_r2a_asmaa": {
+  "dur": 4.6,
+  "file": "sprite_asmaa.mp3",
+  "start": 877.982
+ },
+ "global_conv_essen_r2a_wael": {
+  "dur": 6.84,
+  "file": "sprite_wael.mp3",
+  "start": 1008.783
+ },
+ "global_conv_essen_r2b_asmaa": {
+  "dur": 2.6,
+  "file": "sprite_asmaa.mp3",
+  "start": 882.582
+ },
+ "global_conv_essen_r2b_wael": {
+  "dur": 2.52,
+  "file": "sprite_wael.mp3",
+  "start": 1015.623
+ },
+ "global_conv_essen_r3a_asmaa": {
+  "dur": 4.2,
+  "file": "sprite_asmaa.mp3",
+  "start": 885.182
+ },
+ "global_conv_essen_r3a_wael": {
+  "dur": 4.72,
+  "file": "sprite_wael.mp3",
+  "start": 1018.143
+ },
+ "global_conv_essen_r3b_asmaa": {
+  "dur": 3.44,
+  "file": "sprite_asmaa.mp3",
+  "start": 889.382
+ },
+ "global_conv_essen_r3b_wael": {
+  "dur": 4.12,
+  "file": "sprite_wael.mp3",
+  "start": 1022.863
+ },
+ "global_conv_familie_r1a_asmaa": {
+  "dur": 3.6,
+  "file": "sprite_asmaa.mp3",
+  "start": 849.862
+ },
+ "global_conv_familie_r1a_wael": {
+  "dur": 4.24,
+  "file": "sprite_wael.mp3",
+  "start": 971.502
+ },
+ "global_conv_familie_r1b_asmaa": {
+  "dur": 1.8,
+  "file": "sprite_asmaa.mp3",
+  "start": 853.462
+ },
+ "global_conv_familie_r1b_wael": {
+  "dur": 2.08,
+  "file": "sprite_wael.mp3",
+  "start": 975.742
+ },
+ "global_conv_familie_r2a_asmaa": {
+  "dur": 6.8,
+  "file": "sprite_asmaa.mp3",
+  "start": 855.262
+ },
+ "global_conv_familie_r2a_wael": {
+  "dur": 7.44,
+  "file": "sprite_wael.mp3",
+  "start": 977.823
+ },
+ "global_conv_familie_r2b_asmaa": {
+  "dur": 1.8,
+  "file": "sprite_asmaa.mp3",
+  "start": 862.062
+ },
+ "global_conv_familie_r2b_wael": {
+  "dur": 3.96,
+  "file": "sprite_wael.mp3",
+  "start": 985.263
+ },
+ "global_conv_familie_r3a_asmaa": {
+  "dur": 6.44,
+  "file": "sprite_asmaa.mp3",
+  "start": 863.862
+ },
+ "global_conv_familie_r3a_wael": {
+  "dur": 9.68,
+  "file": "sprite_wael.mp3",
+  "start": 989.223
+ },
+ "global_conv_familie_r3b_asmaa": {
+  "dur": 2.24,
+  "file": "sprite_asmaa.mp3",
+  "start": 870.302
+ },
+ "global_conv_familie_r3b_wael": {
+  "dur": 3.16,
+  "file": "sprite_wael.mp3",
+  "start": 998.903
+ },
+ "global_conv_hobbys_r1a_asmaa": {
+  "dur": 2.64,
+  "file": "sprite_asmaa.mp3",
+  "start": 912.582
+ },
+ "global_conv_hobbys_r1a_wael": {
+  "dur": 4.72,
+  "file": "sprite_wael.mp3",
+  "start": 1050.743
+ },
+ "global_conv_hobbys_r1b_asmaa": {
+  "dur": 1.72,
+  "file": "sprite_asmaa.mp3",
+  "start": 915.222
+ },
+ "global_conv_hobbys_r1b_wael": {
+  "dur": 2.56,
+  "file": "sprite_wael.mp3",
+  "start": 1055.463
+ },
+ "global_conv_hobbys_r2a_asmaa": {
+  "dur": 5.12,
+  "file": "sprite_asmaa.mp3",
+  "start": 916.942
+ },
+ "global_conv_hobbys_r2a_wael": {
+  "dur": 5.32,
+  "file": "sprite_wael.mp3",
+  "start": 1058.023
+ },
+ "global_conv_hobbys_r2b_asmaa": {
+  "dur": 2.04,
+  "file": "sprite_asmaa.mp3",
+  "start": 922.062
+ },
+ "global_conv_hobbys_r2b_wael": {
+  "dur": 2.52,
+  "file": "sprite_wael.mp3",
+  "start": 1063.343
+ },
+ "global_conv_hobbys_r3a_asmaa": {
+  "dur": 3.04,
+  "file": "sprite_asmaa.mp3",
+  "start": 924.102
+ },
+ "global_conv_hobbys_r3a_wael": {
+  "dur": 4.0,
+  "file": "sprite_wael.mp3",
+  "start": 1065.863
+ },
+ "global_conv_hobbys_r3b_asmaa": {
+  "dur": 2.2,
+  "file": "sprite_asmaa.mp3",
+  "start": 927.142
+ },
+ "global_conv_hobbys_r3b_wael": {
+  "dur": 2.56,
+  "file": "sprite_wael.mp3",
+  "start": 1069.863
+ },
+ "global_conv_kennenlernen_r1a_asmaa": {
+  "dur": 3.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 838.822
+ },
+ "global_conv_kennenlernen_r1a_wael": {
+  "dur": 4.36,
+  "file": "sprite_wael.mp3",
+  "start": 951.502
+ },
+ "global_conv_kennenlernen_r2a_wael": {
+  "dur": 5.8,
+  "file": "sprite_wael.mp3",
+  "start": 955.862
+ },
+ "global_conv_kennenlernen_r2b_asmaa": {
+  "dur": 1.76,
+  "file": "sprite_asmaa.mp3",
+  "start": 842.342
+ },
+ "global_conv_kennenlernen_r2b_wael": {
+  "dur": 2.08,
+  "file": "sprite_wael.mp3",
+  "start": 961.662
+ },
+ "global_conv_kennenlernen_r3a_asmaa": {
+  "dur": 4.16,
+  "file": "sprite_asmaa.mp3",
+  "start": 844.102
+ },
+ "global_conv_kennenlernen_r3a_wael": {
+  "dur": 5.68,
+  "file": "sprite_wael.mp3",
+  "start": 963.742
+ },
+ "global_conv_kennenlernen_r3b_asmaa": {
+  "dur": 1.6,
+  "file": "sprite_asmaa.mp3",
+  "start": 848.262
+ },
+ "global_conv_kennenlernen_r3b_wael": {
+  "dur": 2.08,
+  "file": "sprite_wael.mp3",
+  "start": 969.422
+ },
+ "global_conv_reisen_r1a_asmaa": {
+  "dur": 2.16,
+  "file": "sprite_asmaa.mp3",
+  "start": 892.822
+ },
+ "global_conv_reisen_r1a_wael": {
+  "dur": 2.28,
+  "file": "sprite_wael.mp3",
+  "start": 1026.983
+ },
+ "global_conv_reisen_r1b_asmaa": {
+  "dur": 3.24,
+  "file": "sprite_asmaa.mp3",
+  "start": 894.982
+ },
+ "global_conv_reisen_r1b_wael": {
+  "dur": 3.68,
+  "file": "sprite_wael.mp3",
+  "start": 1029.263
+ },
+ "global_conv_reisen_r2a_asmaa": {
+  "dur": 5.12,
+  "file": "sprite_asmaa.mp3",
+  "start": 898.222
+ },
+ "global_conv_reisen_r2a_wael": {
+  "dur": 6.2,
+  "file": "sprite_wael.mp3",
+  "start": 1032.943
+ },
+ "global_conv_reisen_r2b_asmaa": {
+  "dur": 4.12,
+  "file": "sprite_asmaa.mp3",
+  "start": 903.342
+ },
+ "global_conv_reisen_r2b_wael": {
+  "dur": 4.4,
+  "file": "sprite_wael.mp3",
+  "start": 1039.143
+ },
+ "global_conv_reisen_r3a_asmaa": {
+  "dur": 2.4,
+  "file": "sprite_asmaa.mp3",
+  "start": 907.462
+ },
+ "global_conv_reisen_r3a_wael": {
+  "dur": 3.56,
+  "file": "sprite_wael.mp3",
+  "start": 1043.543
+ },
+ "global_conv_reisen_r3b_asmaa": {
+  "dur": 2.72,
+  "file": "sprite_asmaa.mp3",
+  "start": 909.862
+ },
+ "global_conv_reisen_r3b_wael": {
+  "dur": 3.64,
+  "file": "sprite_wael.mp3",
+  "start": 1047.103
+ },
+ "global_conv_schule_r1a_asmaa": {
+  "dur": 3.2,
+  "file": "sprite_asmaa.mp3",
+  "start": 929.342
+ },
+ "global_conv_schule_r1a_wael": {
+  "dur": 3.84,
+  "file": "sprite_wael.mp3",
+  "start": 1072.423
+ },
+ "global_conv_schule_r1b_asmaa": {
+  "dur": 1.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 932.542
+ },
+ "global_conv_schule_r1b_wael": {
+  "dur": 2.6,
+  "file": "sprite_wael.mp3",
+  "start": 1076.263
+ },
+ "global_conv_schule_r2a_asmaa": {
+  "dur": 3.56,
+  "file": "sprite_asmaa.mp3",
+  "start": 934.062
+ },
+ "global_conv_schule_r2a_wael": {
+  "dur": 4.32,
+  "file": "sprite_wael.mp3",
+  "start": 1078.863
+ },
+ "global_conv_schule_r2b_asmaa": {
+  "dur": 3.08,
+  "file": "sprite_asmaa.mp3",
+  "start": 937.622
+ },
+ "global_conv_schule_r2b_wael": {
+  "dur": 3.4,
+  "file": "sprite_wael.mp3",
+  "start": 1083.183
+ },
+ "global_conv_schule_r3a_asmaa": {
+  "dur": 2.36,
+  "file": "sprite_asmaa.mp3",
+  "start": 940.702
+ },
+ "global_conv_schule_r3a_wael": {
+  "dur": 2.8,
+  "file": "sprite_wael.mp3",
+  "start": 1086.583
+ },
+ "global_conv_schule_r3b_asmaa": {
+  "dur": 2.08,
+  "file": "sprite_asmaa.mp3",
+  "start": 943.062
+ },
+ "global_conv_schule_r3b_wael": {
+  "dur": 1.84,
+  "file": "sprite_wael.mp3",
+  "start": 1089.383
+ },
+ "global_conv_wetter_r1b_asmaa": {
+  "dur": 3.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 945.142
+ },
+ "global_conv_wetter_r1b_wael": {
+  "dur": 4.4,
+  "file": "sprite_wael.mp3",
+  "start": 1091.223
+ },
+ "global_conv_wetter_r2a_asmaa": {
+  "dur": 5.08,
+  "file": "sprite_asmaa.mp3",
+  "start": 948.662
+ },
+ "global_conv_wetter_r2a_wael": {
+  "dur": 5.96,
+  "file": "sprite_wael.mp3",
+  "start": 1095.623
+ },
+ "global_conv_wetter_r2b_asmaa": {
+  "dur": 2.2,
+  "file": "sprite_asmaa.mp3",
+  "start": 953.742
+ },
+ "global_conv_wetter_r2b_wael": {
+  "dur": 2.24,
+  "file": "sprite_wael.mp3",
+  "start": 1101.583
+ },
+ "global_conv_wetter_r3a_asmaa": {
+  "dur": 4.16,
+  "file": "sprite_asmaa.mp3",
+  "start": 955.942
+ },
+ "global_conv_wetter_r3a_wael": {
+  "dur": 4.36,
+  "file": "sprite_wael.mp3",
+  "start": 1103.823
+ },
+ "global_conv_wetter_r3b_asmaa": {
+  "dur": 2.12,
+  "file": "sprite_asmaa.mp3",
+  "start": 960.102
+ },
+ "global_conv_wetter_r3b_wael": {
+  "dur": 2.28,
+  "file": "sprite_wael.mp3",
+  "start": 1108.183
+ },
+ "global_fallback_deutsch_asmaa": {
+  "dur": 3.48,
+  "file": "sprite_asmaa.mp3",
+  "start": 1031.902
+ },
+ "global_fallback_deutsch_wael": {
+  "dur": 5.2,
+  "file": "sprite_wael.mp3",
+  "start": 1188.223
+ },
+ "global_fallback_einkaufen_asmaa": {
+  "dur": 3.32,
+  "file": "sprite_asmaa.mp3",
+  "start": 1028.582
+ },
+ "global_fallback_einkaufen_wael": {
+  "dur": 4.6,
+  "file": "sprite_wael.mp3",
+  "start": 1183.623
+ },
+ "global_fallback_essen_asmaa": {
+  "dur": 3.84,
+  "file": "sprite_asmaa.mp3",
+  "start": 1007.222
+ },
+ "global_fallback_essen_wael": {
+  "dur": 5.48,
+  "file": "sprite_wael.mp3",
+  "start": 1157.703
+ },
+ "global_fallback_familie_asmaa": {
+  "dur": 4.08,
+  "file": "sprite_asmaa.mp3",
+  "start": 1003.142
+ },
+ "global_fallback_familie_wael": {
+  "dur": 5.52,
+  "file": "sprite_wael.mp3",
+  "start": 1152.183
+ },
+ "global_fallback_hobbys_asmaa": {
+  "dur": 5.16,
+  "file": "sprite_asmaa.mp3",
+  "start": 1015.182
+ },
+ "global_fallback_hobbys_wael": {
+  "dur": 4.8,
+  "file": "sprite_wael.mp3",
+  "start": 1168.383
+ },
+ "global_fallback_kennenlernen_asmaa": {
+  "dur": 5.08,
+  "file": "sprite_asmaa.mp3",
+  "start": 998.062
+ },
+ "global_fallback_kennenlernen_wael": {
+  "dur": 4.32,
+  "file": "sprite_wael.mp3",
+  "start": 1147.863
+ },
+ "global_fallback_reisen_asmaa": {
+  "dur": 4.12,
+  "file": "sprite_asmaa.mp3",
+  "start": 1011.062
+ },
+ "global_fallback_reisen_wael": {
+  "dur": 5.2,
+  "file": "sprite_wael.mp3",
+  "start": 1163.183
+ },
+ "global_fallback_schule_asmaa": {
+  "dur": 4.36,
+  "file": "sprite_asmaa.mp3",
+  "start": 1020.342
+ },
+ "global_fallback_schule_wael": {
+  "dur": 5.36,
+  "file": "sprite_wael.mp3",
+  "start": 1173.183
+ },
+ "global_fallback_wetter_asmaa": {
+  "dur": 3.88,
+  "file": "sprite_asmaa.mp3",
+  "start": 1024.702
+ },
+ "global_fallback_wetter_wael": {
+  "dur": 5.08,
+  "file": "sprite_wael.mp3",
+  "start": 1178.543
+ },
+ "global_greet1_asmaa": {
+  "dur": 2.92,
+  "file": "sprite_asmaa.mp3",
+  "start": 835.902
+ },
+ "global_greet1_wael": {
+  "dur": 3.48,
+  "file": "sprite_wael.mp3",
+  "start": 948.022
+ },
+ "global_instr_keinproblem_asmaa": {
+  "dur": 4.88,
+  "file": "sprite_asmaa.mp3",
+  "start": 1038.822
+ },
+ "global_instr_keinproblem_wael": {
+  "dur": 3.68,
+  "file": "sprite_wael.mp3",
+  "start": 1197.663
+ },
+ "global_instr_notopic_asmaa": {
+  "dur": 3.44,
+  "file": "sprite_asmaa.mp3",
+  "start": 1035.382
+ },
+ "global_instr_notopic_wael": {
+  "dur": 4.24,
+  "file": "sprite_wael.mp3",
+  "start": 1193.423
+ },
+ "global_instr_saglieber_asmaa": {
+  "dur": 3.6,
+  "file": "sprite_asmaa.mp3",
+  "start": 1043.702
+ },
+ "global_instr_saglieber_wael": {
+  "dur": 1.2,
+  "file": "sprite_wael.mp3",
+  "start": 1201.343
+ },
+ "global_intro_einkaufen_asmaa_asmaa": {
+  "dur": 17.16,
+  "file": "sprite_asmaa.mp3",
+  "start": 818.742
+ },
+ "global_intro_einkaufen_wael_wael": {
+  "dur": 23.56,
+  "file": "sprite_wael.mp3",
+  "start": 924.462
+ },
+ "global_intro_essen_asmaa_asmaa": {
+  "dur": 15.52,
+  "file": "sprite_asmaa.mp3",
+  "start": 736.502
+ },
+ "global_intro_essen_wael_wael": {
+  "dur": 21.12,
+  "file": "sprite_wael.mp3",
+  "start": 816.902
+ },
+ "global_intro_familie_asmaa_asmaa": {
+  "dur": 15.64,
+  "file": "sprite_asmaa.mp3",
+  "start": 720.862
+ },
+ "global_intro_familie_wael_wael": {
+  "dur": 23.32,
+  "file": "sprite_wael.mp3",
+  "start": 793.582
+ },
+ "global_intro_hobbys_asmaa_asmaa": {
+  "dur": 16.08,
+  "file": "sprite_asmaa.mp3",
+  "start": 769.662
+ },
+ "global_intro_hobbys_wael_wael": {
+  "dur": 24.16,
+  "file": "sprite_wael.mp3",
+  "start": 857.822
+ },
+ "global_intro_kennenlernen_asmaa_asmaa": {
+  "dur": 15.08,
+  "file": "sprite_asmaa.mp3",
+  "start": 705.782
+ },
+ "global_intro_kennenlernen_wael_wael": {
+  "dur": 22.44,
+  "file": "sprite_wael.mp3",
+  "start": 771.142
+ },
+ "global_intro_reisen_asmaa_asmaa": {
+  "dur": 17.64,
+  "file": "sprite_asmaa.mp3",
+  "start": 752.022
+ },
+ "global_intro_reisen_wael_wael": {
+  "dur": 19.8,
+  "file": "sprite_wael.mp3",
+  "start": 838.022
+ },
+ "global_intro_schule_asmaa_asmaa": {
+  "dur": 14.96,
+  "file": "sprite_asmaa.mp3",
+  "start": 785.742
+ },
+ "global_intro_schule_wael_wael": {
+  "dur": 22.08,
+  "file": "sprite_wael.mp3",
+  "start": 881.982
+ },
+ "global_intro_wetter_asmaa_asmaa": {
+  "dur": 18.04,
+  "file": "sprite_asmaa.mp3",
+  "start": 800.702
+ },
+ "global_intro_wetter_wael_wael": {
+  "dur": 20.4,
+  "file": "sprite_wael.mp3",
+  "start": 904.062
+ },
+ "global_model_einkaufen_asmaa": {
+  "dur": 2.8,
+  "file": "sprite_asmaa.mp3",
+  "start": 995.262
+ },
+ "global_model_einkaufen_wael": {
+  "dur": 2.68,
+  "file": "sprite_wael.mp3",
+  "start": 1145.183
+ },
+ "global_model_essen_asmaa": {
+  "dur": 2.4,
+  "file": "sprite_asmaa.mp3",
+  "start": 985.982
+ },
+ "global_model_essen_wael": {
+  "dur": 2.96,
+  "file": "sprite_wael.mp3",
+  "start": 1134.183
+ },
+ "global_model_familie_asmaa": {
+  "dur": 2.84,
+  "file": "sprite_asmaa.mp3",
+  "start": 983.142
+ },
+ "global_model_familie_wael": {
+  "dur": 3.32,
+  "file": "sprite_wael.mp3",
+  "start": 1130.863
+ },
+ "global_model_kennenlernen_asmaa": {
+  "dur": 1.88,
+  "file": "sprite_asmaa.mp3",
+  "start": 981.262
+ },
+ "global_model_kennenlernen_wael": {
+  "dur": 1.6,
+  "file": "sprite_wael.mp3",
+  "start": 1129.263
+ },
+ "global_model_reisen_asmaa": {
+  "dur": 2.12,
+  "file": "sprite_asmaa.mp3",
+  "start": 988.382
+ },
+ "global_model_reisen_wael": {
+  "dur": 2.36,
+  "file": "sprite_wael.mp3",
+  "start": 1137.143
+ },
+ "global_model_schule_asmaa": {
+  "dur": 2.12,
+  "file": "sprite_asmaa.mp3",
+  "start": 990.502
+ },
+ "global_model_schule_wael": {
+  "dur": 2.84,
+  "file": "sprite_wael.mp3",
+  "start": 1139.503
+ },
+ "global_model_wetter_asmaa": {
+  "dur": 2.64,
+  "file": "sprite_asmaa.mp3",
+  "start": 992.622
+ },
+ "global_model_wetter_wael": {
+  "dur": 2.84,
+  "file": "sprite_wael.mp3",
+  "start": 1142.343
+ },
+ "global_praise10_asmaa": {
+  "dur": 1.64,
+  "file": "sprite_asmaa.mp3",
+  "start": 700.622
+ },
+ "global_praise10_wael": {
+  "dur": 1.04,
+  "file": "sprite_wael.mp3",
+  "start": 766.462
+ },
+ "global_praise12_asmaa": {
+  "dur": 1.6,
+  "file": "sprite_asmaa.mp3",
+  "start": 702.262
+ },
+ "global_praise12_wael": {
+  "dur": 1.04,
+  "file": "sprite_wael.mp3",
+  "start": 767.502
+ },
+ "global_praise13_asmaa": {
+  "dur": 0.8,
+  "file": "sprite_asmaa.mp3",
+  "start": 703.862
+ },
+ "global_praise13_wael": {
+  "dur": 1.32,
+  "file": "sprite_wael.mp3",
+  "start": 768.542
+ },
+ "global_praise14_asmaa": {
+  "dur": 1.12,
+  "file": "sprite_asmaa.mp3",
+  "start": 704.662
+ },
+ "global_praise14_wael": {
+  "dur": 1.28,
+  "file": "sprite_wael.mp3",
+  "start": 769.862
+ },
+ "global_praise1_asmaa": {
+  "dur": 4.28,
+  "file": "sprite_asmaa.mp3",
+  "start": 680.662
+ },
+ "global_praise1_wael": {
+  "dur": 2.8,
+  "file": "sprite_wael.mp3",
+  "start": 744.822
+ },
+ "global_praise2_asmaa": {
+  "dur": 1.48,
+  "file": "sprite_asmaa.mp3",
+  "start": 684.942
+ },
+ "global_praise2_wael": {
+  "dur": 2.16,
+  "file": "sprite_wael.mp3",
+  "start": 747.622
+ },
+ "global_praise3_asmaa": {
+  "dur": 0.32,
+  "file": "sprite_asmaa.mp3",
+  "start": 686.422
+ },
+ "global_praise3_wael": {
+  "dur": 1.64,
+  "file": "sprite_wael.mp3",
+  "start": 749.782
+ },
+ "global_praise4_asmaa": {
+  "dur": 1.72,
+  "file": "sprite_asmaa.mp3",
+  "start": 686.742
+ },
+ "global_praise4_wael": {
+  "dur": 1.72,
+  "file": "sprite_wael.mp3",
+  "start": 751.422
+ },
+ "global_praise5_asmaa": {
+  "dur": 1.68,
+  "file": "sprite_asmaa.mp3",
+  "start": 688.462
+ },
+ "global_praise5_wael": {
+  "dur": 1.08,
+  "file": "sprite_wael.mp3",
+  "start": 753.142
+ },
+ "global_praise6_asmaa": {
+  "dur": 2.04,
+  "file": "sprite_asmaa.mp3",
+  "start": 690.142
+ },
+ "global_praise6_wael": {
+  "dur": 2.72,
+  "file": "sprite_wael.mp3",
+  "start": 754.222
+ },
+ "global_praise7_asmaa": {
+  "dur": 3.76,
+  "file": "sprite_asmaa.mp3",
+  "start": 692.182
+ },
+ "global_praise7_wael": {
+  "dur": 2.84,
+  "file": "sprite_wael.mp3",
+  "start": 756.942
+ },
+ "global_praise8_asmaa": {
+  "dur": 3.0,
+  "file": "sprite_asmaa.mp3",
+  "start": 695.942
+ },
+ "global_praise8_wael": {
+  "dur": 5.16,
+  "file": "sprite_wael.mp3",
+  "start": 759.782
+ },
+ "global_praise9_asmaa": {
+  "dur": 1.68,
+  "file": "sprite_asmaa.mp3",
+  "start": 698.942
+ },
+ "global_praise9_wael": {
+  "dur": 1.52,
+  "file": "sprite_wael.mp3",
+  "start": 764.942
+ }
+}
