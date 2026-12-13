@@ -9,7 +9,12 @@
  * (>~12s) or returns something unusable, the conversation falls back
  * SILENTLY to the built-in rule-based replies (greetings, gentle verb
  * corrections, per-topic replies), so the conversation never breaks,
- * never shows an error and never goes silent.
+ * never shows an error and never goes silent. The same guard applies
+ * when an AI reply cannot actually be SPOKEN: a free-form AI reply has
+ * no real-voice media, so it can only go through browser TTS — if that
+ * TTS has no voice (instant error, or never starts), the turn falls
+ * back once to a scripted reply in the real cloned voice instead of
+ * ending in silence.
  *
  * The character is a REAL HUMAN teacher (Wael's order 2026-12-13):
  * patient, smiling all the time, never provoked no matter what, with
@@ -326,7 +331,10 @@
     var voices = global.speechSynthesis.getVoices ? global.speechSynthesis.getVoices() : [];
     for (var i = 0; i < voices.length; i++) {
       if (voices[i].lang && voices[i].lang.toLowerCase().indexOf('de') === 0) {
-        utter.voice = voices[i];
+        // Guarded: a non-voice value throws synchronously and would
+        // kill the whole reply (status stuck at "speaking"). Speak with
+        // the default voice instead.
+        try { utter.voice = voices[i]; } catch (e) { /* default voice */ }
         break;
       }
     }
@@ -556,7 +564,20 @@
       }
       setStatus('speaking');
       var parts = opts.parts || [{ text: de, lineId: opts.lineId, rate: opts.rate }];
-      function done() { setStatus('your-turn'); }
+      function done(spoke) {
+        // The reply was never heard (no TTS voice / instant TTS error /
+        // media blocked): an AI free-form reply has no real-voice media,
+        // so it can only go through browser TTS — when that cannot speak,
+        // fall back ONCE to a scripted reply, which the cloned voice can
+        // speak from the sprite. Without this, a fast silent return to
+        // "دورك" looks like a delivered reply that never existed.
+        if (spoke === false && opts.fromAi && opts._rawText && !opts._aiRetried) {
+          opts._aiRetried = true;
+          replyRuleBased(opts._rawText);
+          return;
+        }
+        setStatus('your-turn');
+      }
       if (global.VoiceAudio && typeof global.VoiceAudio.playSequence === 'function') {
         try {
           global.VoiceAudio.playSequence(parts, {
@@ -732,7 +753,10 @@
       askBrain(rawText).then(function (aiText) {
         if (mySeq !== state.brainSeq || !state.started) return; // stale reply
         if (aiText) {
-          sayCharacter(aiText, '', {});
+          // fromAi + _rawText: if this free-form reply cannot actually
+          // be spoken (TTS-only and the browser has no voice), sayCharacter
+          // falls back once to a scripted reply in the real voice.
+          sayCharacter(aiText, '', { fromAi: true, _rawText: rawText });
           return;
         }
         replyRuleBased(rawText);

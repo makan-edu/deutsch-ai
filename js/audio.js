@@ -36,7 +36,11 @@
  *   window.VoiceAudio.playGerman(text, opts)
  *     opts: { lineId, character ('wael'|'asmaa'), rate,
  *             videoContainer (element to show a video clip in),
- *             onEnd (called once, on natural end only) }
+ *             onEnd (called once, on natural end only, with `spoke`:
+ *             true only if something was actually heard — a media
+ *             element fired 'playing' or a TTS utterance fired
+ *             'onstart'; false when the reply ended unheard, e.g. a
+ *             voiceless browser's instant TTS error) }
  *   window.VoiceAudio.playSequence(parts, opts)
  *     parts: [{ text, lineId?, rate? }...] — played in order.
  *   window.VoiceAudio.stop()
@@ -167,6 +171,12 @@
   }
 
   // Finish the current playback. callEnd=true only on a natural end.
+  // onEnd receives `spoke`: true only if something was actually heard
+  // (a media element fired 'playing', or a TTS utterance fired
+  // 'onstart'). A TTS utterance that errors instantly in a voiceless
+  // browser, or a clip that never started, ends with spoke=false, so
+  // the caller can tell "reply delivered" from "reply never heard"
+  // and fall back to a reply it can actually speak.
   function complete(callEnd) {
     if (!cur || cur.finished) return;
     cur.finished = true;
@@ -191,7 +201,7 @@
     restoreContainer(c.container);
     lipStop();
     if (callEnd && typeof c.onEnd === 'function') {
-      try { c.onEnd(); } catch (e) { /* ignore */ }
+      try { c.onEnd(c.spoke); } catch (e) { /* ignore */ }
     }
   }
 
@@ -211,7 +221,8 @@
       finished: false,
       isSprite: false,   // c.audio is a shared per-voice sprite element
       segEnd: 0,         // sprite segment end (media time), 0 when unused
-      spriteCleanup: null
+      spriteCleanup: null,
+      spoke: false       // true once something was actually heard
     };
     cur = c;
     return c;
@@ -257,7 +268,11 @@
     u.lang = 'de-DE';
     u.rate = typeof rate === 'number' ? rate : 0.9;
     var voice = pickGermanVoice();
-    if (voice) u.voice = voice;
+    // Guarded: assigning a non-voice value throws synchronously and
+    // would kill the whole reply (status stuck at "speaking"). Real
+    // browsers only return genuine voices, but never let a bad voice
+    // entry break the reply — speak with the default voice instead.
+    if (voice) { try { u.voice = voice; } catch (e) { /* default voice */ } }
     var done = false;
     function finish() {
       if (done) return;
@@ -265,6 +280,8 @@
       complete(true);
     }
     u.onstart = function () {
+      // Speech actually started — the reply is being heard.
+      c.spoke = true;
       try {
         if (global.LipSync && typeof global.LipSync.startSpeaking === 'function') {
           global.LipSync.startSpeaking(u);
@@ -273,6 +290,17 @@
     };
     u.onend = finish;
     u.onerror = finish;
+    // Start watchdog: a browser with no voice for the utterance may
+    // queue it forever (no onstart, no onerror) — never leave the reply
+    // hanging. If speech never started within 3s, end as unheard so
+    // the caller can fall back to a reply it can actually speak.
+    // (On a real phone onstart normally fires in well under a second.)
+    later(c, 3000, function () {
+      if (!c.spoke && cur === c && !c.finished) {
+        try { global.speechSynthesis.cancel(); } catch (e) { /* ignore */ }
+        finish();
+      }
+    });
     // Watchdog: headless / voiceless browsers may never fire onend or
     // onerror — never leave a stuck "speaking" state.
     var words = String(text).split(/\s+/).filter(Boolean).length;
@@ -447,6 +475,7 @@
       if (movedOn || cur !== c || c.finished || endScheduled) return;
       playing = true;
       endScheduled = true;
+      c.spoke = true; // the segment is actually being heard
       lipStartTimer();
       var remainMs = Math.max(150, Math.min((c.segEnd - el.currentTime) * 1000, seg.dur * 1000 + 2000));
       later(c, remainMs, function () { endSegment(); });
@@ -507,7 +536,7 @@
       if (p && typeof p.catch === 'function') p.catch(function () { fallback(); });
     });
     audio.addEventListener('playing', function () {
-      if (cur === c && !c.finished) lipStartTimer();
+      if (cur === c && !c.finished) { c.spoke = true; lipStartTimer(); }
     });
     audio.addEventListener('ended', function () {
       if (cur === c && !c.finished && !movedOn) complete(true);
@@ -570,6 +599,9 @@
     }
     video.addEventListener('canplay', showAndPlay);
     video.addEventListener('loadeddata', showAndPlay);
+    video.addEventListener('playing', function () {
+      if (cur === c && !c.finished) c.spoke = true; // clip audio heard
+    });
     video.addEventListener('ended', function () {
       if (cur === c && !c.finished && !movedOn) complete(true);
     });
@@ -591,7 +623,7 @@
   function playGerman(text, opts) {
     opts = opts || {};
     if (!text) {
-      if (typeof opts.onEnd === 'function') { try { opts.onEnd(); } catch (e) { /* ignore */ } }
+      if (typeof opts.onEnd === 'function') { try { opts.onEnd(false); } catch (e) { /* ignore */ } }
       return;
     }
     if (!opts._noStop) stop();
@@ -616,19 +648,25 @@
     }
   }
 
+  // onEnd receives `anySpoke`: true when at least one part was actually
+  // heard (media 'playing' or TTS 'onstart'). A sequence whose parts all
+  // ended unheard reports false, so the caller can fall back to a reply
+  // it can actually speak instead of ending in silence.
   function playSequence(parts, opts) {
     opts = opts || {};
     if (!parts || !parts.length) {
-      if (typeof opts.onEnd === 'function') { try { opts.onEnd(); } catch (e) { /* ignore */ } }
+      if (typeof opts.onEnd === 'function') { try { opts.onEnd(false); } catch (e) { /* ignore */ } }
       return;
     }
     stop();
     var idx = 0;
     var mySeq = seq;
-    function next() {
+    var anySpoke = false;
+    function next(spoke) {
+      if (spoke) anySpoke = true;
       if (mySeq !== seq) return; // stopped by a newer play/stop
       if (idx >= parts.length) {
-        if (typeof opts.onEnd === 'function') { try { opts.onEnd(); } catch (e) { /* ignore */ } }
+        if (typeof opts.onEnd === 'function') { try { opts.onEnd(anySpoke); } catch (e) { /* ignore */ } }
         return;
       }
       var p = parts[idx++];
