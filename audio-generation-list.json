@@ -1,0 +1,3565 @@
+[
+  {
+    "lesson": "a1-01",
+    "line_id": "a1-01_ex1",
+    "german_text": "Hallo! Ich bin Wael.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-01",
+    "line_id": "a1-01_ex2",
+    "german_text": "Wie heißt du?",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-01",
+    "line_id": "a1-01_ex3",
+    "german_text": "Ich heiße Nicole.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-01",
+    "line_id": "a1-01_ex4",
+    "german_text": "Wie geht es dir?",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-01",
+    "line_id": "a1-01_ex5",
+    "german_text": "Mir geht es gut, danke.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-01",
+    "line_id": "a1-01_ex6",
+    "german_text": "Woher kommst du?",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false,
+    "also_in_global": [
+      "global_conv_kennenlernen_r1b"
+    ]
+  },
+  {
+    "lesson": "a1-01",
+    "line_id": "a1-01_v1",
+    "german_text": "Hallo!",
+    "voice": "both",
+    "type": "greeting",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-01",
+    "line_id": "a1-01_v2",
+    "german_text": "Guten Tag!",
+    "voice": "both",
+    "type": "greeting",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-01",
+    "line_id": "a1-01_v3",
+    "german_text": "Tschüss!",
+    "voice": "both",
+    "type": "farewell",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-01",
+    "line_id": "a1-01_v4",
+    "german_text": "heißen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-01",
+    "line_id": "a1-01_v5",
+    "german_text": "kommen aus",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-01",
+    "line_id": "a1-01_v6",
+    "german_text": "die Frau",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-01",
+    "line_id": "a1-01_v7",
+    "german_text": "der Mann",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-01",
+    "line_id": "a1-01_v8",
+    "german_text": "das Land",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-01",
+    "line_id": "a1-01_q3",
+    "german_text": "heißt",
+    "voice": "both",
+    "type": "exercise",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-02",
+    "line_id": "a1-02_ex1",
+    "german_text": "Ich bin Journalistin.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-02",
+    "line_id": "a1-02_ex2",
+    "german_text": "Er ist Lehrer.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-02",
+    "line_id": "a1-02_ex3",
+    "german_text": "Sie ist Ärztin.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-02",
+    "line_id": "a1-02_ex4",
+    "german_text": "Wir sind Studenten.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-02",
+    "line_id": "a1-02_ex5",
+    "german_text": "Ich arbeite nicht in Kairo.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-02",
+    "line_id": "a1-02_ex6",
+    "german_text": "Was bist du von Beruf?",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-02",
+    "line_id": "a1-02_v1",
+    "german_text": "der Lehrer / die Lehrerin",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-02",
+    "line_id": "a1-02_v2",
+    "german_text": "der Arzt / die Ärztin",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-02",
+    "line_id": "a1-02_v3",
+    "german_text": "der Journalist / die Journalistin",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-02",
+    "line_id": "a1-02_v4",
+    "german_text": "der Student / die Studentin",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-02",
+    "line_id": "a1-02_v5",
+    "german_text": "arbeiten",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-02",
+    "line_id": "a1-02_v6",
+    "german_text": "von Beruf",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-02",
+    "line_id": "a1-02_v7",
+    "german_text": "ledig",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-02",
+    "line_id": "a1-02_v8",
+    "german_text": "verheiratet",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-02",
+    "line_id": "a1-02_q3",
+    "german_text": "nicht",
+    "voice": "both",
+    "type": "exercise",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-03",
+    "line_id": "a1-03_ex1",
+    "german_text": "Das ist meine Mutter.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-03",
+    "line_id": "a1-03_ex2",
+    "german_text": "Das ist mein Vater.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-03",
+    "line_id": "a1-03_ex3",
+    "german_text": "Ist das dein Bruder?",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-03",
+    "line_id": "a1-03_ex4",
+    "german_text": "Ja, das ist mein Bruder.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-03",
+    "line_id": "a1-03_ex5",
+    "german_text": "Sprichst du Deutsch?",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-03",
+    "line_id": "a1-03_ex6",
+    "german_text": "Ich spreche Deutsch und Arabisch.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-03",
+    "line_id": "a1-03_v1",
+    "german_text": "die Mutter",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-03",
+    "line_id": "a1-03_v2",
+    "german_text": "der Vater",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-03",
+    "line_id": "a1-03_v3",
+    "german_text": "der Bruder",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-03",
+    "line_id": "a1-03_v4",
+    "german_text": "die Schwester",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-03",
+    "line_id": "a1-03_v5",
+    "german_text": "die Familie",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-03",
+    "line_id": "a1-03_v6",
+    "german_text": "sprechen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-03",
+    "line_id": "a1-03_v7",
+    "german_text": "mein / meine",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-03",
+    "line_id": "a1-03_v8",
+    "german_text": "dein / deine",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-03",
+    "line_id": "a1-03_q3",
+    "german_text": "Sprichst",
+    "voice": "both",
+    "type": "exercise",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-04",
+    "line_id": "a1-04_ex1",
+    "german_text": "Der Tisch ist schön!",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-04",
+    "line_id": "a1-04_ex2",
+    "german_text": "Das Bett ist groß.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-04",
+    "line_id": "a1-04_ex3",
+    "german_text": "Die Lampe ist klein.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-04",
+    "line_id": "a1-04_ex4",
+    "german_text": "Was kostet der Tisch?",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-04",
+    "line_id": "a1-04_ex5",
+    "german_text": "Er kostet 100 Euro.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-04",
+    "line_id": "a1-04_ex6",
+    "german_text": "Kann ich Ihnen helfen?",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-04",
+    "line_id": "a1-04_v1",
+    "german_text": "der Tisch",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-04",
+    "line_id": "a1-04_v2",
+    "german_text": "das Bett",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-04",
+    "line_id": "a1-04_v3",
+    "german_text": "die Lampe",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-04",
+    "line_id": "a1-04_v4",
+    "german_text": "der Stuhl",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-04",
+    "line_id": "a1-04_v5",
+    "german_text": "schön",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-04",
+    "line_id": "a1-04_v6",
+    "german_text": "groß",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false,
+    "also_in": [
+      "a1-19"
+    ]
+  },
+  {
+    "lesson": "a1-04",
+    "line_id": "a1-04_v7",
+    "german_text": "klein",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-04",
+    "line_id": "a1-04_v8",
+    "german_text": "kosten",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-04",
+    "line_id": "a1-04_q3",
+    "german_text": "kostet",
+    "voice": "both",
+    "type": "exercise",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-05",
+    "line_id": "a1-05_ex1",
+    "german_text": "Was ist das?",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-05",
+    "line_id": "a1-05_ex2",
+    "german_text": "Das ist ein Buch.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-05",
+    "line_id": "a1-05_ex3",
+    "german_text": "Das ist eine Lampe.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-05",
+    "line_id": "a1-05_ex4",
+    "german_text": "Das ist kein Tisch.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-05",
+    "line_id": "a1-05_ex5",
+    "german_text": "Wie bitte?",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-05",
+    "line_id": "a1-05_ex6",
+    "german_text": "Danke schön!",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false,
+    "also_in": [
+      "a1-07"
+    ]
+  },
+  {
+    "lesson": "a1-05",
+    "line_id": "a1-05_v1",
+    "german_text": "das Buch",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-05",
+    "line_id": "a1-05_v2",
+    "german_text": "ein Tisch",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-05",
+    "line_id": "a1-05_v3",
+    "german_text": "eine Lampe",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-05",
+    "line_id": "a1-05_v4",
+    "german_text": "rot",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false,
+    "also_in": [
+      "a1-21"
+    ]
+  },
+  {
+    "lesson": "a1-05",
+    "line_id": "a1-05_v5",
+    "german_text": "blau",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-05",
+    "line_id": "a1-05_v6",
+    "german_text": "grün",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false,
+    "also_in": [
+      "a1-21"
+    ]
+  },
+  {
+    "lesson": "a1-05",
+    "line_id": "a1-05_v7",
+    "german_text": "kein / keine",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-05",
+    "line_id": "a1-05_q3",
+    "german_text": "ein",
+    "voice": "both",
+    "type": "exercise",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-06",
+    "line_id": "a1-06_ex1",
+    "german_text": "Ich brauche kein Büro.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-06",
+    "line_id": "a1-06_ex2",
+    "german_text": "Ich brauche einen Computer.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-06",
+    "line_id": "a1-06_ex3",
+    "german_text": "Ich brauche den Stift.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-06",
+    "line_id": "a1-06_ex4",
+    "german_text": "Die Bücher sind neu.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-06",
+    "line_id": "a1-06_ex5",
+    "german_text": "Hast du ein Handy?",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-06",
+    "line_id": "a1-06_ex6",
+    "german_text": "Ja, ich habe ein Handy.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-06",
+    "line_id": "a1-06_v1",
+    "german_text": "das Büro",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-06",
+    "line_id": "a1-06_v2",
+    "german_text": "der Computer",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-06",
+    "line_id": "a1-06_v3",
+    "german_text": "das Handy",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-06",
+    "line_id": "a1-06_v4",
+    "german_text": "der Stift",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-06",
+    "line_id": "a1-06_v5",
+    "german_text": "brauchen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-06",
+    "line_id": "a1-06_v6",
+    "german_text": "haben",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-06",
+    "line_id": "a1-06_v7",
+    "german_text": "die Bücher",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-06",
+    "line_id": "a1-06_v8",
+    "german_text": "neu",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-06",
+    "line_id": "a1-06_q3",
+    "german_text": "den",
+    "voice": "both",
+    "type": "exercise",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-07",
+    "line_id": "a1-07_ex1",
+    "german_text": "Du kannst wirklich toll schwimmen!",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-07",
+    "line_id": "a1-07_ex2",
+    "german_text": "Ich kann gut kochen.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-07",
+    "line_id": "a1-07_ex3",
+    "german_text": "Er kann kein Deutsch sprechen.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-07",
+    "line_id": "a1-07_ex4",
+    "german_text": "Kannst du mir helfen?",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-07",
+    "line_id": "a1-07_ex5",
+    "german_text": "Ich spiele gern Fußball.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false,
+    "also_in_global": [
+      "global_model_hobbys"
+    ]
+  },
+  {
+    "lesson": "a1-07",
+    "line_id": "a1-07_v1",
+    "german_text": "können",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-07",
+    "line_id": "a1-07_v2",
+    "german_text": "schwimmen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-07",
+    "line_id": "a1-07_v3",
+    "german_text": "kochen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-07",
+    "line_id": "a1-07_v4",
+    "german_text": "spielen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-07",
+    "line_id": "a1-07_v5",
+    "german_text": "Fußball spielen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-07",
+    "line_id": "a1-07_v6",
+    "german_text": "gern",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false,
+    "also_in": [
+      "a1-08",
+      "a1-24"
+    ]
+  },
+  {
+    "lesson": "a1-07",
+    "line_id": "a1-07_v7",
+    "german_text": "toll",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-07",
+    "line_id": "a1-07_v8",
+    "german_text": "wirklich",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-07",
+    "line_id": "a1-07_q3",
+    "german_text": "Kannst",
+    "voice": "both",
+    "type": "exercise",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-08",
+    "line_id": "a1-08_ex1",
+    "german_text": "Kein Problem. Ich habe Zeit!",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-08",
+    "line_id": "a1-08_ex2",
+    "german_text": "Hast du am Samstag Zeit?",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-08",
+    "line_id": "a1-08_ex3",
+    "german_text": "Ja, gern.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-08",
+    "line_id": "a1-08_ex4",
+    "german_text": "Wir treffen uns um 8 Uhr.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-08",
+    "line_id": "a1-08_ex5",
+    "german_text": "Am Montag spiele ich Fußball.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-08",
+    "line_id": "a1-08_ex6",
+    "german_text": "Leider habe ich keine Zeit.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-08",
+    "line_id": "a1-08_v1",
+    "german_text": "die Zeit",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-08",
+    "line_id": "a1-08_v2",
+    "german_text": "am Montag",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-08",
+    "line_id": "a1-08_v3",
+    "german_text": "am Morgen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-08",
+    "line_id": "a1-08_v4",
+    "german_text": "um 8 Uhr",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-08",
+    "line_id": "a1-08_v5",
+    "german_text": "sich treffen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-08",
+    "line_id": "a1-08_v6",
+    "german_text": "leider",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-08",
+    "line_id": "a1-08_v8",
+    "german_text": "der Samstag",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-08",
+    "line_id": "a1-08_q3",
+    "german_text": "am",
+    "voice": "both",
+    "type": "exercise",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-09",
+    "line_id": "a1-09_ex1",
+    "german_text": "Ich möchte was essen, Onkel Harry.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-09",
+    "line_id": "a1-09_ex2",
+    "german_text": "Ich mag Pizza.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-09",
+    "line_id": "a1-09_ex3",
+    "german_text": "Ich möchte einen Kaffee, bitte.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-09",
+    "line_id": "a1-09_ex4",
+    "german_text": "Magst du Tee?",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-09",
+    "line_id": "a1-09_ex5",
+    "german_text": "Nein, ich mag keinen Tee.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-09",
+    "line_id": "a1-09_ex6",
+    "german_text": "Guten Appetit!",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-09",
+    "line_id": "a1-09_v1",
+    "german_text": "mögen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-09",
+    "line_id": "a1-09_v2",
+    "german_text": "möchte",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-09",
+    "line_id": "a1-09_v3",
+    "german_text": "das Brot",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-09",
+    "line_id": "a1-09_v4",
+    "german_text": "der Kaffee",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-09",
+    "line_id": "a1-09_v5",
+    "german_text": "der Tee",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false,
+    "also_in": [
+      "a1-18"
+    ]
+  },
+  {
+    "lesson": "a1-09",
+    "line_id": "a1-09_v6",
+    "german_text": "die Pizza",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-09",
+    "line_id": "a1-09_v7",
+    "german_text": "essen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-09",
+    "line_id": "a1-09_v8",
+    "german_text": "trinken",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-09",
+    "line_id": "a1-09_q3",
+    "german_text": "Magst",
+    "voice": "both",
+    "type": "exercise",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-10",
+    "line_id": "a1-10_ex1",
+    "german_text": "Ich steige jetzt in die U-Bahn ein.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-10",
+    "line_id": "a1-10_ex2",
+    "german_text": "Ich steige in Berlin aus.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-10",
+    "line_id": "a1-10_ex3",
+    "german_text": "Ich rufe dich morgen an.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-10",
+    "line_id": "a1-10_ex4",
+    "german_text": "Ich stehe um 7 Uhr auf.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-10",
+    "line_id": "a1-10_ex5",
+    "german_text": "Der Bus fährt um 9 Uhr ab.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-10",
+    "line_id": "a1-10_ex6",
+    "german_text": "Kommst du mit?",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-10",
+    "line_id": "a1-10_v1",
+    "german_text": "einsteigen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-10",
+    "line_id": "a1-10_v2",
+    "german_text": "aussteigen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-10",
+    "line_id": "a1-10_v3",
+    "german_text": "anrufen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-10",
+    "line_id": "a1-10_v4",
+    "german_text": "aufstehen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-10",
+    "line_id": "a1-10_v5",
+    "german_text": "abfahren",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-10",
+    "line_id": "a1-10_v6",
+    "german_text": "die U-Bahn",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-10",
+    "line_id": "a1-10_v7",
+    "german_text": "der Bus",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-10",
+    "line_id": "a1-10_v8",
+    "german_text": "mitkommen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-10",
+    "line_id": "a1-10_q3",
+    "german_text": "auf",
+    "voice": "both",
+    "type": "exercise",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-11",
+    "line_id": "a1-11_ex1",
+    "german_text": "Was hast du heute gemacht?",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-11",
+    "line_id": "a1-11_ex2",
+    "german_text": "Ich habe gearbeitet.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-11",
+    "line_id": "a1-11_ex3",
+    "german_text": "Ich habe Pizza gegessen.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-11",
+    "line_id": "a1-11_ex4",
+    "german_text": "Wir haben Deutsch gelernt.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-11",
+    "line_id": "a1-11_ex5",
+    "german_text": "Ich habe von 8 bis 10 Uhr gearbeitet.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-11",
+    "line_id": "a1-11_ex6",
+    "german_text": "Hast du gut geschlafen?",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-11",
+    "line_id": "a1-11_v1",
+    "german_text": "gemacht",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-11",
+    "line_id": "a1-11_v2",
+    "german_text": "gearbeitet",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-11",
+    "line_id": "a1-11_v3",
+    "german_text": "gegessen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-11",
+    "line_id": "a1-11_v4",
+    "german_text": "gelernt",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-11",
+    "line_id": "a1-11_v5",
+    "german_text": "schlafen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-11",
+    "line_id": "a1-11_v6",
+    "german_text": "heute",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-11",
+    "line_id": "a1-11_v7",
+    "german_text": "gestern",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-11",
+    "line_id": "a1-11_v8",
+    "german_text": "von ... bis",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-11",
+    "line_id": "a1-11_q4",
+    "german_text": "Ich habe Deutsch gelernt.",
+    "voice": "both",
+    "type": "exercise",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-12",
+    "line_id": "a1-12_ex1",
+    "german_text": "Was ist denn hier passiert?",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-12",
+    "line_id": "a1-12_ex2",
+    "german_text": "Ich bin nach Berlin gefahren.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-12",
+    "line_id": "a1-12_ex3",
+    "german_text": "Er ist gestern gekommen.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-12",
+    "line_id": "a1-12_ex4",
+    "german_text": "Wir sind nach Hause gegangen.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-12",
+    "line_id": "a1-12_ex5",
+    "german_text": "Im Sommer fahre ich nach Ägypten.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-12",
+    "line_id": "a1-12_ex6",
+    "german_text": "Ich bin um 7 Uhr aufgestanden.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-12",
+    "line_id": "a1-12_v1",
+    "german_text": "passieren",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-12",
+    "line_id": "a1-12_v2",
+    "german_text": "fahren",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-12",
+    "line_id": "a1-12_v3",
+    "german_text": "gehen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-12",
+    "line_id": "a1-12_v4",
+    "german_text": "kommen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false,
+    "also_in": [
+      "a1-20"
+    ]
+  },
+  {
+    "lesson": "a1-12",
+    "line_id": "a1-12_v5",
+    "german_text": "im Sommer",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-12",
+    "line_id": "a1-12_v6",
+    "german_text": "im Winter",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-12",
+    "line_id": "a1-12_v7",
+    "german_text": "das Fest",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-12",
+    "line_id": "a1-12_v8",
+    "german_text": "reisen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-12",
+    "line_id": "a1-12_q3",
+    "german_text": "Sommer",
+    "voice": "both",
+    "type": "exercise",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-13",
+    "line_id": "a1-13_ex1",
+    "german_text": "Wir suchen das Hotel Maritim.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-13",
+    "line_id": "a1-13_ex2",
+    "german_text": "Entschuldigung, wo ist das Hotel?",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-13",
+    "line_id": "a1-13_ex3",
+    "german_text": "Das Hotel ist neben dem Bahnhof.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-13",
+    "line_id": "a1-13_ex4",
+    "german_text": "Gehen Sie geradeaus, dann links.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-13",
+    "line_id": "a1-13_ex5",
+    "german_text": "Die Bank ist vor dem Hotel.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-13",
+    "line_id": "a1-13_ex6",
+    "german_text": "Ich wohne in der Stadt.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-13",
+    "line_id": "a1-13_v1",
+    "german_text": "das Hotel",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-13",
+    "line_id": "a1-13_v2",
+    "german_text": "der Bahnhof",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-13",
+    "line_id": "a1-13_v3",
+    "german_text": "die Bank",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-13",
+    "line_id": "a1-13_v4",
+    "german_text": "neben",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-13",
+    "line_id": "a1-13_v5",
+    "german_text": "vor",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-13",
+    "line_id": "a1-13_v6",
+    "german_text": "geradeaus",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-13",
+    "line_id": "a1-13_v7",
+    "german_text": "links",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-13",
+    "line_id": "a1-13_v8",
+    "german_text": "rechts",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-13",
+    "line_id": "a1-13_q3",
+    "german_text": "der",
+    "voice": "both",
+    "type": "exercise",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-14",
+    "line_id": "a1-14_ex1",
+    "german_text": "Wie findest du Ottos Haus?",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-14",
+    "line_id": "a1-14_ex2",
+    "german_text": "Ich finde es schön.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-14",
+    "line_id": "a1-14_ex3",
+    "german_text": "Das ist sein Haus.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-14",
+    "line_id": "a1-14_ex4",
+    "german_text": "Das ist ihr Auto.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-14",
+    "line_id": "a1-14_ex5",
+    "german_text": "Marias Wohnung ist groß.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-14",
+    "line_id": "a1-14_ex6",
+    "german_text": "Die Wohnung ist zu teuer.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-14",
+    "line_id": "a1-14_v1",
+    "german_text": "das Haus",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-14",
+    "line_id": "a1-14_v2",
+    "german_text": "die Wohnung",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-14",
+    "line_id": "a1-14_v3",
+    "german_text": "sein / seine",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-14",
+    "line_id": "a1-14_v4",
+    "german_text": "ihr / ihre",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-14",
+    "line_id": "a1-14_v5",
+    "german_text": "finden",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-14",
+    "line_id": "a1-14_v6",
+    "german_text": "teuer",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-14",
+    "line_id": "a1-14_v7",
+    "german_text": "billig",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-14",
+    "line_id": "a1-14_v8",
+    "german_text": "zu klein",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-14",
+    "line_id": "a1-14_q3",
+    "german_text": "findest",
+    "voice": "both",
+    "type": "exercise",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-15",
+    "line_id": "a1-15_ex1",
+    "german_text": "In Giesing wohnt das Leben!",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-15",
+    "line_id": "a1-15_ex2",
+    "german_text": "Ich wohne in München.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-15",
+    "line_id": "a1-15_ex3",
+    "german_text": "Das Buch liegt auf dem Tisch.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-15",
+    "line_id": "a1-15_ex4",
+    "german_text": "Ich gehe in die Stadt.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-15",
+    "line_id": "a1-15_ex5",
+    "german_text": "Die Stadt ist schön und lebendig.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-15",
+    "line_id": "a1-15_ex6",
+    "german_text": "Gibt es hier einen Park?",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-15",
+    "line_id": "a1-15_v1",
+    "german_text": "die Stadt",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-15",
+    "line_id": "a1-15_v2",
+    "german_text": "der Park",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-15",
+    "line_id": "a1-15_v3",
+    "german_text": "wohnen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-15",
+    "line_id": "a1-15_v4",
+    "german_text": "liegen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-15",
+    "line_id": "a1-15_v5",
+    "german_text": "lebendig",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-15",
+    "line_id": "a1-15_v6",
+    "german_text": "das Leben",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-15",
+    "line_id": "a1-15_v7",
+    "german_text": "Gibt es ...?",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-15",
+    "line_id": "a1-15_v8",
+    "german_text": "hier",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-15",
+    "line_id": "a1-15_q3",
+    "german_text": "dem",
+    "voice": "both",
+    "type": "exercise",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-16",
+    "line_id": "a1-16_ex1",
+    "german_text": "Wir haben hier ein Problem.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-16",
+    "line_id": "a1-16_ex2",
+    "german_text": "Ich muss morgen arbeiten.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-16",
+    "line_id": "a1-16_ex3",
+    "german_text": "Du sollst den Arzt anrufen.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-16",
+    "line_id": "a1-16_ex4",
+    "german_text": "Es tut mir leid.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-16",
+    "line_id": "a1-16_ex5",
+    "german_text": "Kannst du mir bitte helfen?",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-16",
+    "line_id": "a1-16_ex6",
+    "german_text": "Können wir den Termin ändern?",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-16",
+    "line_id": "a1-16_v1",
+    "german_text": "müssen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false,
+    "also_in": [
+      "a1-21"
+    ]
+  },
+  {
+    "lesson": "a1-16",
+    "line_id": "a1-16_v2",
+    "german_text": "sollen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-16",
+    "line_id": "a1-16_v3",
+    "german_text": "das Problem",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-16",
+    "line_id": "a1-16_v4",
+    "german_text": "der Termin",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-16",
+    "line_id": "a1-16_v5",
+    "german_text": "helfen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-16",
+    "line_id": "a1-16_v7",
+    "german_text": "ändern",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-16",
+    "line_id": "a1-16_v8",
+    "german_text": "der Arzt",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-16",
+    "line_id": "a1-16_q3",
+    "german_text": "sollst",
+    "voice": "both",
+    "type": "exercise",
+    "needs_video": false,
+    "also_in": [
+      "a1-18"
+    ]
+  },
+  {
+    "lesson": "a1-17",
+    "line_id": "a1-17_ex1",
+    "german_text": "Wer will Popstar werden?",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-17",
+    "line_id": "a1-17_ex2",
+    "german_text": "Ich will Popstar werden.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-17",
+    "line_id": "a1-17_ex3",
+    "german_text": "Ich wünsche mir ein neues Auto.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-17",
+    "line_id": "a1-17_ex4",
+    "german_text": "Nächstes Jahr fliege ich nach Deutschland.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-17",
+    "line_id": "a1-17_ex5",
+    "german_text": "Willst du mit mir kommen?",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-17",
+    "line_id": "a1-17_ex6",
+    "german_text": "Ich möchte gern Sänger werden.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-17",
+    "line_id": "a1-17_v1",
+    "german_text": "wollen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-17",
+    "line_id": "a1-17_v2",
+    "german_text": "werden",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-17",
+    "line_id": "a1-17_v3",
+    "german_text": "der Popstar",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-17",
+    "line_id": "a1-17_v4",
+    "german_text": "der Sänger",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-17",
+    "line_id": "a1-17_v5",
+    "german_text": "sich wünschen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-17",
+    "line_id": "a1-17_v6",
+    "german_text": "nächstes Jahr",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-17",
+    "line_id": "a1-17_v7",
+    "german_text": "der Plan",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-17",
+    "line_id": "a1-17_v8",
+    "german_text": "fliegen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-17",
+    "line_id": "a1-17_q3",
+    "german_text": "Willst",
+    "voice": "both",
+    "type": "exercise",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-18",
+    "line_id": "a1-18_ex1",
+    "german_text": "Geben Sie ihm doch diesen Tee!",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-18",
+    "line_id": "a1-18_ex2",
+    "german_text": "Mir tut der Kopf weh.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-18",
+    "line_id": "a1-18_ex3",
+    "german_text": "Ich bin krank.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-18",
+    "line_id": "a1-18_ex4",
+    "german_text": "Du sollst viel Wasser trinken.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-18",
+    "line_id": "a1-18_ex5",
+    "german_text": "Du sollst im Bett bleiben.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-18",
+    "line_id": "a1-18_ex6",
+    "german_text": "Gute Besserung!",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-18",
+    "line_id": "a1-18_v1",
+    "german_text": "geben",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-18",
+    "line_id": "a1-18_v3",
+    "german_text": "krank",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-18",
+    "line_id": "a1-18_v4",
+    "german_text": "der Kopf",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-18",
+    "line_id": "a1-18_v5",
+    "german_text": "weh tun",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-18",
+    "line_id": "a1-18_v6",
+    "german_text": "das Wasser",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false,
+    "also_in": [
+      "a1-23"
+    ]
+  },
+  {
+    "lesson": "a1-18",
+    "line_id": "a1-18_v7",
+    "german_text": "im Bett bleiben",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-19",
+    "line_id": "a1-19_ex1",
+    "german_text": "Der hatte doch keinen Bauch!",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-19",
+    "line_id": "a1-19_ex2",
+    "german_text": "Der nette Mann wohnt hier.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-19",
+    "line_id": "a1-19_ex3",
+    "german_text": "Die nette Frau ist meine Lehrerin.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-19",
+    "line_id": "a1-19_ex4",
+    "german_text": "Er ist groß und schlank.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-19",
+    "line_id": "a1-19_ex5",
+    "german_text": "Sie ist freundlich und lustig.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-19",
+    "line_id": "a1-19_ex6",
+    "german_text": "Ich sehe den netten Mann.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-19",
+    "line_id": "a1-19_v1",
+    "german_text": "nett",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-19",
+    "line_id": "a1-19_v2",
+    "german_text": "freundlich",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-19",
+    "line_id": "a1-19_v3",
+    "german_text": "lustig",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-19",
+    "line_id": "a1-19_v5",
+    "german_text": "schlank",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-19",
+    "line_id": "a1-19_v6",
+    "german_text": "der Bauch",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-19",
+    "line_id": "a1-19_v7",
+    "german_text": "die Haare",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-19",
+    "line_id": "a1-19_v8",
+    "german_text": "der Charakter",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-19",
+    "line_id": "a1-19_q3",
+    "german_text": "nette",
+    "voice": "both",
+    "type": "exercise",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-20",
+    "line_id": "a1-20_ex1",
+    "german_text": "Komm sofort runter!",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-20",
+    "line_id": "a1-20_ex2",
+    "german_text": "Mach bitte die Tür zu!",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-20",
+    "line_id": "a1-20_ex3",
+    "german_text": "Räum dein Zimmer auf!",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-20",
+    "line_id": "a1-20_ex4",
+    "german_text": "Iss bitte dein Essen!",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-20",
+    "line_id": "a1-20_ex5",
+    "german_text": "Kommt bitte her!",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-20",
+    "line_id": "a1-20_ex6",
+    "german_text": "Hilf mir bitte!",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-20",
+    "line_id": "a1-20_v2",
+    "german_text": "sofort",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-20",
+    "line_id": "a1-20_v3",
+    "german_text": "runterkommen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-20",
+    "line_id": "a1-20_v4",
+    "german_text": "aufräumen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-20",
+    "line_id": "a1-20_v5",
+    "german_text": "die Tür",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-20",
+    "line_id": "a1-20_v6",
+    "german_text": "das Zimmer",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-20",
+    "line_id": "a1-20_v7",
+    "german_text": "das Essen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-20",
+    "line_id": "a1-20_v8",
+    "german_text": "bitte",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-20",
+    "line_id": "a1-20_q3",
+    "german_text": "Mach",
+    "voice": "both",
+    "type": "exercise",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-21",
+    "line_id": "a1-21_ex1",
+    "german_text": "Bei Rot musst du stehen, bei Grün darfst du gehen.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-21",
+    "line_id": "a1-21_ex2",
+    "german_text": "Hier darfst du nicht rauchen.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-21",
+    "line_id": "a1-21_ex3",
+    "german_text": "Du musst nicht kommen.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-21",
+    "line_id": "a1-21_ex4",
+    "german_text": "Darf ich hier parken?",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-21",
+    "line_id": "a1-21_ex5",
+    "german_text": "Man muss die Regeln beachten.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-21",
+    "line_id": "a1-21_ex6",
+    "german_text": "Kinder dürfen hier spielen.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-21",
+    "line_id": "a1-21_v1",
+    "german_text": "dürfen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-21",
+    "line_id": "a1-21_v5",
+    "german_text": "stehen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-21",
+    "line_id": "a1-21_v6",
+    "german_text": "die Regel",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-21",
+    "line_id": "a1-21_v7",
+    "german_text": "rauchen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-21",
+    "line_id": "a1-21_v8",
+    "german_text": "parken",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-21",
+    "line_id": "a1-21_q3",
+    "german_text": "Darf",
+    "voice": "both",
+    "type": "exercise",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-21",
+    "line_id": "a1-21_q4",
+    "german_text": "Bei Rot musst du stehen.",
+    "voice": "both",
+    "type": "exercise",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-22",
+    "line_id": "a1-22_ex1",
+    "german_text": "Am besten sind seine Schuhe!",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-22",
+    "line_id": "a1-22_ex2",
+    "german_text": "Mein Mantel ist schöner als dein Mantel.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-22",
+    "line_id": "a1-22_ex3",
+    "german_text": "Die Jacke ist billiger als das Kleid.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-22",
+    "line_id": "a1-22_ex4",
+    "german_text": "Das ist das schönste Kleid.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-22",
+    "line_id": "a1-22_ex5",
+    "german_text": "Die Schuhe sind zu klein.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-22",
+    "line_id": "a1-22_ex6",
+    "german_text": "Ich trage heute eine blaue Jacke.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-22",
+    "line_id": "a1-22_v1",
+    "german_text": "die Schuhe",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-22",
+    "line_id": "a1-22_v2",
+    "german_text": "die Jacke",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-22",
+    "line_id": "a1-22_v3",
+    "german_text": "der Mantel",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-22",
+    "line_id": "a1-22_v4",
+    "german_text": "das Kleid",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-22",
+    "line_id": "a1-22_v5",
+    "german_text": "schöner",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-22",
+    "line_id": "a1-22_v6",
+    "german_text": "am besten",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-22",
+    "line_id": "a1-22_v7",
+    "german_text": "tragen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-22",
+    "line_id": "a1-22_v8",
+    "german_text": "als",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-23",
+    "line_id": "a1-23_ex1",
+    "german_text": "Ins Wasser gefallen?",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-23",
+    "line_id": "a1-23_ex2",
+    "german_text": "Ich bleibe zu Hause, weil es regnet.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-23",
+    "line_id": "a1-23_ex3",
+    "german_text": "Es ist heute sonnig und warm.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-23",
+    "line_id": "a1-23_ex4",
+    "german_text": "Es regnet und es ist kalt.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-23",
+    "line_id": "a1-23_ex5",
+    "german_text": "Ich bleibe zu Hause, weil ich krank bin.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-23",
+    "line_id": "a1-23_ex6",
+    "german_text": "Wie ist das Wetter heute?",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false,
+    "also_in_global": [
+      "global_conv_wetter_r1a"
+    ]
+  },
+  {
+    "lesson": "a1-23",
+    "line_id": "a1-23_v1",
+    "german_text": "weil",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-23",
+    "line_id": "a1-23_v2",
+    "german_text": "das Wetter",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-23",
+    "line_id": "a1-23_v3",
+    "german_text": "sonnig",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-23",
+    "line_id": "a1-23_v4",
+    "german_text": "regnen",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-23",
+    "line_id": "a1-23_v5",
+    "german_text": "schneien",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-23",
+    "line_id": "a1-23_v6",
+    "german_text": "kalt",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-23",
+    "line_id": "a1-23_v7",
+    "german_text": "warm",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-24",
+    "line_id": "a1-24_ex1",
+    "german_text": "Ich würde am liebsten jeden Tag feiern.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": true
+  },
+  {
+    "lesson": "a1-24",
+    "line_id": "a1-24_ex2",
+    "german_text": "Ich würde gern nach Deutschland reisen.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-24",
+    "line_id": "a1-24_ex3",
+    "german_text": "Herzlichen Glückwunsch zum Geburtstag!",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-24",
+    "line_id": "a1-24_ex4",
+    "german_text": "Alles Gute!",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-24",
+    "line_id": "a1-24_ex5",
+    "german_text": "Würdest du gern mitkommen?",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-24",
+    "line_id": "a1-24_ex6",
+    "german_text": "Ich würde lieber zu Hause bleiben.",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-24",
+    "line_id": "a1-24_v1",
+    "german_text": "würde",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-24",
+    "line_id": "a1-24_v2",
+    "german_text": "feiern",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-24",
+    "line_id": "a1-24_v3",
+    "german_text": "am liebsten",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-24",
+    "line_id": "a1-24_v4",
+    "german_text": "der Geburtstag",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-24",
+    "line_id": "a1-24_v5",
+    "german_text": "Herzlichen Glückwunsch!",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-24",
+    "line_id": "a1-24_v6",
+    "german_text": "die Einladung",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-24",
+    "line_id": "a1-24_v7",
+    "german_text": "lieber",
+    "voice": "both",
+    "type": "example",
+    "needs_video": false
+  },
+  {
+    "lesson": "a1-24",
+    "line_id": "a1-24_q3",
+    "german_text": "Würdest",
+    "voice": "both",
+    "type": "exercise",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_praise1",
+    "german_text": "Richtig! Sehr gut!",
+    "voice": "both",
+    "type": "encouragement",
+    "needs_video": true
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_praise2",
+    "german_text": "Wunderbar!",
+    "voice": "both",
+    "type": "encouragement",
+    "needs_video": true,
+    "also_in_global": [
+      "global_praise11"
+    ]
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_praise3",
+    "german_text": "Genau!",
+    "voice": "both",
+    "type": "encouragement",
+    "needs_video": true
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_praise4",
+    "german_text": "Super gemacht!",
+    "voice": "both",
+    "type": "encouragement",
+    "needs_video": true
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_praise5",
+    "german_text": "Fantastisch!",
+    "voice": "both",
+    "type": "encouragement",
+    "needs_video": true
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_praise6",
+    "german_text": "Toll! Weiter so!",
+    "voice": "both",
+    "type": "encouragement",
+    "needs_video": true
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_praise7",
+    "german_text": "Prima! Sehr gut!",
+    "voice": "both",
+    "type": "encouragement",
+    "needs_video": true
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_praise8",
+    "german_text": "Bravo! Das war richtig!",
+    "voice": "both",
+    "type": "encouragement",
+    "needs_video": true
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_praise9",
+    "german_text": "Sehr gut!",
+    "voice": "both",
+    "type": "encouragement",
+    "needs_video": true
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_praise10",
+    "german_text": "Richtig!",
+    "voice": "both",
+    "type": "encouragement",
+    "needs_video": true
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_praise12",
+    "german_text": "Gut gemacht!",
+    "voice": "both",
+    "type": "encouragement",
+    "needs_video": true
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_praise13",
+    "german_text": "Toll!",
+    "voice": "both",
+    "type": "encouragement",
+    "needs_video": true
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_praise14",
+    "german_text": "Super!",
+    "voice": "both",
+    "type": "encouragement",
+    "needs_video": true
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_intro_kennenlernen_wael",
+    "german_text": "Hallo! Ich bin Herr Wael. Heute sprechen wir über das Kennenlernen. Wenn du etwas nicht verstehst, sag: „Ich verstehe nicht.\" Wenn du verstehst, antworte mir – ich frage dich dann etwas oder ich korrigiere dich.",
+    "voice": "wael",
+    "type": "conversation_opener",
+    "needs_video": true
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_intro_kennenlernen_asmaa",
+    "german_text": "Hallo! Ich bin Frau Asmaa. Heute sprechen wir über das Kennenlernen. Wenn du etwas nicht verstehst, sag: „Ich verstehe nicht.\" Wenn du verstehst, antworte mir – ich frage dich dann etwas oder ich korrigiere dich.",
+    "voice": "asmaa",
+    "type": "conversation_opener",
+    "needs_video": true
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_intro_familie_wael",
+    "german_text": "Hallo! Ich bin Herr Wael. Heute sprechen wir über die Familie. Wenn du etwas nicht verstehst, sag: „Ich verstehe nicht.\" Wenn du verstehst, antworte mir – ich frage dich dann etwas oder ich korrigiere dich.",
+    "voice": "wael",
+    "type": "conversation_opener",
+    "needs_video": true
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_intro_familie_asmaa",
+    "german_text": "Hallo! Ich bin Frau Asmaa. Heute sprechen wir über die Familie. Wenn du etwas nicht verstehst, sag: „Ich verstehe nicht.\" Wenn du verstehst, antworte mir – ich frage dich dann etwas oder ich korrigiere dich.",
+    "voice": "asmaa",
+    "type": "conversation_opener",
+    "needs_video": true
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_intro_essen_wael",
+    "german_text": "Hallo! Ich bin Herr Wael. Heute sprechen wir über das Essen. Wenn du etwas nicht verstehst, sag: „Ich verstehe nicht.\" Wenn du verstehst, antworte mir – ich frage dich dann etwas oder ich korrigiere dich.",
+    "voice": "wael",
+    "type": "conversation_opener",
+    "needs_video": true
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_intro_essen_asmaa",
+    "german_text": "Hallo! Ich bin Frau Asmaa. Heute sprechen wir über das Essen. Wenn du etwas nicht verstehst, sag: „Ich verstehe nicht.\" Wenn du verstehst, antworte mir – ich frage dich dann etwas oder ich korrigiere dich.",
+    "voice": "asmaa",
+    "type": "conversation_opener",
+    "needs_video": true
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_intro_reisen_wael",
+    "german_text": "Hallo! Ich bin Herr Wael. Heute sprechen wir über das Reisen. Wenn du etwas nicht verstehst, sag: „Ich verstehe nicht.\" Wenn du verstehst, antworte mir – ich frage dich dann etwas oder ich korrigiere dich.",
+    "voice": "wael",
+    "type": "conversation_opener",
+    "needs_video": true
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_intro_reisen_asmaa",
+    "german_text": "Hallo! Ich bin Frau Asmaa. Heute sprechen wir über das Reisen. Wenn du etwas nicht verstehst, sag: „Ich verstehe nicht.\" Wenn du verstehst, antworte mir – ich frage dich dann etwas oder ich korrigiere dich.",
+    "voice": "asmaa",
+    "type": "conversation_opener",
+    "needs_video": true
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_intro_hobbys_wael",
+    "german_text": "Hallo! Ich bin Herr Wael. Heute sprechen wir über die Hobbys. Wenn du etwas nicht verstehst, sag: „Ich verstehe nicht.\" Wenn du verstehst, antworte mir – ich frage dich dann etwas oder ich korrigiere dich.",
+    "voice": "wael",
+    "type": "conversation_opener",
+    "needs_video": true
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_intro_hobbys_asmaa",
+    "german_text": "Hallo! Ich bin Frau Asmaa. Heute sprechen wir über die Hobbys. Wenn du etwas nicht verstehst, sag: „Ich verstehe nicht.\" Wenn du verstehst, antworte mir – ich frage dich dann etwas oder ich korrigiere dich.",
+    "voice": "asmaa",
+    "type": "conversation_opener",
+    "needs_video": true
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_intro_schule_wael",
+    "german_text": "Hallo! Ich bin Herr Wael. Heute sprechen wir über die Schule. Wenn du etwas nicht verstehst, sag: „Ich verstehe nicht.\" Wenn du verstehst, antworte mir – ich frage dich dann etwas oder ich korrigiere dich.",
+    "voice": "wael",
+    "type": "conversation_opener",
+    "needs_video": true
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_intro_schule_asmaa",
+    "german_text": "Hallo! Ich bin Frau Asmaa. Heute sprechen wir über die Schule. Wenn du etwas nicht verstehst, sag: „Ich verstehe nicht.\" Wenn du verstehst, antworte mir – ich frage dich dann etwas oder ich korrigiere dich.",
+    "voice": "asmaa",
+    "type": "conversation_opener",
+    "needs_video": true
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_intro_wetter_wael",
+    "german_text": "Hallo! Ich bin Herr Wael. Heute sprechen wir über das Wetter. Wenn du etwas nicht verstehst, sag: „Ich verstehe nicht.\" Wenn du verstehst, antworte mir – ich frage dich dann etwas oder ich korrigiere dich.",
+    "voice": "wael",
+    "type": "conversation_opener",
+    "needs_video": true
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_intro_wetter_asmaa",
+    "german_text": "Hallo! Ich bin Frau Asmaa. Heute sprechen wir über das Wetter. Wenn du etwas nicht verstehst, sag: „Ich verstehe nicht.\" Wenn du verstehst, antworte mir – ich frage dich dann etwas oder ich korrigiere dich.",
+    "voice": "asmaa",
+    "type": "conversation_opener",
+    "needs_video": true
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_intro_einkaufen_wael",
+    "german_text": "Hallo! Ich bin Herr Wael. Heute sprechen wir über das Einkaufen. Wenn du etwas nicht verstehst, sag: „Ich verstehe nicht.\" Wenn du verstehst, antworte mir – ich frage dich dann etwas oder ich korrigiere dich.",
+    "voice": "wael",
+    "type": "conversation_opener",
+    "needs_video": true
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_intro_einkaufen_asmaa",
+    "german_text": "Hallo! Ich bin Frau Asmaa. Heute sprechen wir über das Einkaufen. Wenn du etwas nicht verstehst, sag: „Ich verstehe nicht.\" Wenn du verstehst, antworte mir – ich frage dich dann etwas oder ich korrigiere dich.",
+    "voice": "asmaa",
+    "type": "conversation_opener",
+    "needs_video": true
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_greet1",
+    "german_text": "Hallo! Schön, dass du da bist!",
+    "voice": "both",
+    "type": "greeting",
+    "needs_video": true
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_kennenlernen_r1a",
+    "german_text": "Hallo! Schön, dich kennenzulernen! Wie heißt du?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_kennenlernen_r2a",
+    "german_text": "Ich bin Herr Wael und ich komme aus Ägypten. Und du?",
+    "voice": "wael",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_kennenlernen_r2b",
+    "german_text": "Wie alt bist du?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_kennenlernen_r3a",
+    "german_text": "Freut mich! Was machst du gern in deiner Freizeit?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_kennenlernen_r3b",
+    "german_text": "Hast du Hobbys?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_familie_r1a",
+    "german_text": "Wie viele Personen sind in deiner Familie?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_familie_r1b",
+    "german_text": "Hast du Geschwister?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_familie_r2a",
+    "german_text": "Meine Familie ist groß. Ich habe einen Bruder und eine Schwester. Und du?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_familie_r2b",
+    "german_text": "Wie heißt deine Mutter?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_familie_r3a",
+    "german_text": "Die Familie ist sehr wichtig. Wer ist dein bester Freund in der Familie?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_familie_r3b",
+    "german_text": "Wohnst du bei deinen Eltern?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_essen_r1a",
+    "german_text": "Was isst du gern zum Frühstück?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_essen_r1b",
+    "german_text": "Magst du Brot und Käse?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_essen_r2a",
+    "german_text": "Ich esse gern Kuchen und trinke Kaffee. Was trinkst du gern?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_essen_r2b",
+    "german_text": "Was ist dein Lieblingsessen?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_essen_r3a",
+    "german_text": "Kochst du gern? Was kochst du am liebsten?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_essen_r3b",
+    "german_text": "Isst du lieber zu Hause oder im Restaurant?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_reisen_r1a",
+    "german_text": "Wohin reist du gern?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_reisen_r1b",
+    "german_text": "Warst du schon einmal in Deutschland?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_reisen_r2a",
+    "german_text": "Ich reise gern ans Meer. Und du – Berge oder Meer?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_reisen_r2b",
+    "german_text": "Reist du mit dem Zug oder mit dem Auto?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_reisen_r3a",
+    "german_text": "Was nimmst du auf eine Reise mit?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_reisen_r3b",
+    "german_text": "Wie lange bleibst du im Urlaub?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_hobbys_r1a",
+    "german_text": "Was machst du in deiner Freizeit?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_hobbys_r1b",
+    "german_text": "Spielst du Fußball?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_hobbys_r2a",
+    "german_text": "Ich lese gern Bücher und höre Musik. Und du?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_hobbys_r2b",
+    "german_text": "Was ist dein Hobby?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_hobbys_r3a",
+    "german_text": "Malst du gern oder singst du gern?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_hobbys_r3b",
+    "german_text": "Wie oft spielst du?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_schule_r1a",
+    "german_text": "Was ist dein Lieblingsfach in der Schule?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_schule_r1b",
+    "german_text": "Magst du Deutsch?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_schule_r2a",
+    "german_text": "Wie viele Stunden lernst du jeden Tag?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_schule_r2b",
+    "german_text": "Wer ist dein Lieblingslehrer?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_schule_r3a",
+    "german_text": "Gehst du gern zur Schule?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_schule_r3b",
+    "german_text": "Was lernst du heute?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_wetter_r1b",
+    "german_text": "Ist es heute sonnig oder regnet es?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_wetter_r2a",
+    "german_text": "Ich mag den Frühling. Und du – Sommer oder Winter?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_wetter_r2b",
+    "german_text": "Was machst du bei Regen?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_wetter_r3a",
+    "german_text": "Es ist heute sehr heiß. Trinkst du viel Wasser?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_wetter_r3b",
+    "german_text": "Magst du Schnee?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_einkaufen_r1a",
+    "german_text": "Was kaufst du gern ein?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_einkaufen_r1b",
+    "german_text": "Gehst du gern einkaufen?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_einkaufen_r2a",
+    "german_text": "Ich kaufe gern Bücher und Kleidung. Und du?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_einkaufen_r2b",
+    "german_text": "Wie viel kostet das?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_einkaufen_r3a",
+    "german_text": "Kaufst du lieber im Laden oder online?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_conv_einkaufen_r3b",
+    "german_text": "Was brauchst du heute?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_model_kennenlernen",
+    "german_text": "Ich bin Wael.",
+    "voice": "both",
+    "type": "exercise",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_model_familie",
+    "german_text": "Ich habe eine große Familie.",
+    "voice": "both",
+    "type": "exercise",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_model_essen",
+    "german_text": "Ich esse gern Brot.",
+    "voice": "both",
+    "type": "exercise",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_model_reisen",
+    "german_text": "Ich gehe gern ans Meer.",
+    "voice": "both",
+    "type": "exercise",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_model_schule",
+    "german_text": "Ich lerne gern Deutsch.",
+    "voice": "both",
+    "type": "exercise",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_model_wetter",
+    "german_text": "Ich mag das Wetter heute.",
+    "voice": "both",
+    "type": "exercise",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_model_einkaufen",
+    "german_text": "Ich kaufe gern Bücher.",
+    "voice": "both",
+    "type": "exercise",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_fallback_kennenlernen",
+    "german_text": "Erzähl mir mehr! Was denkst du über das Kennenlernen?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_fallback_familie",
+    "german_text": "Erzähl mir mehr! Was denkst du über die Familie?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_fallback_essen",
+    "german_text": "Erzähl mir mehr! Was denkst du über das Essen?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_fallback_reisen",
+    "german_text": "Erzähl mir mehr! Was denkst du über das Reisen?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_fallback_hobbys",
+    "german_text": "Erzähl mir mehr! Was denkst du über die Hobbys?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_fallback_schule",
+    "german_text": "Erzähl mir mehr! Was denkst du über die Schule?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_fallback_wetter",
+    "german_text": "Erzähl mir mehr! Was denkst du über das Wetter?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_fallback_einkaufen",
+    "german_text": "Erzähl mir mehr! Was denkst du über das Einkaufen?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_fallback_deutsch",
+    "german_text": "Erzähl mir mehr! Was denkst du über Deutsch?",
+    "voice": "both",
+    "type": "conversation_opener",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_instr_notopic",
+    "german_text": "Wähle bitte zuerst ein Thema!",
+    "voice": "both",
+    "type": "instruction",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_instr_keinproblem",
+    "german_text": "Kein Problem! Wir sprechen langsam.",
+    "voice": "both",
+    "type": "instruction",
+    "needs_video": false
+  },
+  {
+    "lesson": "global",
+    "line_id": "global_instr_saglieber",
+    "german_text": "Sag lieber:",
+    "voice": "both",
+    "type": "instruction",
+    "needs_video": false
+  }
+]
