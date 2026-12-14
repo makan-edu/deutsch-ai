@@ -251,23 +251,30 @@ main#app { max-width: 480px; margin: 0 auto; padding: 16px 16px 48px; }
 .chat-char-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 .chat-char-bar img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: top center; border: 2px solid var(--teal-light); }
 
-/* ---------- Conversation avatar ---------- */
-/* The avatar photo is a real portrait of a real person: frame it as a 4:3
-   banner pinned to the TOP of the photo. Both portraits keep the face in
-   the top ~40% of the frame, so object-position top guarantees the whole
-   face (the character's identity) is visible. object-fit: cover keeps the
-   photo undistorted, and the classroom background stays visible around
-   the head and shoulders. (The 84px lesson avatar is untouched.) */
-.conv-header { margin-bottom: 12px; }
-.conv-avatar {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: center 0%;
-  border-radius: var(--radius);
-  border: 2px solid var(--teal-light);
+/* ---------- Chatbot header ---------- */
+/* Compact chat header: round teacher avatar + name + mute / new-topic
+   buttons. (The 84px lesson avatar is untouched.) */
+.conv-header {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 10px 14px; margin-bottom: 12px;
 }
-.conv-header .avatar-wrap { display: block; width: 100%; }
+.conv-avatar {
+  width: 52px; height: 52px; border-radius: 50%;
+  object-fit: cover; object-position: top center;
+  border: 2px solid var(--teal-light); flex-shrink: 0;
+}
+.conv-name-wrap { flex: 1; min-width: 0; }
+.conv-header-btns { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+.conv-header-btn {
+  min-height: 44px; border-radius: 999px; cursor: pointer;
+  border: 2px solid var(--teal); background: var(--white); color: var(--teal);
+  font-family: inherit; font-weight: 700;
+}
+.conv-header-btn:hover, .conv-header-btn:active { background: var(--teal-light); }
+.conv-topic-btn { padding: 8px 14px; font-size: .92rem; }
+.conv-mute-btn { width: 44px; font-size: 1.15rem; padding: 0; }
 
 /* ---------- Toast ---------- */
 .toast {
@@ -301,31 +308,7 @@ main#app { max-width: 480px; margin: 0 auto; padding: 16px 16px 48px; }
   .char-card img { width: 80px; height: 100px; }
 }
 
-/* ---------- Real-voice video (SadTalker clips) ---------- */
-/* A clip plays in the same 4:3 top-anchored frame as the photo, never
-   squeezed into the small round avatar. While a clip plays, the photo
-   (and the simulated mouth overlay) is hidden; the engine removes the
-   video and restores the photo when it ends or fails. */
-.voice-video {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: center 0%;
-  border-radius: var(--radius);
-  border: 2px solid var(--teal-light);
-  background: #000;
-  display: block;
-}
-.conv-header.voice-video-active .avatar-wrap,
-.conv-header.voice-video-active .conv-avatar { display: none; }
-
-/* Inline video stage inside a lesson view (appears only while a clip
-   with needs_video plays, then hides again). */
-.lesson-video-stage { margin: 12px 0 4px; }
-.lesson-video-stage[hidden] { display: none; }
-
-/* ---------- Voice-only conversation ---------- */
-/* Status line only — never the spoken text. */
+/* ---------- Chatbot conversation ---------- */
 .conv-status {
   text-align: center;
   font-weight: 700;
@@ -337,34 +320,68 @@ main#app { max-width: 480px; margin: 0 auto; padding: 16px 16px 48px; }
 }
 .conv-fallback-note { font-size: .85rem; color: var(--muted); text-align: center; margin: 4px 0 8px; }
 
-/* Topic picker (was unstyled) */
-.conv-topics-label { font-weight: 700; margin-bottom: 8px; }
-.conv-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+/* Optional topic suggestion chips inside the chat: one swipeable row,
+   small and quiet so the mic-first layout stays uncluttered at 390px. */
+.conv-topics { margin-bottom: 4px; }
+.conv-topics-label { font-size: .85rem; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+.conv-chips {
+  display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto;
+  padding-bottom: 6px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.conv-chips::-webkit-scrollbar { display: none; }
 .conv-chip {
-  min-height: 44px; padding: 8px 16px; border-radius: 999px;
-  border: 2px solid var(--teal); background: var(--white); color: var(--teal);
-  font-family: inherit; font-size: 1rem; font-weight: 700; cursor: pointer;
+  min-height: 38px; padding: 6px 14px; border-radius: 999px; flex-shrink: 0;
+  border: 1.5px solid var(--teal); background: var(--white); color: var(--teal);
+  font-family: inherit; font-size: .92rem; font-weight: 700; cursor: pointer;
 }
 .conv-chip.selected { background: var(--teal); color: #fff; }
-.conv-free-topic {
-  width: 100%; min-height: 48px; padding: 12px 14px; border: 2px solid var(--border);
-  border-radius: 12px; font-size: 1rem; font-family: inherit; margin-bottom: 10px;
+
+/* Chat bubbles for both sides. Teacher rows carry the teacher's photo;
+   per-sentence direction (Arabic RTL / German LTR) is set in JS. */
+.conv-log { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+.conv-row { display: flex; gap: 8px; align-items: flex-end; width: 100%; }
+.conv-row-character { justify-content: flex-start; }
+.conv-row-student { justify-content: flex-end; }
+.conv-bubble-avatar {
+  width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+  object-fit: cover; object-position: top center;
+  border: 2px solid var(--teal-light);
+}
+.conv-bubble {
+  max-width: min(84%, 380px); padding: 10px 14px; border-radius: 16px;
+  line-height: 1.65; overflow-wrap: anywhere;
+  box-shadow: 0 1px 4px rgba(31, 41, 55, .08);
+}
+.conv-bubble.conv-character {
   background: var(--white); color: var(--ink);
+  border: 1px solid var(--border); border-start-start-radius: 4px;
 }
-.conv-start {
-  width: 100%; min-height: 48px; border: none; border-radius: 12px;
-  background: var(--orange); color: #fff; font-family: inherit;
-  font-size: 1.05rem; font-weight: 700; cursor: pointer;
+.conv-bubble.conv-student {
+  background: var(--teal); color: #fff; border-end-end-radius: 4px;
 }
-.conv-topics.conv-started { opacity: .75; }
+.conv-line { unicode-bidi: plaintext; }
+.conv-line[dir="ltr"] { text-align: left; font-weight: 600; }
+.conv-line[dir="rtl"] { text-align: right; }
+/* Typing indicator: three bouncing dots in a teacher bubble. */
+.conv-typing { display: flex; gap: 5px; align-items: center; padding: 14px 16px; }
+.conv-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--muted);
+  animation: conv-typing-bounce 1.1s infinite ease-in-out;
+}
+.conv-dot:nth-child(2) { animation-delay: .15s; }
+.conv-dot:nth-child(3) { animation-delay: .3s; }
+.conv-replay {
+  margin-top: 8px; min-height: 36px; padding: 4px 12px; border-radius: 999px;
+  border: 1.5px solid var(--teal); background: var(--teal-light); color: var(--teal-dark);
+  font-family: inherit; font-size: .88rem; font-weight: 700; cursor: pointer;
+}
+.conv-replay:hover, .conv-replay:active { background: var(--teal); color: #fff; }
+@keyframes conv-typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: .45; }
+  30% { transform: translateY(-5px); opacity: 1; }
+}
 
-/* Student messages only — the character's replies are spoken, not shown. */
-.conv-log { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
-.conv-bubble { max-width: 85%; padding: 10px 14px; border-radius: 14px; }
-.conv-bubble.conv-student { align-self: flex-start; background: var(--teal); color: #fff; border-start-start-radius: 4px; }
-.conv-bubble .conv-de { font-weight: 700; direction: ltr; text-align: right; }
-
-/* Mic-primary input row: mic first and biggest, text is the fallback.
+/* Chat input row: type or speak; mic result auto-sends.
  * STICKY at the viewport bottom: after "ابدأ المحادثة" the topic picker
  * (~300px: 8 chips + free-topic input + start button) pushes this row
  * ~210px below the fold at 390px, so a real tap on "إرسال" could never
@@ -381,19 +398,20 @@ main#app { max-width: 480px; margin: 0 auto; padding: 16px 16px 48px; }
   box-shadow: 0 -6px 12px -8px rgba(31, 41, 55, .25);
 }
 .conv-input-row .conv-input {
-  flex: 1; min-width: 0; min-height: 48px; padding: 12px 14px;
-  border: 2px solid var(--border); border-radius: 12px; font-size: 1rem;
+  flex: 1; min-width: 0; min-height: 44px; padding: 10px 12px;
+  border: 1.5px solid var(--border); border-radius: 999px; font-size: .95rem;
   font-family: inherit; background: var(--white); color: var(--ink);
 }
 .conv-send {
-  min-height: 48px; padding: 12px 18px; border: none; border-radius: 12px;
+  min-height: 44px; padding: 10px 16px; border: none; border-radius: 999px;
   background: var(--teal); color: #fff; font-family: inherit;
-  font-size: 1rem; font-weight: 700; cursor: pointer; flex-shrink: 0;
+  font-size: .95rem; font-weight: 700; cursor: pointer; flex-shrink: 0;
 }
+/* Mic is THE primary input: big orange circle, impossible to miss. */
 .conv-mic-primary {
-  min-width: 56px; min-height: 56px; border-radius: 50%; font-size: 1.5rem;
-  background: var(--orange); color: #fff; border: none; cursor: pointer; flex-shrink: 0;
-  box-shadow: 0 4px 14px rgba(249,115,22,.45);
+  min-width: 72px; min-height: 72px; border-radius: 50%; font-size: 2rem;
+  background: var(--orange); color: #fff; border: 3px solid #fff; cursor: pointer; flex-shrink: 0;
+  box-shadow: 0 6px 20px rgba(249,115,22,.55), 0 0 0 2px var(--orange);
 }
 .conv-mic-primary.listening { background: var(--red); animation: pulse 1s infinite; }
 .conv-mic-primary:disabled { box-shadow: none; }

@@ -1,5 +1,5 @@
 /* Service worker for "اتكلم ألمانى مع هير وائل" — cache-first app shell. */
-var CACHE_NAME = 'daw-v1';
+var CACHE_NAME = 'daw-v2';
 
 var SHELL = [
   './',
@@ -9,7 +9,6 @@ var SHELL = [
   './js/app.js',
   './js/data.js',
   './js/audio.js',
-  './js/lipsync.js',
   './js/conversation.js',
   './manifest.webmanifest',
   './assets/herr-wael.webp',
