@@ -398,6 +398,10 @@ main#app { max-width: 480px; margin: 0 auto; padding: 16px 16px 48px; }
 }
 .conv-suggestion:hover, .conv-suggestion:active { background: #FFEDD5; }
 .conv-suggestion.speaking { border-style: solid; background: #FFEDD5; }
+/* No cloned clip for this model line: tap flashes an honest
+   «قولها انت بصوت عالي» hint instead of faking playback. */
+.conv-suggestion.hint-flash { border-style: solid; background: #FFE4C7; }
+.conv-suggestion.hint-flash .conv-suggestion-hint { color: var(--orange-dark); }
 .conv-suggestion-label { font-size: .85rem; font-weight: 800; color: var(--orange-dark); }
 .conv-suggestion-de {
   font-size: 1.08rem; font-weight: 800; color: var(--teal-dark);
