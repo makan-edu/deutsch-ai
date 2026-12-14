@@ -1,7 +1,8 @@
 /* App shell for "اتكلم ألمانى مع هير وائل" — Speak German with Herr Wael.
  * Hash routing, progress in localStorage, speech, exercise engine.
  * Depends on (all optional, guarded): window.CURRICULUM (js/data.js),
- * window.LipSync (js/lipsync.js), window.Conversation (js/conversation.js).
+ * window.VoiceAudio (js/audio.js), window.Conversation (js/conversation.js).
+ * Chatbot app (Wael 2026-12-14): no talking-person video / lip-sync.
  */
 (function () {
   'use strict';
@@ -183,15 +184,14 @@
 
   function speak(text, opts) {
     opts = opts || {};
-    // Real voices first: VoiceAudio tries video clip, then cloned-voice
-    // MP3, then browser TTS — all silently. Falls back to the legacy
+    // Real voices first: VoiceAudio tries the cloned-voice sprite/MP3,
+    // then browser TTS — all silently. Falls back to the legacy
     // direct-TTS path below only if the engine is unavailable.
     if (typeof window.VoiceAudio !== 'undefined' && window.VoiceAudio) {
       try {
         window.VoiceAudio.playGerman(text, {
           character: state.progress.character,
           rate: opts.rate,
-          videoContainer: opts.videoContainer || lessonVideoStage(),
           onEnd: opts.onEnd
         });
         return null;
@@ -205,18 +205,8 @@
     var voice = pickGermanVoice();
     if (voice && u.lang.toLowerCase().indexOf('de') === 0) u.voice = voice;
     currentUtterance = u;
-    u.onstart = function () {
-      if (typeof window.LipSync !== 'undefined' && window.LipSync && typeof window.LipSync.startSpeaking === 'function') {
-        try { window.LipSync.startSpeaking(u); } catch (e) { /* ignore */ }
-      }
-    };
-    var stopLip = function () {
-      if (typeof window.LipSync !== 'undefined' && window.LipSync && typeof window.LipSync.stop === 'function') {
-        try { window.LipSync.stop(); } catch (e) { /* ignore */ }
-      }
-    };
-    u.onend = stopLip;
-    u.onerror = stopLip;
+    u.onend = function () { if (opts.onEnd) opts.onEnd(true); };
+    u.onerror = function () { if (opts.onEnd) opts.onEnd(false); };
     window.speechSynthesis.speak(u);
     return u;
   }
@@ -225,8 +215,8 @@
     if ('speechSynthesis' in window) {
       try { window.speechSynthesis.cancel(); } catch (e) { /* ignore */ }
     }
-    if (typeof window.LipSync !== 'undefined' && window.LipSync && typeof window.LipSync.stop === 'function') {
-      try { window.LipSync.stop(); } catch (e) { /* ignore */ }
+    if (typeof window.VoiceAudio !== 'undefined' && window.VoiceAudio) {
+      try { window.VoiceAudio.stop(); } catch (e) { /* ignore */ }
     }
   }
 
@@ -235,24 +225,17 @@
     var p = PRAISES[Math.floor(Math.random() * PRAISES.length)];
     showToast(p.de + ' ' + p.ar);
     // Spoken too, with the real voice when its media exists (the praise
-    // lines are global entries in the audio list; video clip when the
-    // lesson video stage is on screen, else MP3, else TTS).
+    // lines are global entries in the audio list; sprite/MP3, else TTS).
     if (typeof window.VoiceAudio !== 'undefined' && window.VoiceAudio) {
       try {
         window.VoiceAudio.playGerman(p.de, {
-          character: state.progress.character,
-          videoContainer: lessonVideoStage()
+          character: state.progress.character
         });
       } catch (e) { speak(p.de, { rate: 0.9 }); }
     } else {
       speak(p.de, { rate: 0.9 });
     }
     return p;
-  }
-
-  // The inline video stage in the open lesson view (null elsewhere).
-  function lessonVideoStage() {
-    return document.getElementById('lesson-video-stage');
   }
 
   // 'a1-01' style slug for a lesson, matching the audio list's line_ids.
@@ -543,7 +526,7 @@
     var html = '<section class="screen hero">' +
       '<img class="hero-avatar" src="' + c.img + '" alt="' + esc(c.name) + '">' +
       '<h1>اتكلم ألمانى مع هير وائل</h1>' +
-      '<p class="subtitle">تعلّم الألمانية مع شخصية ذكاء اصطناعي — بالصوت والكتابة، ومع مزامنة الشفايف كأنها تتحدث معك فعلًا.</p>' +
+      '<p class="subtitle">تعلّم الألمانية مع مدرّس ذكاء اصطناعي — دروس بصوت حقيقي، وشات بالكتابة أو الصوت.</p>' +
       '</section>' +
 
       '<h2>اختر شخصيتك</h2>' +
@@ -557,7 +540,7 @@
 
       '<div class="btn-row">' +
         '<a class="btn btn-primary btn-block" href="#/levels">ابدأ التعلم</a>' +
-        '<a class="btn btn-accent btn-block" href="#/chat">محادثة حرة مع ' + esc(c.ar) + '</a>' +
+        '<a class="btn btn-accent btn-block" href="#/chat">شات مع ' + esc(c.ar) + '</a>' +
       '</div>';
     appEl.innerHTML = html;
     appEl.querySelectorAll('[data-char]').forEach(function (btn) {
@@ -640,11 +623,6 @@
       '<p class="meta-line" data-lesson-done ' + (isDone ? '' : 'hidden') + '>✓ درس مكتمل — أحسنت!</p>' +
       '</div></div>';
 
-    // Inline video stage: a line with a SadTalker clip plays its video
-    // here (4:3, undistorted) instead of inside the 84px avatar.
-    // Hidden until a clip actually plays; the engine hides it again after.
-    html += '<div id="lesson-video-stage" class="lesson-video-stage" data-auto-hide="1" hidden></div>';
-
     // Grammar + goal
     html += '<div class="card">';
     if (lesson.grammar) html += '<p class="meta-line"><strong>القاعدة:</strong> ' + escDe(lesson.grammar) + '</p>';
@@ -712,7 +690,7 @@
 
     appEl.innerHTML = html;
 
-    // Listen buttons — via the real-voice engine (video clip / MP3 / TTS).
+    // Listen buttons — via the real-voice engine (sprite / MP3 / TTS).
     // data-line-id pins the exact list line; if that id is missing from
     // the list (some vocab slots are), the engine falls back to a lookup
     // by the German text, then to TTS.
@@ -726,7 +704,6 @@
             window.VoiceAudio.playGerman(btn.getAttribute('data-say'), {
               lineId: btn.getAttribute('data-line-id') || undefined,
               character: state.progress.character,
-              videoContainer: document.getElementById('lesson-video-stage'),
               onEnd: clearSpeaking
             });
             return;
@@ -736,14 +713,6 @@
         setTimeout(clearSpeaking, 4000);
       });
     });
-
-    // Attach LipSync to the lesson avatar if available
-    if (typeof window.LipSync !== 'undefined' && window.LipSync && typeof window.LipSync.attach === 'function') {
-      try {
-        var avatarEl = document.getElementById('lesson-avatar');
-        if (avatarEl) window.LipSync.attach(avatarEl, state.progress.character);
-      } catch (e) { /* ignore */ }
-    }
 
     // Exercises
     if (total > 0) bindExercises(appEl, lesson, level, num);
@@ -764,9 +733,7 @@
     var c = currentCharacter();
     var html = '<section class="screen">' +
       '<a class="back-link" href="#/">← الرئيسية</a>' +
-      '<h1>محادثة حرة</h1>' +
-      '<div class="chat-char-bar"><img src="' + c.img + '" alt="' + esc(c.name) + '">' +
-      '<div><strong>' + esc(c.name) + '</strong><br><span class="subtitle">' + esc(c.ar) + ' — تحدث معي بأي موضوع تريده.</span></div></div>' +
+      '<h1>شات مع ' + esc(c.ar) + '</h1>' +
       '<div id="chat-root"></div></section>';
     appEl.innerHTML = html;
     var root = document.getElementById('chat-root');

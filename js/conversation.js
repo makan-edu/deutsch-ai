@@ -8,13 +8,8 @@
  * teacher — not from a fixed list. If the AI is unreachable, slow
  * (>~12s) or returns something unusable, the conversation falls back
  * SILENTLY to the built-in rule-based replies (greetings, gentle verb
- * corrections, per-topic replies), so the conversation never breaks,
- * never shows an error and never goes silent. The same guard applies
- * when an AI reply cannot actually be SPOKEN: a free-form AI reply has
- * no real-voice media, so it can only go through browser TTS — if that
- * TTS has no voice (instant error, or never starts), the turn falls
- * back once to a scripted reply in the real cloned voice instead of
- * ending in silence.
+ * corrections, per-topic replies), so the conversation never breaks
+ * and never shows an error.
  *
  * The character is a REAL HUMAN teacher (Wael's order 2026-12-13):
  * patient, smiling all the time, never provoked no matter what, with
@@ -31,10 +26,13 @@
  * No second TTS voice, no language-based voice switching — the Arabic
  * unification (his cloned voice speaking Arabic) is tested separately.
  *
- * All speech goes through window.App.speak when the shell provides it,
- * otherwise straight to speechSynthesis (de-DE). The character's words
- * are SPOKEN ONLY, never shown as text; only the student's own messages
- * appear as small bubbles.
+ * CHATBOT (Wael's order 2026-12-14: "خليه شات بوت و الغي موضوع الشخص
+ * اللي بيتكلم" — make it a chatbot, cancel the talking person): both
+ * sides appear as chat bubbles and the teacher's reply TEXT IS VISIBLE
+ * (the old voice-only / no-text rule is reversed). Voice still
+ * auto-plays when unmuted — cloned-voice sprite clip when the line has
+ * one, generic German TTS otherwise — with a mute toggle in the header.
+ * No video, no lip-sync, no animation.
  *
  * Public API (integration contract):
  *   window.Conversation.mount(containerEl, { character })
@@ -307,16 +305,13 @@
 
   // -------------------------------------------------------------- speaking
   // Speak German aloud. Prefers window.App.speak (shell) so the real-voice
-  // engine (video clip / cloned MP3 / TTS) can handle it; the shell passes
-  // the avatar frame as the video container, so a SadTalker clip replaces
-  // the photo in the same 4:3 frame while it plays.
+  // engine (cloned-voice sprite / MP3 / TTS) can handle it.
   function speak(text, opts) {
     opts = opts || {};
     if (global.App && typeof global.App.speak === 'function') {
       try {
         var result = global.App.speak(text, {
           rate: opts.rate,
-          videoContainer: opts.videoContainer,
           onEnd: opts.onEnd
         });
         if (result && typeof result === 'object') return result;
@@ -338,12 +333,8 @@
         break;
       }
     }
-    if (global.LipSync && typeof global.LipSync.startSpeaking === 'function') {
-      global.LipSync.startSpeaking(utter);
-    }
-    utter.onend = utter.onerror = function () {
-      if (global.LipSync && typeof global.LipSync.stop === 'function') global.LipSync.stop();
-    };
+    utter.onend = function () { if (opts.onEnd) opts.onEnd(true); };
+    utter.onerror = function () { if (opts.onEnd) opts.onEnd(false); };
     global.speechSynthesis.speak(utter);
     return utter;
   }
@@ -352,7 +343,7 @@
     if (global.App && typeof global.App.encourage === 'function') {
       try { global.App.encourage(); return; } catch (e) { /* fall through */ }
     }
-    // Own praise list (spoken, not shown as a separate bubble).
+    // Own praise list.
     var p = pick(PRAISES);
     speak(p[0] + ' ' + p[1], { rate: 0.95 });
   }
@@ -373,8 +364,11 @@
       replyIndex: {},       // per-topic round-robin index into TOPIC_REPLIES
       history: [],          // last turns for the AI brain: {who:'student'|'character', de}
       brainSeq: 0,          // bumps on every student message: stale AI replies are dropped
-      brainAbort: null      // AbortController of the pending AI request, if any
+      brainAbort: null,     // AbortController of the pending AI request, if any
+      muted: false          // voice mute toggle (persisted); text always shows
     };
+
+    try { state.muted = global.localStorage.getItem('daw-chat-muted') === '1'; } catch (e) { state.muted = false; }
 
     // ------------------------------------------------------------ layout
     containerEl.innerHTML = '';
@@ -389,38 +383,58 @@
     header.appendChild(avatarImg);
     var nameWrap = $('div', 'conv-name-wrap');
     nameWrap.appendChild($('div', 'conv-name', charName));
-    nameWrap.appendChild($('div', 'conv-name-ar', charNameAr));
+    nameWrap.appendChild($('div', 'conv-name-ar', charNameAr + ' — مدرّس ألمانية'));
     header.appendChild(nameWrap);
+    var headerBtns = $('div', 'conv-header-btns');
+    var muteBtn = $('button', 'conv-header-btn conv-mute-btn', '');
+    muteBtn.type = 'button';
+    function renderMuteBtn() {
+      muteBtn.textContent = state.muted ? '🔇' : '🔊';
+      muteBtn.title = state.muted ? 'تشغيل الصوت' : 'كتم الصوت';
+      muteBtn.setAttribute('aria-label', muteBtn.title);
+      muteBtn.setAttribute('aria-pressed', state.muted ? 'true' : 'false');
+    }
+    renderMuteBtn();
+    muteBtn.addEventListener('click', function () {
+      state.muted = !state.muted;
+      try { global.localStorage.setItem('daw-chat-muted', state.muted ? '1' : '0'); } catch (e) { /* ignore */ }
+      renderMuteBtn();
+      if (state.muted) {
+        // Stop whatever is playing right now; the text stays on screen.
+        try { if (global.VoiceAudio) global.VoiceAudio.stop(); } catch (e) { /* ignore */ }
+        try { if (global.speechSynthesis) global.speechSynthesis.cancel(); } catch (e) { /* ignore */ }
+        if (state.started) setStatus('your-turn');
+      }
+    });
+    headerBtns.appendChild(muteBtn);
+    header.appendChild(headerBtns);
     containerEl.appendChild(header);
 
-    // Attach LipSync to the avatar (feature-detected; harmless if absent).
-    if (global.LipSync && typeof global.LipSync.attach === 'function') {
-      try { global.LipSync.attach(avatarImg, charKey); } catch (e) { /* photo still shows */ }
-    }
-
-    // Status line ONLY (never the spoken text): tells the student whether
-    // the character is talking or it is their turn. Voice-only mode:
-    // the character's German/Arabic is SPOKEN, never shown as text.
-    var statusEl = $('div', 'conv-status', 'اختر موضوعًا ثم اضغط «ابدأ المحادثة»');
+    // Status line: tells the student whether the teacher is replying or
+    // it is their turn. The reply text itself shows in the chat bubbles.
+    var statusEl = $('div', 'conv-status', 'اضغط الميكروفون واتكلم 🎤');
     statusEl.setAttribute('data-conv-status', '');
     containerEl.appendChild(statusEl);
 
     function setStatus(kind) {
       if (!statusEl) return;
       var texts = {
-        'idle': 'اختر موضوعًا ثم اضغط «ابدأ المحادثة»',
-        'speaking': '🎤 تتحدث… استمع جيدًا',
-        'your-turn': 'دورك — تحدث بصوتك 🎙 أو اكتب ردك',
+        'idle': 'اضغط الميكروفون واتكلم 🎤',
+        'speaking': '🔊 يرد عليك الآن…',
+        'your-turn': 'دورك — اكتب ردك أو تحدث بصوتك 🎙',
         'listening': '🎙 أستمع إليك… تحدث الآن',
-        'thinking': 'يفكر…',
-        'need-topic': 'من فضلك اختر موضوعًا أولًا'
+        'thinking': 'يكتب…',
+        'need-topic': 'اتكلم عن أي موضوع تحبه'
       };
       statusEl.textContent = texts[kind] || texts['idle'];
     }
 
-    // Topic picker
+    // Optional topic suggestion chips INSIDE the chat (Wael 2026-12-14:
+    // no blocking topic step — choose Herr/Frau, then talk right away).
+    // Tapping a chip makes the teacher open that topic; ignoring the
+    // chips and just talking works equally.
     var picker = $('div', 'conv-topics');
-    picker.appendChild($('div', 'conv-topics-label', 'اختر موضوعًا للمحادثة:'));
+    picker.appendChild($('div', 'conv-topics-label', 'مواضيع مقترحة (اختياري):'));
     var chipsWrap = $('div', 'conv-chips');
     var selectedChip = null;
     TOPICS.forEach(function (topic) {
@@ -430,30 +444,11 @@
         if (selectedChip) selectedChip.classList.remove('selected');
         selectedChip = chip;
         chip.classList.add('selected');
-        state.topic = topic;
-        freeInput.value = '';
+        openTopic(topic);
       });
       chipsWrap.appendChild(chip);
     });
     picker.appendChild(chipsWrap);
-
-    var freeInput = document.createElement('input');
-    freeInput.type = 'text';
-    freeInput.className = 'conv-free-topic';
-    freeInput.placeholder = 'أو اكتب موضوعًا حرًا… (مثال: كرة القدم)';
-    freeInput.addEventListener('input', function () {
-      if (freeInput.value.trim()) {
-        if (selectedChip) selectedChip.classList.remove('selected');
-        selectedChip = null;
-        state.topic = { ar: freeInput.value.trim(), de: freeInput.value.trim() };
-      }
-    });
-    picker.appendChild(freeInput);
-
-    var startBtn = $('button', 'conv-start', 'ابدأ المحادثة');
-    startBtn.type = 'button';
-    startBtn.addEventListener('click', startConversation);
-    picker.appendChild(startBtn);
     containerEl.appendChild(picker);
 
     // Chat log
@@ -461,22 +456,22 @@
     log.setAttribute('aria-live', 'polite');
     containerEl.appendChild(log);
 
-    // Input row: MIC IS PRIMARY (voice-first), text is only a fallback
-    // for when voice fails. Mic result auto-sends — no need to press send.
+    // Voice-first input row: big mic is PRIMARY (tap to talk, auto-send
+    // when speech ends); typing is a secondary fallback.
     var fallbackNote = $('div', 'conv-fallback-note',
-      '⌨️ الكتابة بديل احتياطي فقط إذا تعذّر الصوت — تحدث بصوتك أولًا 🎙');
+      '🎤 اضغط الميكروفون واتكلم — أو اكتب رسالتك هنا');
     containerEl.appendChild(fallbackNote);
 
     var inputRow = $('div', 'conv-input-row');
     var textInput = document.createElement('input');
     textInput.type = 'text';
     textInput.className = 'conv-input';
-    textInput.placeholder = 'اكتب ردك بالألمانية… (بديل احتياطي)';
-    textInput.disabled = true;
+    textInput.placeholder = 'أو اكتب هنا…';
+    textInput.disabled = false;
 
     var sendBtn = $('button', 'conv-send', 'إرسال');
     sendBtn.type = 'button';
-    sendBtn.disabled = true;
+    sendBtn.disabled = false;
 
     // Mic: only if SpeechRecognition exists; otherwise hidden entirely.
     var SpeechRecognition = global.SpeechRecognition || global.webkitSpeechRecognition;
@@ -486,7 +481,7 @@
       micBtn = $('button', 'conv-mic conv-mic-primary', '🎤');
       micBtn.type = 'button';
       micBtn.title = 'تحدث بالألمانية';
-      micBtn.disabled = true;
+      micBtn.disabled = false;
       micBtn.setAttribute('aria-label', 'التحدث بالصوت');
       inputRow.appendChild(micBtn);
 
@@ -524,7 +519,7 @@
       var text = textInput.value.trim();
       if (!text) return;
       textInput.value = '';
-      addBubble('student', text, '');
+      addBubble('student', text);
       handleStudent(text);
     }
     sendBtn.addEventListener('click', sendStudentMessage);
@@ -533,117 +528,168 @@
     });
 
     // ------------------------------------------------------------ bubbles
-    // VOICE-ONLY: only the STUDENT's own messages are shown (small
-    // bubbles — the student needs to see what the mic heard). The
-    // character's replies are NEVER rendered as text; they are spoken.
-    function addBubble(who, de, ar) {
-      if (who !== 'student') return null;
+    // Chatbot bubbles for BOTH sides. The teacher's reply text is
+    // VISIBLE (Arabic explanation first, then the German form — the
+    // persona's teaching order); the teacher's photo sits beside every
+    // teacher bubble. Per-sentence direction: an Arabic sentence renders
+    // RTL, a German sentence LTR, so mixed replies read naturally inside
+    // the Arabic RTL page.
+    function isArabicText(t) {
+      var m = String(t || '').match(/[\u0600-\u06FFA-Za-zÄÖÜäöüß]/);
+      return !!m && /[\u0600-\u06FF]/.test(m[0]);
+    }
+    function renderBubbleText(bubble, text) {
+      var sentences = String(text || '').match(/[^.!?؟\n]+[.!?؟]?/g) || [String(text || '')];
+      sentences.forEach(function (sentence) {
+        var t = sentence.replace(/\s+/g, ' ').trim();
+        if (!t) return;
+        var line = $('div', 'conv-line', t);
+        line.dir = isArabicText(t) ? 'rtl' : 'ltr';
+        bubble.appendChild(line);
+      });
+    }
+    function scrollChatToEnd(el) {
+      // The page scrolls (sticky input row); bring the newest bubble
+      // into view above the input row.
+      try {
+        requestAnimationFrame(function () {
+          (el || log.lastElementChild || log).scrollIntoView({ behavior: 'smooth', block: 'end' });
+        });
+      } catch (e) { log.scrollTop = log.scrollHeight; }
+    }
+    function addBubble(who, text, replayParts) {
+      var row = $('div', 'conv-row conv-row-' + who);
+      if (who === 'character') {
+        var av = document.createElement('img');
+        av.className = 'conv-bubble-avatar';
+        av.src = character.img || '';
+        av.alt = charName;
+        row.appendChild(av);
+      }
       var bubble = $('div', 'conv-bubble conv-' + who);
-      if (de) bubble.appendChild($('div', 'conv-de', de));
-      if (ar) bubble.appendChild($('div', 'conv-ar', ar));
-      log.appendChild(bubble);
-      log.scrollTop = log.scrollHeight;
-      return bubble;
+      renderBubbleText(bubble, text);
+      if (who === 'character' && replayParts && replayParts.length) {
+        // Tap-to-hear: replay this reply's voice (also the obvious
+        // affordance if the browser blocked greeting autoplay).
+        var replayBtn = $('button', 'conv-replay', '🔊 اسمع');
+        replayBtn.type = 'button';
+        replayBtn.setAttribute('aria-label', 'اسمع الرد بصوت المدرّس');
+        replayBtn.addEventListener('click', function () {
+          if (global.VoiceAudio && typeof global.VoiceAudio.playSequence === 'function') {
+            try {
+              global.VoiceAudio.playSequence(replayParts, { character: charKey, rate: 0.9 });
+            } catch (e) { /* silent */ }
+          }
+        });
+        bubble.appendChild(replayBtn);
+      }
+      row.appendChild(bubble);
+      log.appendChild(row);
+      scrollChatToEnd(row);
+      return row;
     }
 
-    // Speak a character reply — spoken ONLY, never shown as text.
+    // Typing indicator (three dots in a teacher bubble) while the AI
+    // brain generates; removed the moment the reply bubble lands.
+    var typingRow = null;
+    function showTyping() {
+      hideTyping();
+      typingRow = $('div', 'conv-row conv-row-character conv-typing-row');
+      var av = document.createElement('img');
+      av.className = 'conv-bubble-avatar';
+      av.src = character.img || '';
+      av.alt = charName;
+      typingRow.appendChild(av);
+      var bubble = $('div', 'conv-bubble conv-character conv-typing');
+      bubble.setAttribute('aria-label', 'يكتب الآن');
+      for (var i = 0; i < 3; i++) bubble.appendChild($('span', 'conv-dot'));
+      typingRow.appendChild(bubble);
+      log.appendChild(typingRow);
+      scrollChatToEnd(typingRow);
+    }
+    function hideTyping() {
+      if (typingRow && typingRow.parentNode) typingRow.parentNode.removeChild(typingRow);
+      typingRow = null;
+    }
+
+    // What the student READS for a reply: Arabic explanation first, then
+    // the German form. AI replies already arrive as one bilingual text
+    // (ar empty). Scripted replies carry de + ar separately; when one
+    // already contains the other, show the fuller one only.
+    function displayText(de, ar) {
+      if (!ar) return de;
+      if (!de) return ar;
+      if (de.indexOf(ar) !== -1) return de;
+      if (ar.indexOf(de) !== -1) return ar;
+      return ar + '\n' + de;
+    }
+
+    // Show a teacher reply as a chat bubble AND speak it (unless muted).
     // opts.parts: [{ text, lineId?, rate? }] — spoken in order through
-    // VoiceAudio, so each part uses its real-voice media when it exists
-    // (video clip / cloned MP3) and TTS otherwise. opts.parts defaults
-    // to the single full line (opts.lineId pins its list entry).
-    // The avatar frame (header) is the video container: a SadTalker clip
-    // replaces the photo in the same 4:3 top-anchored frame while it plays.
+    // VoiceAudio, so each part uses its real cloned-voice clip when one
+    // exists (sprite) and generic German TTS otherwise. The bubble text
+    // always shows, muted or not, heard or not.
     function sayCharacter(de, ar, opts) {
       opts = opts || {};
+      hideTyping();
       state.lastCharacterDe = de;
       state.lastCharacterAr = ar;
-      // Remember what the character said, for the AI brain's context.
+      // Remember what the teacher said, for the AI brain's context.
       state.history.push({ who: 'character', de: de });
       if (state.history.length > BRAIN_HISTORY_TURNS) {
         state.history.splice(0, state.history.length - BRAIN_HISTORY_TURNS);
       }
-      setStatus('speaking');
       var parts = opts.parts || [{ text: de, lineId: opts.lineId, rate: opts.rate }];
-      function done(spoke) {
-        // The reply was never heard (no TTS voice / instant TTS error /
-        // media blocked): an AI free-form reply has no real-voice media,
-        // so it can only go through browser TTS — when that cannot speak,
-        // fall back ONCE to a scripted reply, which the cloned voice can
-        // speak from the sprite. Without this, a fast silent return to
-        // "دورك" looks like a delivered reply that never existed.
-        if (spoke === false && opts.fromAi && opts._rawText && !opts._aiRetried) {
-          opts._aiRetried = true;
-          replyRuleBased(opts._rawText);
-          return;
-        }
-        setStatus('your-turn');
-      }
+      addBubble('character', displayText(de, ar), parts);
+      if (state.muted) { setStatus('your-turn'); return; }
+      setStatus('speaking');
+      function done() { setStatus('your-turn'); }
       if (global.VoiceAudio && typeof global.VoiceAudio.playSequence === 'function') {
         try {
           global.VoiceAudio.playSequence(parts, {
             character: charKey,
-            videoContainer: header,
             rate: opts.rate || 0.9,
             onEnd: done
           });
           return;
         } catch (e) { /* fall through to plain speak */ }
       }
-      speak(de, { rate: opts.rate || 0.9, videoContainer: header, onEnd: done });
+      speak(de, { rate: opts.rate || 0.9, onEnd: done });
       // Fallback path has no reliable end signal: estimate from length.
       var words = String(de).split(/\s+/).filter(Boolean).length;
       setTimeout(function () { setStatus('your-turn'); }, Math.min(20000, words * 600 + 1500));
     }
 
     // ------------------------------------------------------------ start
+    // Voice chat starts IMMEDIATELY on mount (Wael 2026-12-14: choose
+    // Herr/Frau, then "يبدأ يتكلم معاه" — start talking right away).
+    // The teacher greets first BY VOICE (cloned greeting clips) with its
+    // bubble; free conversation about anything from the first message.
+    // The student has just tapped the teacher/chat, so autoplay is
+    // normally permitted; if blocked, the bubble + 🔊 اسمع button cover it.
     function startConversation() {
-      if (!state.topic) {
-        // No topic chosen: spoken nudge in German (never shown as text),
-        // plus the Arabic hint in the status line only.
-        setStatus('need-topic');
-        if (global.VoiceAudio && typeof global.VoiceAudio.playGerman === 'function') {
-          try {
-            global.VoiceAudio.playGerman('Wähle bitte zuerst ein Thema!', {
-              character: charKey, videoContainer: header
-            });
-          } catch (e) { /* silent */ }
-        }
-        return;
-      }
-      if (state.started) {
-        // Restarting with a (possibly new) topic: clear the log.
-        log.innerHTML = '';
-      }
-      // Fresh conversation: drop the old topic's history and any
-      // pending AI reply, so the brain starts clean.
-      state.history = [];
-      state.brainSeq++;
-      if (state.brainAbort) {
-        try { state.brainAbort.abort(); } catch (e) { /* ignore */ }
-        state.brainAbort = null;
-      }
       state.started = true;
-      textInput.disabled = false;
-      sendBtn.disabled = false;
-      if (micBtn) micBtn.disabled = false;
-      picker.classList.add('conv-started');
+      state.topic = null;
+      sayCharacter(
+        'Hallo! Schön, dass du da bist! Hallo! Schön, dich kennenzulernen! Wie heißt du?',
+        'مرحبًا! سعيد بوجودك! سعيد بالتعرف عليك! ما اسمك؟',
+        { parts: [
+          { text: 'Hallo! Schön, dass du da bist!', lineId: 'global_greet1' },
+          { text: 'Hallo! Schön, dich kennenzulernen! Wie heißt du?', lineId: 'global_conv_kennenlernen_r1a' }
+        ] }
+      );
+    }
 
-      var introDe = INTRO_DE
-        .replace('{NAME}', charName)
-        .replace('{TOPIC_DE}', state.topic.de);
-      var introAr = INTRO_AR
-        .replace('{NAME_AR}', charNameAr)
-        .replace('{TOPIC_AR}', state.topic.ar);
-      // Per-topic intro line in the audio list (16 lines, one per voice
-      // per topic). A free topic has no pre-generated intro → TTS.
-      var slug = TOPIC_SLUGS[state.topic.de];
-      var introLineId = slug ? ('global_intro_' + slug + '_' + charKey) : undefined;
-      sayCharacter(introDe, introAr, { lineId: introLineId });
-      // Keep the character's face visible while she/he talks: focusing the
-      // (fallback) text input scrolls the page down and pushes the avatar
-      // above the viewport, so focus without scrolling and stay at the top.
-      try { textInput.focus({ preventScroll: true }); } catch (e) { textInput.focus(); }
-      try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
+    // Optional chip: the teacher opens that topic (cloned-voice lines).
+    function openTopic(topic) {
+      state.topic = topic;
+      var reply = nextTopicReply();
+      if (!reply) return;
+      sayCharacter(
+        reply[0] + ' ' + reply[2],
+        reply[1] + ' ' + reply[3],
+        { parts: [{ text: reply[0] }, { text: reply[2] }] }
+      );
     }
 
     // ------------------------------------------------------- AI brain
@@ -653,8 +699,11 @@
     function buildBrainPrompt(studentText) {
       var lines = [];
       lines.push(brainSystemInstruction(charKey, charName));
-      var topicDe = state.topic ? state.topic.de : 'Deutsch';
-      lines.push('Das Gesprächsthema ist: ' + topicDe + '.');
+      if (state.topic) {
+        lines.push('Das Gesprächsthema ist: ' + state.topic.de + '.');
+      } else {
+        lines.push('Freies Gespräch: Der Schüler kann über alles sprechen, was er möchte.');
+      }
       lines.push('');
       lines.push('Gespräch bisher:');
       var prior = state.history.slice(0, -1);
@@ -750,13 +799,13 @@
       // goes silent.
       var mySeq = state.brainSeq;
       setStatus('thinking');
+      showTyping();
       askBrain(rawText).then(function (aiText) {
         if (mySeq !== state.brainSeq || !state.started) return; // stale reply
         if (aiText) {
-          // fromAi + _rawText: if this free-form reply cannot actually
-          // be spoken (TTS-only and the browser has no voice), sayCharacter
-          // falls back once to a scripted reply in the real voice.
-          sayCharacter(aiText, '', { fromAi: true, _rawText: rawText });
+          // The reply text shows in its bubble whether or not the voice
+          // is heard — no silent-reply fallback needed anymore.
+          sayCharacter(aiText, '', {});
           return;
         }
         replyRuleBased(rawText);
@@ -790,6 +839,17 @@
       // Greeting — greet back + ask a simple question about the topic.
       // (Free topics have no canned replies: fall through to generic.)
       var isGreeting = words.some(function (w) { return GREETING_WORDS.indexOf(w) !== -1; });
+      if (isGreeting && !state.topic) {
+        sayCharacter(
+          'Hallo! Schön, dass du da bist! Wie geht es dir?',
+          'مرحبًا! سعيد بوجودك! كيف حالك؟',
+          { parts: [
+            { text: 'Hallo! Schön, dass du da bist!', lineId: 'global_greet1' },
+            { text: 'Wie geht es dir?' }
+          ] }
+        );
+        return;
+      }
       if (isGreeting) {
         var q = nextTopicReply();
         if (q) {
@@ -916,6 +976,9 @@
         : 'Ich bin ' + clean.charAt(0).toLowerCase() + clean.slice(1);
       return { de: de + '.', ar: 'الجملة الألمانية تحتاج فعلًا؛ هذه صيغة صحيحة كمثال.' };
     }
+
+    // Straight into the voice chat: teacher greets first.
+    startConversation();
 
     // Expose a small read-only handle for the shell / debugging.
     return {
