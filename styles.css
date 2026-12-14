@@ -339,7 +339,11 @@ main#app { max-width: 480px; margin: 0 auto; padding: 16px 16px 48px; }
 /* Chat bubbles for both sides. Teacher rows carry the teacher's photo;
    per-sentence direction (Arabic RTL / German LTR) is set in JS. */
 .conv-log { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
-.conv-row { display: flex; gap: 8px; align-items: flex-end; width: 100%; }
+.conv-row {
+  display: flex; gap: 8px; align-items: flex-start; width: 100%;
+  /* Keep the newest bubble + «رد كده» card clear of the sticky input row. */
+  scroll-margin-bottom: 116px;
+}
 .conv-row-character { justify-content: flex-start; }
 .conv-row-student { justify-content: flex-end; }
 .conv-bubble-avatar {
@@ -352,6 +356,13 @@ main#app { max-width: 480px; margin: 0 auto; padding: 16px 16px 48px; }
   line-height: 1.65; overflow-wrap: anywhere;
   box-shadow: 0 1px 4px rgba(31, 41, 55, .08);
 }
+/* Bubble + guided «رد كده» card stacked in one column. */
+.conv-bubble-wrap {
+  display: flex; flex-direction: column; gap: 6px;
+  max-width: min(84%, 380px); min-width: 0;
+}
+.conv-bubble-wrap .conv-bubble { max-width: 100%; }
+.conv-row-student .conv-bubble-wrap { align-items: flex-end; }
 .conv-bubble.conv-character {
   background: var(--white); color: var(--ink);
   border: 1px solid var(--border); border-start-start-radius: 4px;
@@ -376,6 +387,24 @@ main#app { max-width: 480px; margin: 0 auto; padding: 16px 16px 48px; }
   font-family: inherit; font-size: .88rem; font-weight: 700; cursor: pointer;
 }
 .conv-replay:hover, .conv-replay:active { background: var(--teal); color: #fff; }
+/* Guided model reply («رد كده»): distinct dashed-orange card under the
+   teacher bubble. Tap = hear the model sentence; never auto-sends. */
+.conv-suggestion {
+  display: flex; flex-direction: column; gap: 2px; width: 100%;
+  text-align: right; cursor: pointer; font-family: inherit;
+  background: #FFF7ED; border: 2px dashed var(--orange);
+  border-radius: 14px; padding: 9px 13px; color: var(--ink);
+  box-shadow: 0 1px 4px rgba(249, 115, 22, .18);
+}
+.conv-suggestion:hover, .conv-suggestion:active { background: #FFEDD5; }
+.conv-suggestion.speaking { border-style: solid; background: #FFEDD5; }
+.conv-suggestion-label { font-size: .85rem; font-weight: 800; color: var(--orange-dark); }
+.conv-suggestion-de {
+  font-size: 1.08rem; font-weight: 800; color: var(--teal-dark);
+  text-align: left; unicode-bidi: plaintext; overflow-wrap: anywhere;
+}
+.conv-suggestion-ar { font-size: .95rem; color: var(--ink); text-align: right; }
+.conv-suggestion-hint { font-size: .8rem; color: var(--muted); font-weight: 700; }
 @keyframes conv-typing-bounce {
   0%, 60%, 100% { transform: translateY(0); opacity: .45; }
   30% { transform: translateY(-5px); opacity: 1; }
