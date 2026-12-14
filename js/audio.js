@@ -13,7 +13,11 @@
  *      timer while it plays. If the sprite is unavailable or the line
  *      has no segment, falls back to the per-line MP3 file
  *      (assets/audio/.../<line_id>_<voice>.mp3).
- *   3. Browser German TTS (speechSynthesis) with the simulated LipSync.
+ *   3. Browser German TTS (speechSynthesis) — DISABLED while
+ *      CLONED_VOICE_ONLY is true (Wael 2026-12-14: the voice must never
+ *      change mid-chat; what is heard is always the cloned voice,
+ *      everything else is text). Flip the flag to re-enable generic TTS
+ *      in this one place once unified voice-cloning TTS is approved.
  *
  * Every attempt fails silently (console.warn only) and the engine always
  * ends in a clean state: no stuck "speaking" UI, photo restored, LipSync
@@ -46,12 +50,21 @@
  *   window.VoiceAudio.stop()
  *   window.VoiceAudio.lookup(text) -> entry | null
  *   window.VoiceAudio.hasMedia(lineId) -> boolean
+ *   window.VoiceAudio.hasClonedAudio(text, {lineId, character}) -> boolean
+ *   window.VoiceAudio.CLONED_VOICE_ONLY (boolean flag)
  *   window.VoiceAudio.ready (Promise — resolves when the list loads/fails)
  */
 (function (global) {
   'use strict';
 
   var LIST_URL = 'audio-generation-list.json';
+  // CLONED-VOICE-ONLY (Wael 2026-12-14, interim until unified
+  // voice-cloning TTS is approved): generic device TTS must NEVER
+  // speak — the greeting in his real voice followed by a reply in a
+  // different device voice is exactly what he rejected ("الصوت بيتغير
+  // بعد ما برد"). Lines without a cloned clip are text-only. This is
+  // the single switch: set it to false to restore the TTS fallback.
+  var CLONED_VOICE_ONLY = true;
   var SPRITES_URL = 'assets/audio/sprites.json';
   var SPRITE_LOAD_WAIT_MS = 1200;
   var VIDEO_TIMEOUT_MS = 4000;
@@ -138,6 +151,21 @@
     if (!entry) return character === 'asmaa' ? 'asmaa' : 'wael';
     if (entry.voice === 'wael' || entry.voice === 'asmaa') return entry.voice;
     return character === 'asmaa' ? 'asmaa' : 'wael';
+  }
+
+  // True when this exact line has a cloned-voice clip (sprite segment,
+  // or the per-line MP3 the engine falls back to) for the character.
+  // The chat uses this to decide what may be spoken at all while
+  // CLONED_VOICE_ONLY is on: auto-voice, the «اسمع» button, and the
+  // suggestion-card tap all key off it. Synchronous: callers that run
+  // before the list loads should wait for VoiceAudio.ready first.
+  function hasClonedAudio(text, opts) {
+    opts = opts || {};
+    var entry = resolveEntry(text, opts.lineId);
+    // Every list line has a sprite segment for its voice(s), and the
+    // per-line MP3 behind it is cloned voice too — list membership is
+    // exactly "a cloned clip exists for this line".
+    return !!entry;
   }
 
   /* ---------------- current playback ---------------- */
@@ -253,6 +281,12 @@
   }
 
   function playTTS(c, text, rate) {
+    if (CLONED_VOICE_ONLY) {
+      // No cloned clip for this line: stay silent (text-only). The
+      // reply ends unheard (spoke=false) — never a different voice.
+      complete(true);
+      return;
+    }
     if (!('speechSynthesis' in global) || !text) {
       complete(true);
       return;
@@ -627,6 +661,19 @@
       return;
     }
     if (!opts._noStop) stop();
+    if (!listLoaded && !opts._listWaited) {
+      // The line index is still loading (first moments after boot):
+      // wait for it so a cloned line is recognised as cloned instead
+      // of ending silent. ready resolves on failure too — never hangs.
+      var waitToken = seq;
+      ready.then(function () {
+        if (waitToken !== seq) return; // stopped / superseded meanwhile
+        opts._listWaited = true;
+        opts._noStop = true;
+        playGerman(text, opts);
+      });
+      return;
+    }
     var c = newCurrent(opts);
     var entry = resolveEntry(text, opts.lineId);
     var character = opts.character === 'asmaa' ? 'asmaa' : 'wael';
@@ -688,6 +735,8 @@
     stop: stop,
     lookup: lookup,
     hasMedia: function (lineId) { return !!(lineId && byId[lineId]); },
+    hasClonedAudio: hasClonedAudio,
+    CLONED_VOICE_ONLY: CLONED_VOICE_ONLY,
     isListLoaded: function () { return listLoaded; },
     ready: ready,
     // Debug hook for verification (mirrors Conversation._test): read-only

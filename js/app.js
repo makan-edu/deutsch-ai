@@ -167,26 +167,14 @@
   }
 
   /* ---------------- Speech ---------------- */
-
-  var currentUtterance = null;
-
-  function pickGermanVoice() {
-    if (!('speechSynthesis' in window)) return null;
-    var voices = window.speechSynthesis.getVoices() || [];
-    for (var i = 0; i < voices.length; i++) {
-      if (voices[i].lang && voices[i].lang.toLowerCase().indexOf('de-de') === 0) return voices[i];
-    }
-    for (var j = 0; j < voices.length; j++) {
-      if (voices[j].lang && voices[j].lang.toLowerCase().indexOf('de') === 0) return voices[j];
-    }
-    return null;
-  }
+  // CLONED-VOICE-ONLY (Wael 2026-12-14): what is heard is always Herr
+  // Wael's / Frau Asmaa's cloned voice. VoiceAudio plays a cloned clip
+  // when the exact line has one and stays silent otherwise (single
+  // switch: CLONED_VOICE_ONLY in js/audio.js). There is deliberately
+  // NO legacy device-TTS fallback here anymore.
 
   function speak(text, opts) {
     opts = opts || {};
-    // Real voices first: VoiceAudio tries the cloned-voice sprite/MP3,
-    // then browser TTS — all silently. Falls back to the legacy
-    // direct-TTS path below only if the engine is unavailable.
     if (typeof window.VoiceAudio !== 'undefined' && window.VoiceAudio) {
       try {
         window.VoiceAudio.playGerman(text, {
@@ -195,20 +183,12 @@
           onEnd: opts.onEnd
         });
         return null;
-      } catch (e) { /* fall through to legacy TTS */ }
+      } catch (e) { /* silent: never device TTS */ }
     }
-    if (!('speechSynthesis' in window) || !text) return null;
-    try { window.speechSynthesis.cancel(); } catch (e) { /* ignore */ }
-    var u = new SpeechSynthesisUtterance(text);
-    u.lang = opts.lang || 'de-DE';
-    u.rate = typeof opts.rate === 'number' ? opts.rate : 0.9;
-    var voice = pickGermanVoice();
-    if (voice && u.lang.toLowerCase().indexOf('de') === 0) u.voice = voice;
-    currentUtterance = u;
-    u.onend = function () { if (opts.onEnd) opts.onEnd(true); };
-    u.onerror = function () { if (opts.onEnd) opts.onEnd(false); };
-    window.speechSynthesis.speak(u);
-    return u;
+    if (typeof opts.onEnd === 'function') {
+      try { opts.onEnd(false); } catch (e) { /* ignore */ }
+    }
+    return null;
   }
 
   function stopSpeaking() {
@@ -224,8 +204,8 @@
   function encourage() {
     var p = PRAISES[Math.floor(Math.random() * PRAISES.length)];
     showToast(p.de + ' ' + p.ar);
-    // Spoken too, with the real voice when its media exists (the praise
-    // lines are global entries in the audio list; sprite/MP3, else TTS).
+    // Spoken too, in the real cloned voice (the praise lines are
+    // global entries in the audio list; sprite/MP3, else silent).
     if (typeof window.VoiceAudio !== 'undefined' && window.VoiceAudio) {
       try {
         window.VoiceAudio.playGerman(p.de, {
@@ -690,10 +670,10 @@
 
     appEl.innerHTML = html;
 
-    // Listen buttons — via the real-voice engine (sprite / MP3 / TTS).
-    // data-line-id pins the exact list line; if that id is missing from
-    // the list (some vocab slots are), the engine falls back to a lookup
-    // by the German text, then to TTS.
+    // Listen buttons — via the cloned-voice engine (sprite / MP3 only;
+    // never device TTS). data-line-id pins the exact list line; if that
+    // id is missing from the list (some vocab slots are), the engine
+    // falls back to a lookup by the German text, else stays silent.
     appEl.querySelectorAll('[data-say]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         appEl.querySelectorAll('.speak-btn.speaking').forEach(function (b) { b.classList.remove('speaking'); });
@@ -707,7 +687,7 @@
               onEnd: clearSpeaking
             });
             return;
-          } catch (e) { /* fall through to legacy speak */ }
+          } catch (e) { /* fall through to speak() */ }
         }
         speak(btn.getAttribute('data-say'));
         setTimeout(clearSpeaking, 4000);
@@ -793,10 +773,6 @@
     appEl = document.getElementById('app');
     if (!appEl) return;
     window.addEventListener('hashchange', route);
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.getVoices();
-      window.speechSynthesis.onvoiceschanged = function () { window.speechSynthesis.getVoices(); };
-    }
     route();
   }
 

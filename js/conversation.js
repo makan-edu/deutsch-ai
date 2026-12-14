@@ -29,10 +29,16 @@
  * CHATBOT (Wael's order 2026-12-14: "خليه شات بوت و الغي موضوع الشخص
  * اللي بيتكلم" — make it a chatbot, cancel the talking person): both
  * sides appear as chat bubbles and the teacher's reply TEXT IS VISIBLE
- * (the old voice-only / no-text rule is reversed). Voice still
- * auto-plays when unmuted — cloned-voice sprite clip when the line has
- * one, generic German TTS otherwise — with a mute toggle in the header.
- * No video, no lip-sync, no animation.
+ * (the old voice-only / no-text rule is reversed). No video, no
+ * lip-sync, no animation.
+ *
+ * CLONED-VOICE-ONLY (Wael 2026-12-14, repeated complaint "الصوت بيتغير
+ * بعد ما برد" / "اللي بيرد بيرد ف الشات بصوت مختلف"): what is heard
+ * is ALWAYS Herr Wael's / Frau Asmaa's cloned voice — greeting, topic
+ * openers, scripted fallback, encouragement. Free-form AI replies are
+ * text + «رد كده» card only, no voice, no «اسمع» button. Generic
+ * device TTS never speaks (single switch: CLONED_VOICE_ONLY in
+ * js/audio.js). Interim until unified voice-cloning TTS is approved.
  *
  * GUIDED REPLIES (Wael's feedback 2026-12-14: "انا عايز البوت يرشح كل
  * جملة و يعلمه يرد ازاى"): the teacher guides sentence by sentence —
@@ -420,48 +426,32 @@
   }
 
   // -------------------------------------------------------------- speaking
-  // Speak German aloud. Prefers window.App.speak (shell) so the real-voice
-  // engine (cloned-voice sprite / MP3 / TTS) can handle it.
+  // CLONED-VOICE-ONLY: speech goes through the shell / VoiceAudio
+  // engine, which plays a cloned-voice clip when the exact line has
+  // one and stays silent otherwise. There is deliberately NO direct
+  // speechSynthesis path here anymore — generic device TTS must never
+  // speak in the chat (Wael 2026-12-14).
   function speak(text, opts) {
     opts = opts || {};
     if (global.App && typeof global.App.speak === 'function') {
       try {
-        var result = global.App.speak(text, {
-          rate: opts.rate,
-          onEnd: opts.onEnd
-        });
-        if (result && typeof result === 'object') return result;
+        global.App.speak(text, { rate: opts.rate, onEnd: opts.onEnd });
         return null;
-      } catch (e) { /* fall through to direct speechSynthesis */ }
+      } catch (e) { /* fall through to silent */ }
     }
-    if (!('speechSynthesis' in global)) return null;
-    var utter = new SpeechSynthesisUtterance(text);
-    utter.lang = 'de-DE';
-    utter.rate = opts.rate || 0.9;
-    utter.pitch = opts.pitch || 1;
-    var voices = global.speechSynthesis.getVoices ? global.speechSynthesis.getVoices() : [];
-    for (var i = 0; i < voices.length; i++) {
-      if (voices[i].lang && voices[i].lang.toLowerCase().indexOf('de') === 0) {
-        // Guarded: a non-voice value throws synchronously and would
-        // kill the whole reply (status stuck at "speaking"). Speak with
-        // the default voice instead.
-        try { utter.voice = voices[i]; } catch (e) { /* default voice */ }
-        break;
-      }
+    if (typeof opts.onEnd === 'function') {
+      try { opts.onEnd(false); } catch (e) { /* ignore */ }
     }
-    utter.onend = function () { if (opts.onEnd) opts.onEnd(true); };
-    utter.onerror = function () { if (opts.onEnd) opts.onEnd(false); };
-    global.speechSynthesis.speak(utter);
-    return utter;
+    return null;
   }
 
   function encourage() {
     if (global.App && typeof global.App.encourage === 'function') {
       try { global.App.encourage(); return; } catch (e) { /* fall through */ }
     }
-    // Own praise list.
+    // Own praise list — German praise only, an exact cloned-voice line.
     var p = pick(PRAISES);
-    speak(p[0] + ' ' + p[1], { rate: 0.95 });
+    speak(p[0], { rate: 0.95 });
   }
 
   // ------------------------------------------------------------- the module
@@ -703,17 +693,23 @@
       wrap.appendChild(bubble);
       if (who === 'character' && suggestion && suggestion.de) {
         // Guided model reply («رد كده»): a distinct card under the
-        // bubble showing exactly what to say. Tapping it SPEAKS the
-        // model sentence (cloned-voice clip when that line exists in
-        // the sprites, generic German TTS otherwise) — it never fills
-        // the input and never auto-sends; the student still says or
-        // types it himself. An explicit tap plays even when muted,
-        // like the 🔊 اسمع button. A ___ blank displays as-is and is
-        // spoken as a pause.
-        var sugBtn = $('button', 'conv-suggestion');
+        // bubble showing exactly what to say. CLONED-VOICE-ONLY:
+        // tapping it speaks the model sentence ONLY when a cloned
+        // clip exists for that exact line; otherwise no device TTS —
+        // the card flashes an honest «قولها انت بصوت عالي» hint
+        // instead of faking playback. It never fills the input and
+        // never auto-sends; the student still says or types it
+        // himself. An explicit tap plays even when muted, like the
+        // 🔊 اسمع button.
+        var hasClip = !!(global.VoiceAudio &&
+          typeof global.VoiceAudio.hasClonedAudio === 'function' &&
+          global.VoiceAudio.hasClonedAudio(suggestion.de, { character: charKey }));
+        var sugBtn = $('button', 'conv-suggestion' + (hasClip ? ' has-voice' : ' no-voice'));
         sugBtn.type = 'button';
-        sugBtn.setAttribute('aria-label', 'رد كده: ' + suggestion.de + ' — اضغط عشان تسمعها');
-        var sugLabel = $('span', 'conv-suggestion-label', '💡 رد كده — اضغط عشان تسمعها 🔊');
+        sugBtn.setAttribute('aria-label', 'رد كده: ' + suggestion.de +
+          (hasClip ? ' — اضغط عشان تسمعها بصوت المدرّس' : ' — قولها بصوت عالي'));
+        var sugLabel = $('span', 'conv-suggestion-label',
+          hasClip ? '💡 رد كده — اضغط عشان تسمعها 🔊' : '💡 رد كده — قولها بصوت عالي 🎤');
         var sugDe = $('span', 'conv-suggestion-de', suggestion.de);
         sugDe.dir = 'ltr';
         sugBtn.appendChild(sugLabel);
@@ -723,21 +719,30 @@
           sugAr.dir = 'rtl';
           sugBtn.appendChild(sugAr);
         }
-        sugBtn.appendChild($('span', 'conv-suggestion-hint', 'قولها بالمايك 🎤 أو اكتبها بنفسك'));
+        var sugHint = $('span', 'conv-suggestion-hint', 'قولها بالمايك 🎤 أو اكتبها بنفسك');
+        sugBtn.appendChild(sugHint);
+        var hintTimer = null;
         sugBtn.addEventListener('click', function () {
-          var spoken = suggestion.de.replace(/_+/g, ' … ');
-          sugBtn.classList.add('speaking');
-          function sugDone() { sugBtn.classList.remove('speaking'); }
-          if (global.VoiceAudio && typeof global.VoiceAudio.playSequence === 'function') {
+          if (hasClip && global.VoiceAudio &&
+              typeof global.VoiceAudio.playSequence === 'function') {
+            sugBtn.classList.add('speaking');
             try {
-              global.VoiceAudio.playSequence([{ text: spoken }], {
-                character: charKey, rate: 0.85, onEnd: sugDone
+              global.VoiceAudio.playSequence([{ text: suggestion.de }], {
+                character: charKey, rate: 0.85,
+                onEnd: function () { sugBtn.classList.remove('speaking'); }
               });
               return;
-            } catch (e) { /* fall through to plain speak */ }
+            } catch (e) { sugBtn.classList.remove('speaking'); }
           }
-          speak(spoken, { rate: 0.85, onEnd: sugDone });
-          setTimeout(sugDone, 6000);
+          // No cloned clip for this exact line: honest visual feedback,
+          // never device TTS, never fake playback.
+          sugBtn.classList.add('hint-flash');
+          sugHint.textContent = 'قولها انت بصوت عالي 🎤';
+          if (hintTimer) clearTimeout(hintTimer);
+          hintTimer = setTimeout(function () {
+            sugBtn.classList.remove('hint-flash');
+            sugHint.textContent = 'قولها بالمايك 🎤 أو اكتبها بنفسك';
+          }, 2500);
         });
         wrap.appendChild(sugBtn);
       }
@@ -782,13 +787,36 @@
       return ar + '\n' + de;
     }
 
-    // Show a teacher reply as a chat bubble AND speak it (unless muted).
-    // opts.parts: [{ text, lineId?, rate? }] — spoken in order through
-    // VoiceAudio, so each part uses its real cloned-voice clip when one
-    // exists (sprite) and generic German TTS otherwise. The bubble text
+    // Show a teacher reply as a chat bubble, and speak ONLY its
+    // cloned-voice parts (unless muted). CLONED-VOICE-ONLY:
+    // opts.parts are filtered to exact lines with a cloned clip —
+    // greeting, topic openers, scripted fallback, encouragement keep
+    // the teacher's real voice; any part without a clip is text-only.
+    // opts.noVoice (free-form AI replies): no voice at all and no
+    // «اسمع» button — bubble + suggestion card only. The bubble text
     // always shows, muted or not, heard or not.
+    function clonedParts(parts) {
+      if (!global.VoiceAudio ||
+          typeof global.VoiceAudio.hasClonedAudio !== 'function') return [];
+      return (parts || []).filter(function (part) {
+        return part && part.text && global.VoiceAudio.hasClonedAudio(part.text, {
+          lineId: part.lineId, character: charKey
+        });
+      });
+    }
     function sayCharacter(de, ar, opts) {
       opts = opts || {};
+      // The cloned-clip decision needs the audio list; if it is still
+      // loading (first moments after boot), wait for it so the
+      // greeting keeps its voice and its «اسمع» button. ready
+      // resolves on failure too — this never hangs.
+      if (!opts._readyWaited && global.VoiceAudio &&
+          typeof global.VoiceAudio.isListLoaded === 'function' &&
+          !global.VoiceAudio.isListLoaded() && global.VoiceAudio.ready) {
+        opts._readyWaited = true;
+        global.VoiceAudio.ready.then(function () { sayCharacter(de, ar, opts); });
+        return;
+      }
       hideTyping();
       state.lastCharacterDe = de;
       state.lastCharacterAr = ar;
@@ -803,9 +831,10 @@
       if (state.history.length > BRAIN_HISTORY_TURNS) {
         state.history.splice(0, state.history.length - BRAIN_HISTORY_TURNS);
       }
-      var parts = opts.parts || [{ text: de, lineId: opts.lineId, rate: opts.rate }];
+      var parts = opts.noVoice ? []
+        : clonedParts(opts.parts || [{ text: de, lineId: opts.lineId, rate: opts.rate }]);
       addBubble('character', displayText(de, ar), parts, opts.suggestion);
-      if (state.muted) { setStatus('your-turn'); return; }
+      if (state.muted || !parts.length) { setStatus('your-turn'); return; }
       setStatus('speaking');
       function done() { setStatus('your-turn'); }
       if (global.VoiceAudio && typeof global.VoiceAudio.playSequence === 'function') {
@@ -816,12 +845,9 @@
             onEnd: done
           });
           return;
-        } catch (e) { /* fall through to plain speak */ }
+        } catch (e) { /* silent: text is already on screen */ }
       }
-      speak(de, { rate: opts.rate || 0.9, onEnd: done });
-      // Fallback path has no reliable end signal: estimate from length.
-      var words = String(de).split(/\s+/).filter(Boolean).length;
-      setTimeout(function () { setStatus('your-turn'); }, Math.min(20000, words * 600 + 1500));
+      done();
     }
 
     // ------------------------------------------------------------ start
@@ -974,7 +1000,7 @@
           // The reply text shows in its bubble whether or not the voice
           // is heard — no silent-reply fallback needed anymore. The
           // parsed model answer renders as the «رد كده» card.
-          sayCharacter(aiReply.text, '', { suggestion: aiReply.suggestion });
+          sayCharacter(aiReply.text, '', { suggestion: aiReply.suggestion, noVoice: true });
           return;
         }
         replyRuleBased(rawText);
