@@ -1,5 +1,5 @@
 /* Service worker for "اتكلم ألمانى مع هير وائل" — cache-first app shell. */
-var CACHE_NAME = 'daw-v4';
+var CACHE_NAME = 'daw-v5';
 
 var SHELL = [
   './',
