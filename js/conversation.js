@@ -34,6 +34,15 @@
  * one, generic German TTS otherwise — with a mute toggle in the header.
  * No video, no lip-sync, no animation.
  *
+ * GUIDED REPLIES (Wael's feedback 2026-12-14: "انا عايز البوت يرشح كل
+ * جملة و يعلمه يرد ازاى"): the teacher guides sentence by sentence —
+ * one German sentence/question, brief Arabic explanation, and a model
+ * reply the student can say himself. The model reply renders as a
+ * distinct tappable «رد كده» card under the bubble; tapping it speaks
+ * the model sentence, it never auto-sends. AI replies carry the model
+ * in a final [[SAG: ... | ...]] marker line that is parsed out and
+ * never shown raw; scripted fallback replies carry models too.
+ *
  * Public API (integration contract):
  *   window.Conversation.mount(containerEl, { character })
  *   character: { key: 'wael' | 'asmaa',
@@ -161,6 +170,53 @@
     ]
   };
 
+  // Guided model replies, parallel to TOPIC_REPLIES (same topic, same
+  // index): [germanModel, arabicMeaning]. The model directly answers the
+  // teacher's question; personal details stay as ___ for the student to
+  // fill in himself. Shown on the tappable «رد كده» card.
+  var TOPIC_MODELS = {
+    'das Kennenlernen': [
+      ['Ich heiße ___.', 'أنا اسمي ___.'],
+      ['Ich komme aus ___.', 'أنا من ___.'],
+      ['Ich spiele gern Fußball.', 'أنا أحب ألعب كرة القدم.']
+    ],
+    'die Familie': [
+      ['Meine Familie hat ___ Personen.', 'عائلتي فيها ___ أفراد.'],
+      ['Ich habe einen Bruder und eine Schwester.', 'عندي أخ واحد وأخت واحدة.'],
+      ['Meine Mutter heißt ___.', 'اسم والدتي ___.']
+    ],
+    'das Essen': [
+      ['Ich esse gern ___ zum Frühstück.', 'أنا أحب آكل ___ في الفطور.'],
+      ['Ich trinke gern ___.', 'أنا أحب أشرب ___.'],
+      ['Ich koche gern ___.', 'أنا أحب أطبخ ___.']
+    ],
+    'das Reisen': [
+      ['Ich reise gern nach ___.', 'أنا أحب أسافر إلى ___.'],
+      ['Ich mag das Meer.', 'أنا أحب البحر.'],
+      ['Ich nehme meine Tasche mit.', 'أنا آخذ شنطتي معي.']
+    ],
+    'die Hobbys': [
+      ['Ich spiele gern Fußball.', 'أنا أحب ألعب كرة القدم.'],
+      ['Ich lese gern Bücher.', 'أنا أحب أقرأ الكتب.'],
+      ['Ich male gern.', 'أنا أحب أرسم.']
+    ],
+    'die Schule': [
+      ['Mein Lieblingsfach ist Deutsch.', 'مادتي المفضلة هي الألمانية.'],
+      ['Ich lerne jeden Tag zwei Stunden.', 'أنا أذاكر ساعتين كل يوم.'],
+      ['Ja, ich gehe gern zur Schule.', 'نعم، أنا أحب أذهب إلى المدرسة.']
+    ],
+    'das Wetter': [
+      ['Heute ist es sonnig.', 'اليوم الجو مشمس.'],
+      ['Ich mag den Sommer.', 'أنا أحب الصيف.'],
+      ['Ich trinke viel Wasser.', 'أنا أشرب ماء كثيرًا.']
+    ],
+    'das Einkaufen': [
+      ['Ich kaufe gern Bücher ein.', 'أنا أحب أشتري الكتب.'],
+      ['Ich kaufe gern Bücher.', 'أنا أحب أشتري الكتب.'],
+      ['Ich brauche heute Brot.', 'أنا أحتاج خبزًا اليوم.']
+    ]
+  };
+
   // ------------------------------------------------------------- constants
   var VERBS = ['bin', 'bist', 'ist', 'habe', 'hast', 'hat', 'kann', 'will',
     'mag', 'gehe', 'komme', 'wohne', 'esse', 'trinke', 'spiele', 'lerne',
@@ -231,11 +287,31 @@
       'bleibt einfaches A1-Deutsch. ' +
       'Schreibe zuerst den arabischen Teil, dann den deutschen Teil in ' +
       'einer neuen Zeile. Verwende keine Überschriften wie „Arabisch:" ' +
-      'oder „Deutsch:". Halte jede Antwort kurz: höchstens 2 arabische ' +
-      'Sätze und 1–3 kurze deutsche Sätze. Lobe jede richtige Antwort. ' +
-      'Wenn der Schüler einen Fehler macht, zeige ihm sanft die richtige ' +
-      'Form, ohne zu belehren. Beende jede Antwort mit einer kurzen ' +
-      'Folgefrage, damit das Gespräch weitergeht.';
+      'oder „Deutsch:". Halte jede Antwort kurz: höchstens 3 arabische ' +
+      'Sätze und 1–3 kurze deutsche Sätze. ' +
+      // Guided replies (Wael 2026-12-14): sentence by sentence, teach
+      // the student HOW to reply with a model answer.
+      'Führe den Schüler Satz für Satz: Präsentiere in jeder Antwort ' +
+      'nur EINEN kurzen deutschen Satz oder EINE kurze deutsche Frage ' +
+      'auf A1-Niveau, erkläre ihn kurz zuerst auf Arabisch, und bringe ' +
+      'dem Schüler bei, wie er antworten kann: Gib ihm eine einfache ' +
+      'Modellantwort, die direkt auf deine Frage antwortet, und lade ' +
+      'ihn auf Arabisch ein, sie mit dem Mikrofon zu sagen oder zu ' +
+      'tippen. Persönliche Angaben (Name, Stadt, Alter, Essen …) ' +
+      'bleiben in der Modellantwort als ___ offen, damit er sie selbst ' +
+      'einsetzt. Stelle nie mehr als eine Frage. Wenn der Schüler ' +
+      'antwortet, lobe jede richtige Antwort, zeige bei einem Fehler ' +
+      'sanft die richtige Form, ohne zu belehren, und gehe dann zum ' +
+      'nächsten Satz. Wenn er nach einem Wort oder einer Regel fragt, ' +
+      'beantworte die Frage und benutze das Wort sofort in einem ' +
+      'geführten Satz mit Modellantwort. ' +
+      'Beende JEDE Antwort mit genau einer letzten Zeile in exakt ' +
+      'diesem Format: [[SAG: <deutsche Modellantwort> | <arabische ' +
+      'Bedeutung>]] — zum Beispiel: [[SAG: Ich heiße ___. | أنا اسمي ' +
+      '___.]]. Schreibe nach dieser Zeile nichts mehr. Diese Zeile ist ' +
+      'nur für die App: Sie wird dem Schüler als Karte gezeigt, nicht ' +
+      'vorgelesen, also wiederhole die Modellantwort nicht zusätzlich ' +
+      'im Text darüber.';
   }
 
   // Clean an AI reply before it is spoken: strip a leading role prefix
@@ -275,6 +351,46 @@
       t = sentences.slice(0, 4).join(' ').trim();
     }
     return t || null;
+  }
+
+  // Parse a guided AI reply: extract the final model-answer marker
+  //   [[SAG: Ich heiße ___ | أنا اسمي ___]]
+  // into { de, ar }, strip EVERY marker (valid, duplicate, or broken)
+  // from the text so raw markers can never reach the student, then run
+  // the remaining text through sanitizeAiReply. Blanks (___) in the
+  // body are protected from the markdown stripper. Returns
+  // { text, suggestion|null }, or null when the reply is unusable.
+  // A reply whose marker is missing/broken still shows its bubble,
+  // just without a suggestion card. Pure function for tests.
+  function parseGuidedReply(raw) {
+    if (!raw || typeof raw !== 'string') return null;
+    var suggestion = null;
+    var markerRe = /\[\[\s*(?:SAG|ANTWORT|رد)\s*:\s*([^\]|]+?)(?:\s*\|\s*([^\]]+?))?\s*\]\]/gi;
+    var m;
+    while ((m = markerRe.exec(raw)) !== null) {
+      var de = String(m[1] || '').replace(/\s+/g, ' ').trim()
+        .replace(/^["„“”']+|["„“”']+$/g, '').trim();
+      var ar = String(m[2] || '').replace(/\s+/g, ' ').trim()
+        .replace(/^["„“”']+|["„“”']+$/g, '').trim();
+      // A usable model is a short German sentence; the Arabic meaning
+      // is optional and dropped if it is not Arabic.
+      if (de.length >= 2 && de.length <= 140 && /[A-Za-zÄÖÜäöüß]/.test(de)) {
+        suggestion = {
+          de: de,
+          ar: (ar.length <= 140 && /[\u0600-\u06FF]/.test(ar)) ? ar : ''
+        };
+      }
+    }
+    var text = raw.replace(markerRe, ' ');
+    // Any other [[...]] block, and any unterminated [[ tail, is
+    // structure the student must never see.
+    text = text.replace(/\[\[[\s\S]*?\]\]/g, ' ');
+    text = text.replace(/\[\[[\s\S]*$/, ' ');
+    text = text.replace(/_{3,}/g, '\uE000');
+    var clean = sanitizeAiReply(text);
+    if (!clean) return null;
+    clean = clean.replace(/\uE000/g, '___');
+    return { text: clean, suggestion: suggestion };
   }
 
   // -------------------------------------------------------------- helpers
@@ -557,7 +673,7 @@
         });
       } catch (e) { log.scrollTop = log.scrollHeight; }
     }
-    function addBubble(who, text, replayParts) {
+    function addBubble(who, text, replayParts, suggestion) {
       var row = $('div', 'conv-row conv-row-' + who);
       if (who === 'character') {
         var av = document.createElement('img');
@@ -566,6 +682,7 @@
         av.alt = charName;
         row.appendChild(av);
       }
+      var wrap = $('div', 'conv-bubble-wrap');
       var bubble = $('div', 'conv-bubble conv-' + who);
       renderBubbleText(bubble, text);
       if (who === 'character' && replayParts && replayParts.length) {
@@ -583,7 +700,48 @@
         });
         bubble.appendChild(replayBtn);
       }
-      row.appendChild(bubble);
+      wrap.appendChild(bubble);
+      if (who === 'character' && suggestion && suggestion.de) {
+        // Guided model reply («رد كده»): a distinct card under the
+        // bubble showing exactly what to say. Tapping it SPEAKS the
+        // model sentence (cloned-voice clip when that line exists in
+        // the sprites, generic German TTS otherwise) — it never fills
+        // the input and never auto-sends; the student still says or
+        // types it himself. An explicit tap plays even when muted,
+        // like the 🔊 اسمع button. A ___ blank displays as-is and is
+        // spoken as a pause.
+        var sugBtn = $('button', 'conv-suggestion');
+        sugBtn.type = 'button';
+        sugBtn.setAttribute('aria-label', 'رد كده: ' + suggestion.de + ' — اضغط عشان تسمعها');
+        var sugLabel = $('span', 'conv-suggestion-label', '💡 رد كده — اضغط عشان تسمعها 🔊');
+        var sugDe = $('span', 'conv-suggestion-de', suggestion.de);
+        sugDe.dir = 'ltr';
+        sugBtn.appendChild(sugLabel);
+        sugBtn.appendChild(sugDe);
+        if (suggestion.ar) {
+          var sugAr = $('span', 'conv-suggestion-ar', suggestion.ar);
+          sugAr.dir = 'rtl';
+          sugBtn.appendChild(sugAr);
+        }
+        sugBtn.appendChild($('span', 'conv-suggestion-hint', 'قولها بالمايك 🎤 أو اكتبها بنفسك'));
+        sugBtn.addEventListener('click', function () {
+          var spoken = suggestion.de.replace(/_+/g, ' … ');
+          sugBtn.classList.add('speaking');
+          function sugDone() { sugBtn.classList.remove('speaking'); }
+          if (global.VoiceAudio && typeof global.VoiceAudio.playSequence === 'function') {
+            try {
+              global.VoiceAudio.playSequence([{ text: spoken }], {
+                character: charKey, rate: 0.85, onEnd: sugDone
+              });
+              return;
+            } catch (e) { /* fall through to plain speak */ }
+          }
+          speak(spoken, { rate: 0.85, onEnd: sugDone });
+          setTimeout(sugDone, 6000);
+        });
+        wrap.appendChild(sugBtn);
+      }
+      row.appendChild(wrap);
       log.appendChild(row);
       scrollChatToEnd(row);
       return row;
@@ -634,13 +792,19 @@
       hideTyping();
       state.lastCharacterDe = de;
       state.lastCharacterAr = ar;
-      // Remember what the teacher said, for the AI brain's context.
-      state.history.push({ who: 'character', de: de });
+      // Remember what the teacher said, for the AI brain's context —
+      // including the model answer he gave, so the next turn can
+      // praise/correct against it and move to the next sentence.
+      var historyText = de;
+      if (opts.suggestion && opts.suggestion.de) {
+        historyText += '\nModellantwort für den Schüler: ' + opts.suggestion.de;
+      }
+      state.history.push({ who: 'character', de: historyText });
       if (state.history.length > BRAIN_HISTORY_TURNS) {
         state.history.splice(0, state.history.length - BRAIN_HISTORY_TURNS);
       }
       var parts = opts.parts || [{ text: de, lineId: opts.lineId, rate: opts.rate }];
-      addBubble('character', displayText(de, ar), parts);
+      addBubble('character', displayText(de, ar), parts, opts.suggestion);
       if (state.muted) { setStatus('your-turn'); return; }
       setStatus('speaking');
       function done() { setStatus('your-turn'); }
@@ -672,11 +836,12 @@
       state.topic = null;
       sayCharacter(
         'Hallo! Schön, dass du da bist! Hallo! Schön, dich kennenzulernen! Wie heißt du?',
-        'مرحبًا! سعيد بوجودك! سعيد بالتعرف عليك! ما اسمك؟',
+        'مرحبًا! سعيد بوجودك! هنتعلم جملة جملة، وأنا هعلمك ترد إزاي كل مرة. سؤالي معناه: ما اسمك؟ جرّب ترد كده وحط اسمك مكان النقط.',
         { parts: [
           { text: 'Hallo! Schön, dass du da bist!', lineId: 'global_greet1' },
           { text: 'Hallo! Schön, dich kennenzulernen! Wie heißt du?', lineId: 'global_conv_kennenlernen_r1a' }
-        ] }
+        ],
+        suggestion: { de: 'Ich heiße ___.', ar: 'أنا اسمي ___.' } }
       );
     }
 
@@ -687,8 +852,9 @@
       if (!reply) return;
       sayCharacter(
         reply[0] + ' ' + reply[2],
-        reply[1] + ' ' + reply[3],
-        { parts: [{ text: reply[0] }, { text: reply[2] }] }
+        reply[1] + ' ' + reply[3] + ' جرّب ترد كده 👇',
+        { parts: [{ text: reply[0] }, { text: reply[2] }],
+          suggestion: reply[4] ? { de: reply[4], ar: reply[5] || '' } : null }
       );
     }
 
@@ -718,9 +884,10 @@
       return lines.join('\n');
     }
 
-    // Ask the AI brain for a reply. Resolves with clean bilingual text, or
-    // null on ANY failure (no network, non-200, bad JSON, empty/Arabic
-    // reply, or the ~12s timeout) — the caller then falls back silently
+    // Ask the AI brain for a reply. Resolves with { text, suggestion }
+    // (clean bilingual text + parsed model answer, possibly null), or
+    // null on ANY failure (no network, non-200, bad JSON, empty reply,
+    // or the ~12s timeout) — the caller then falls back silently
     // to the rule-based replies. Never rejects.
     function askBrain(studentText) {
       var prompt = buildBrainPrompt(studentText);
@@ -750,7 +917,7 @@
       }).then(function (data) {
         if (!data) return null;
         var text = (typeof data === 'string') ? data : data.text;
-        return sanitizeAiReply(text);
+        return parseGuidedReply(text);
       }).catch(function () { return null; });
       return Promise.race([fetchPromise, timeoutPromise]).then(function (result) {
         if (timer) clearTimeout(timer);
@@ -788,7 +955,8 @@
           { parts: [
             { text: 'Kein Problem! Wir sprechen langsam.' },
             { text: simpleDe, rate: 0.7 }
-          ] }
+          ],
+          suggestion: { de: 'Ich verstehe nicht.', ar: 'أنا لا أفهم.' } }
         );
         return;
       }
@@ -800,12 +968,13 @@
       var mySeq = state.brainSeq;
       setStatus('thinking');
       showTyping();
-      askBrain(rawText).then(function (aiText) {
+      askBrain(rawText).then(function (aiReply) {
         if (mySeq !== state.brainSeq || !state.started) return; // stale reply
-        if (aiText) {
+        if (aiReply && aiReply.text) {
           // The reply text shows in its bubble whether or not the voice
-          // is heard — no silent-reply fallback needed anymore.
-          sayCharacter(aiText, '', {});
+          // is heard — no silent-reply fallback needed anymore. The
+          // parsed model answer renders as the «رد كده» card.
+          sayCharacter(aiReply.text, '', { suggestion: aiReply.suggestion });
           return;
         }
         replyRuleBased(rawText);
@@ -830,7 +999,7 @@
           sayCharacter(
             'كده بتضايقني، ما ينفعش كده. أنا معلّمك وبحب أعلّمك، خلينا نرجع للدرس. Was möchtest du als Nächstes lernen?',
             'كده بتضايقني، ما ينفعش كده. أنا معلّمك وبحب أعلّمك، خلينا نرجع للدرس.',
-            {}
+            { suggestion: { de: 'Ich möchte Deutsch lernen.', ar: 'أنا أريد أن أتعلم الألمانية.' } }
           );
           return;
         }
@@ -842,11 +1011,12 @@
       if (isGreeting && !state.topic) {
         sayCharacter(
           'Hallo! Schön, dass du da bist! Wie geht es dir?',
-          'مرحبًا! سعيد بوجودك! كيف حالك؟',
+          'مرحبًا! سعيد بوجودك! كيف حالك؟ جرّب ترد كده 👇',
           { parts: [
             { text: 'Hallo! Schön, dass du da bist!', lineId: 'global_greet1' },
             { text: 'Wie geht es dir?' }
-          ] }
+          ],
+          suggestion: { de: 'Mir geht es gut, danke.', ar: 'أنا بخير، شكرًا.' } }
         );
         return;
       }
@@ -855,12 +1025,13 @@
         if (q) {
           sayCharacter(
             'Hallo! Schön, dass du da bist! ' + q[0],
-            'مرحبًا! سعيد بوجودك! ' + q[1],
+            'مرحبًا! سعيد بوجودك! ' + q[1] + ' جرّب ترد كده 👇',
             { parts: [
               { text: 'Hallo! Schön, dass du da bist!' },
               { text: q[0] },
               { text: q[2] }
-            ] }
+            ],
+            suggestion: q[4] ? { de: q[4], ar: q[5] || '' } : null }
           );
           return;
         }
@@ -879,7 +1050,8 @@
             { text: praiseFirst[0] },
             { text: 'Sag lieber:' },
             { text: corrected.de }
-          ] }
+          ],
+          suggestion: { de: corrected.de, ar: corrected.modelAr || '' } }
         );
         return;
       }
@@ -890,12 +1062,13 @@
         var p = pick(PRAISES);
         sayCharacter(
           p[0] + ' ' + reply[0] + ' ' + reply[2],
-          p[1] + ' ' + reply[1] + ' ' + reply[3],
+          p[1] + ' ' + reply[1] + ' ' + reply[3] + ' جرّب ترد كده 👇',
           { parts: [
             { text: p[0] },
             { text: reply[0] },
             { text: reply[2] }
-          ] }
+          ],
+          suggestion: reply[4] ? { de: reply[4], ar: reply[5] || '' } : null }
         );
         return;
       }
@@ -904,18 +1077,26 @@
       var topicName = state.topic ? state.topic.de : 'Deutsch';
       sayCharacter(
         'Erzähl mir mehr! Was denkst du über ' + topicName + '?',
-        'حدثني أكثر! ما رأيك في ' + (state.topic ? state.topic.ar : 'الألمانية') + '؟'
+        'حدثني أكثر! ما رأيك؟ جرّب ترد كده 👇',
+        { suggestion: {
+          de: 'Ich finde ' + topicName + ' interessant.',
+          ar: 'أنا أرى أن هذا الموضوع ممتع.'
+        } }
       );
     }
 
     // Next canned reply for the current topic (round-robin); null for a
-    // free topic with no canned replies.
+    // free topic with no canned replies. The guided model answer rides
+    // along at [4]/[5] (German model + Arabic meaning).
     function nextTopicReply() {
       if (!state.topic) return null;
       var list = TOPIC_REPLIES[state.topic.de];
       if (!list || !list.length) return null;
       var idx = state.replyIndex[state.topic.de] || 0;
-      var reply = list[idx % list.length];
+      var reply = list[idx % list.length].slice();
+      var models = TOPIC_MODELS[state.topic.de] || [];
+      var model = models[idx % list.length];
+      if (model) { reply[4] = model[0]; reply[5] = model[1]; }
       state.replyIndex[state.topic.de] = idx + 1;
       return reply;
     }
@@ -967,14 +1148,16 @@
     function suggestCorrection(rawText) {
       if (state.topic && MODEL_SENTENCES[state.topic.de]) {
         var m = MODEL_SENTENCES[state.topic.de];
-        return { de: m[0], ar: 'الجملة الألمانية تحتاج فعلًا؛ قل مثلًا: ' + m[0] + ' — ' + m[1] };
+        return { de: m[0], modelAr: m[1],
+          ar: 'الجملة الألمانية تحتاج فعلًا؛ قل مثلًا: ' + m[0] + ' — ' + m[1] };
       }
       // Free topic: fall back to inserting a verb after "Ich".
       var clean = rawText.replace(/[.,!?؟]+$/g, '').trim();
       var de = /^ich\b/i.test(clean)
         ? clean.replace(/^ich\b/i, 'Ich bin')
         : 'Ich bin ' + clean.charAt(0).toLowerCase() + clean.slice(1);
-      return { de: de + '.', ar: 'الجملة الألمانية تحتاج فعلًا؛ هذه صيغة صحيحة كمثال.' };
+      return { de: de + '.', modelAr: 'قولها كده بالظبط.',
+        ar: 'الجملة الألمانية تحتاج فعلًا؛ هذه صيغة صحيحة كمثال.' };
     }
 
     // Straight into the voice chat: teacher greets first.
@@ -997,8 +1180,10 @@
     VERBS: VERBS,
     TOPICS: TOPICS,
     TOPIC_REPLIES: TOPIC_REPLIES,
+    TOPIC_MODELS: TOPIC_MODELS,
     brainSystemInstruction: brainSystemInstruction,
     sanitizeAiReply: sanitizeAiReply,
+    parseGuidedReply: parseGuidedReply,
     BRAIN_URL: BRAIN_URL,
     BRAIN_TIMEOUT_MS: BRAIN_TIMEOUT_MS
   };
